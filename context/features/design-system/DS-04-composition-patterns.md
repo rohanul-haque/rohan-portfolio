@@ -25,11 +25,11 @@ Small reusable arrangements of library components so every page/section uses the
 | `DashboardPageHeader` | `title`, `description`, `badge?`, `actions?` | `h1` + status `Badge` + text + right-aligned action slot |
 
 ## Tasks
-- [ ] **1.** Build `SectionContainer` and `SectionHeading`.
-- [ ] **2.** Build `StickerBadge` (colour + rotation map).
-- [ ] **3.** Build `PageHeader` (breadcrumb optional, count badge optional).
-- [ ] **4.** Build `EmptyState` and `DashboardPageHeader`.
-- [ ] **5.** Show them on the UI-kit page.
+- [x] **1.** Build `SectionContainer` and `SectionHeading`.
+- [x] **2.** Build `StickerBadge` (colour + rotation map).
+- [x] **3.** Build `PageHeader` (breadcrumb optional, count badge optional).
+- [x] **4.** Build `EmptyState` and `DashboardPageHeader`.
+- [x] **5.** Show them on the UI-kit page.
 
 ## Acceptance
 - Patterns match the label/heading/header look in the referenced Stitch screens, light + dark.

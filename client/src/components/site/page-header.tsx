@@ -1,0 +1,56 @@
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+type PageHeaderProps = {
+  title: string;
+  subtitle?: string;
+  breadcrumb?: { label: string; href?: string }[];
+  count?: string | number;
+  backHref?: string;
+};
+
+export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: PageHeaderProps) {
+  return (
+    <section className="border-b-2 border-border bg-main text-main-foreground">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 md:py-12">
+        {breadcrumb && breadcrumb.length > 0 ? (
+          <Breadcrumb>
+            <BreadcrumbList className="text-main-foreground">
+              {breadcrumb.map((item, i) => (
+                <BreadcrumbItem key={`${item.label}-${i}`}>
+                  {i > 0 ? <BreadcrumbSeparator /> : null}
+                  {item.href && i < breadcrumb.length - 1 ? (
+                    <BreadcrumbLink render={<Link href={item.href} />}>{item.label}</BreadcrumbLink>
+                  ) : (
+                    <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                  )}
+                </BreadcrumbItem>
+              ))}
+            </BreadcrumbList>
+          </Breadcrumb>
+        ) : null}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-2">
+            <h1 className="text-4xl font-heading md:text-5xl">{title}</h1>
+            {subtitle ? <p className="max-w-2xl text-base md:text-lg">{subtitle}</p> : null}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            {count !== undefined ? (
+              <Badge className="bg-accent-yellow text-main-foreground tabular-nums">{count}</Badge>
+            ) : null}
+            {backHref ? (
+              <Link href={backHref} className={cn(buttonVariants({ variant: "neutral" }))}>
+                <ArrowLeft aria-hidden="true" />
+                Back
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
