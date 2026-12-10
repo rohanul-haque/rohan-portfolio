@@ -45,13 +45,13 @@ Server deps: `express@5 mongoose zod jsonwebtoken bcrypt cookie-parser helmet co
 `app.ts`: `helmet()`, `cors({ origin: env.CLIENT_URL, credentials: true })`, `hpp()`, `express.json({ limit: "1mb" })`, `cookieParser()`, `pino-http`, `app.set("trust proxy", 1)`, `GET /api/v1/health → { success:true, data:{ status:"ok" } }`. Export `app` (no listen). `server.ts` listens.
 
 ## Tasks
-- [ ] **1.** Create root workspaces, `.gitignore` (node_modules, .env*, dist, .next), `.editorconfig`.
-- [ ] **2.** Create `shared/` with `constants.ts` and `index.ts`.
-- [ ] **3.** Create `server/` package, tsconfig (strict, `@/*` path), scripts `dev/build/start/test/seed`.
-- [ ] **4.** Write `config/env.ts` and `.env.example`.
-- [ ] **5.** Write `config/logger.ts` (pino, redact cookie/authorization/password).
-- [ ] **6.** Write `app.ts` with middleware + health route, and `server.ts`.
-- [ ] **7.** Add root `dev` script with `concurrently` (server yellow, client cyan).
+- [x] **1.** Create root workspaces, `.gitignore` (node_modules, .env*, dist, .next), `.editorconfig`.
+- [x] **2.** Create `shared/` with `constants.ts` and `index.ts`.
+- [x] **3.** Create `server/` package, tsconfig (strict, `@/*` path), scripts `dev/build/start/test/seed`.
+- [x] **4.** Write `config/env.ts` and `.env.example`.
+- [x] **5.** Write `config/logger.ts` (pino, redact cookie/authorization/password).
+- [x] **6.** Write `app.ts` with middleware + health route, and `server.ts`.
+- [x] **7.** Add root `dev` script with `concurrently` (server yellow, client cyan).
 
 ## Acceptance
 - `npm run dev -w server` → `GET http://localhost:5000/api/v1/health` returns the envelope.

@@ -1,0 +1,39 @@
+import { z } from "zod";
+
+const optionalInDev = (schema: z.ZodString) =>
+  process.env.NODE_ENV === "production" ? schema.min(1) : schema.optional();
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  PORT: z.coerce.number().int().positive().default(5000),
+  CLIENT_URL: z.string().url(),
+  MONGODB_URI: z.string().min(1),
+  JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
+  JWT_EXPIRES_IN: z.string().min(1).default("7d"),
+  COOKIE_DOMAIN: z.string().optional(),
+  ADMIN_EMAIL: z.string().email(),
+  ADMIN_PASSWORD: z.string().min(8),
+  CLOUDINARY_CLOUD_NAME: optionalInDev(z.string()),
+  CLOUDINARY_API_KEY: optionalInDev(z.string()),
+  CLOUDINARY_API_SECRET: optionalInDev(z.string()),
+  RESEND_API_KEY: optionalInDev(z.string()),
+  MAIL_FROM: optionalInDev(z.string()),
+  CONTACT_TO_EMAIL: z.string().email(),
+  IP_HASH_SALT: z.string().min(8),
+  NEXT_REVALIDATE_URL: z.string().url(),
+  REVALIDATE_SECRET: z.string().min(8),
+});
+
+export type Env = z.infer<typeof envSchema>;
+
+function loadEnv(): Env {
+  const result = envSchema.safeParse(process.env);
+  if (!result.success) {
+    const lines = result.error.issues.map((i) => `  - ${i.path.join(".") || "(root)"}: ${i.message}`);
+    console.error(`Invalid environment variables:\n${lines.join("\n")}`);
+    process.exit(1);
+  }
+  return result.data;
+}
+
+export const env = loadEnv();
