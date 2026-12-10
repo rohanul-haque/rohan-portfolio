@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** BE-09
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-10
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -24,7 +24,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 16 | FD-21 | Site Settings & Footer page | 1 | 🟨 | 2026-12-11 | Cards + form + save/reset built; PUT round-trip verified against API; visual QA and public-page effect (needs FS features) still to do |
 | 17 | FD-22 | Change password card | 1 | 🟨 | 2026-12-11 | Card built, on Settings page; typecheck/lint OK; not clicked through in a browser (needs login + API) |
 | 18 | BE-08 | Hero section data (+ tech marquee) | 1 | ✅ | 2026-12-11 | Hero singleton, GET/PUT /admin/hero, image cleanup, revalidate hero+home |
-| 19 | BE-09 | Stats counters | 1 | ⬜ |  |  |
+| 19 | BE-09 | Stats counters | 1 | ✅ | 2026-12-11 | Counter CRUD + reorder, max 6, listPublic() for BE-18 |
 | 20 | BE-10 | About section data (paragraphs, CV, portrait) | 1 | ⬜ |  |  |
 | 21 | BE-11 | Skills | 1 | ⬜ |  |  |
 | 22 | BE-12 | Experience & Education timeline | 1 | ⬜ |  |  |

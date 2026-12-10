@@ -22,11 +22,11 @@ When `autoSource` is set, the public value = count of published items of that ty
 Endpoints: `GET/POST /admin/counters`, `PUT/DELETE /admin/counters/:id`, `PATCH /admin/counters/reorder`. Max 6 counters. Revalidate `counters`,`home`.
 
 ## Tasks
-- [ ] **1.** Add Zod schemas to `shared/src/schemas/counter.ts`.
-- [ ] **2.** Create the `Counter` model with indexes.
-- [ ] **3.** Write the service (list, create, update, delete, reorder) — media cleanup + `revalidate` on every write.
-- [ ] **4.** Write controllers + admin routes (mounted on the admin router) and export a `listPublic()` service function (used by BE-18 `/public/home` and `/public/about`).
-- [ ] **5.** Tests: public returns only visible items sorted by `order`; create validation error; reorder; auth required.
+- [x] **1.** Add Zod schemas to `shared/src/schemas/counter.ts`.
+- [x] **2.** Create the `Counter` model with indexes.
+- [x] **3.** Write the service (list, create, update, delete, reorder) — media cleanup + `revalidate` on every write.
+- [x] **4.** Write controllers + admin routes (mounted on the admin router) and export a `listPublic()` service function (used by BE-18 `/public/home` and `/public/about`).
+- [x] **5.** Tests: public returns only visible items sorted by `order`; create validation error; reorder; auth required.
 
 ## Acceptance
 - Creating a 7th counter → 400.

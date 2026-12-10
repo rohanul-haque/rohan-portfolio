@@ -74,3 +74,7 @@ export const CACHE_TAGS = {
 
 export const projectTag = (slug: string): string => `project:${slug}`;
 export const postTag = (slug: string): string => `post:${slug}`;
+
+export const COUNTER_SUFFIXES = ["+", "%", ""] as const;
+export const COUNTER_COLORS = ["main", "yellow", "pink", "green"] as const;
+export const MAX_COUNTERS = 6;
