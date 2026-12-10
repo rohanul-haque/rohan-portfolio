@@ -15,13 +15,18 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 p-8">
       <h1 className="text-3xl">neobrutalism.dev is wired up</h1>
-      <p className="font-bangla text-muted-foreground">রোহানুল হক রোহান — মার্ন স্ট্যাক ডেভেলপার</p>
+      <p className="font-bangla text-muted-foreground">
+        রোহানুল হক রোহান — মার্ন স্ট্যাক ডেভেলপার
+      </p>
       <div className="flex flex-wrap gap-4">
         <Button>Default</Button>
         <Button variant="neutral">Neutral</Button>
         <Button variant="reverse">Reverse</Button>
       </div>
-      <div className="prose-brutal" dangerouslySetInnerHTML={{ __html: sampleHtml }} />
+      <div
+        className="prose-brutal"
+        dangerouslySetInnerHTML={{ __html: sampleHtml }}
+      />
     </main>
   );
 }

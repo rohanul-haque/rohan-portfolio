@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** DS-03
+**Current phase:** 1 — MVP  ·  **Next feature:** DS-04
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -14,7 +14,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 6 | BE-06 | Image/file upload to Cloudinary | 1 | ✅ | 2026-12-10 | Cloudinary upload/destroy, magic-byte checks, Media model |
 | 7 | DS-01 | Create the Next.js client and initialise neobrutalism.dev | 1 | ✅ | 2026-12-10 | Next 16 client, neobrutalism init, palette + tokens, env.ts, TS pinned to 5.x |
 | 8 | DS-02 | Fonts, dark mode, dot grid and rich-text prose styles | 1 | ✅ | 2026-12-10 | 3 fonts, next-themes, dot grid, 3px mobile shadow, reduced motion, .prose-brutal, utils |
-| 9 | DS-03 | Install the neobrutalism.dev components used by the screens | 1 | ⬜ |  |  |
+| 9 | DS-03 | Install the neobrutalism.dev components used by the screens | 1 | ✅ | 2026-12-10 | 40 components via CLI; date-picker = popover+calendar recipe; /ui-kit dev page; Toaster in layout |
 | 10 | DS-04 | Shared composition patterns (site + dashboard) | 1 | ⬜ |  |  |
 | 11 | FD-01 | Dashboard data layer, auth guard and session hook | 1 | ⬜ |  |  |
 | 12 | FD-02 | Login page | 1 | ⬜ |  |  |

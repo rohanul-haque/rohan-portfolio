@@ -17,10 +17,10 @@ Install (each = `npx shadcn@latest add https://neobrutalism.dev/r/<name>.json --
 - Also install deps they need (sonner for toast, recharts for chart, etc. — the CLI does this).
 
 ## Tasks
-- [ ] **1.** Write `scripts/add-neo-components.sh` with the list above (and `"ui:add": "bash scripts/add-neo-components.sh"` in client package.json).
-- [ ] **2.** Run it; install any failed component manually from neobrutalism.dev.
-- [ ] **3.** Add `<Toaster />` (from the toast component) to the root layout.
-- [ ] **4.** Create a dev-only page `src/app/dashboard/_ui-kit/page.tsx` (or `/ui-kit` gated by NODE_ENV) rendering one of each component in light/dark for visual QA.
+- [x] **1.** Write `scripts/add-neo-components.sh` with the list above (and `"ui:add": "bash scripts/add-neo-components.sh"` in client package.json).
+- [x] **2.** Run it; install any failed component manually from neobrutalism.dev.
+- [x] **3.** Add `<Toaster />` (from the toast component) to the root layout.
+- [x] **4.** Create a dev-only page `src/app/dashboard/_ui-kit/page.tsx` (or `/ui-kit` gated by NODE_ENV) rendering one of each component in light/dark for visual QA.
 
 ## Acceptance
 - Every listed component exists in `components/ui/` and the UI-kit page renders without errors.
