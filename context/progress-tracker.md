@@ -18,7 +18,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 10 | DS-04 | Shared composition patterns (site + dashboard) | 1 | ✅ | 2026-12-10 | SectionContainer, SectionHeading, StickerBadge, PageHeader, EmptyState, DashboardPageHeader |
 | 11 | FD-01 | Dashboard data layer, auth guard and session hook | 1 | ✅ | 2026-12-10 | adminApi/authApi, query client, Providers, proxy.ts guard, useMe, applyServerErrors |
 | 12 | FD-02 | Login page | 1 | 🟨 | 2026-12-10 | Form + page done and API contract verified; visual QA (light/dark, desktop/tablet) still to do in a browser |
-| 13 | FD-03 | Dashboard shell: sidebar + top bar | 1 | ⬜ |  |  |
+| 13 | FD-03 | Dashboard shell: sidebar + top bar | 1 | 🟨 | 2026-12-10 | Shell, nav, sidebar, topbar done and served; visual QA (light/dark, 768/1280) still to do in a browser |
 | 14 | BE-07 | Site settings (identity, SEO, footer, socials, sections, contact info) | 1 | ⬜ |  |  |
 | 15 | FD-04 | Shared dashboard pieces | 1 | ⬜ |  |  |
 | 16 | FD-21 | Site Settings & Footer page | 1 | ⬜ |  |  |

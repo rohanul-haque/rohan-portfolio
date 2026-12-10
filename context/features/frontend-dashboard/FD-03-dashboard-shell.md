@@ -19,10 +19,10 @@ Footer: `Avatar` + name + "Admin" + logout icon button (`authApi.logout` → cle
 Topbar: `Breadcrumb` "RHR Admin / <Page>", `ThemeToggle` (reuse), `Button` "View Live Site ↗" (`NEXT_PUBLIC_SITE_URL`, new tab), profile pill (avatar + "Rohan Admin"). Layout metadata `robots: { index:false, follow:false }`. Login page excluded from the shell (route group or conditional).
 
 ## Tasks
-- [ ] **1.** Nav config.
-- [ ] **2.** AppSidebar with unread badge + logout.
-- [ ] **3.** Topbar.
-- [ ] **4.** Layout wiring (exclude login).
+- [x] **1.** Nav config.
+- [x] **2.** AppSidebar with unread badge + logout.
+- [x] **3.** Topbar.
+- [x] **4.** Layout wiring (exclude login).
 - [ ] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
