@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch &amp; Learn — RHR Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main': '#88AAEE',
+        'main-foreground': '#000000',
+        'border': '#000000',
+        'shadow': '#000000',
+        'accent-yellow': '#FFDC58',
+        'on-accent-yellow': '#000000',
+        'accent-pink': '#FF6B6B',
+        'on-accent-pink': '#000000',
+        'accent-green': '#A3E636',
+        'on-accent-green': '#000000',
+        'error': '#FF6B6B',
+        'on-error': '#000000',
+        'success': '#A3E636',
+        'on-success': '#000000',
+        'warning': '#FFDC58',
+        'on-warning': '#000000',
+        'light-background': '#DFE5F2',
+        'light-on-background': '#000000',
+        'light-secondary-background': '#FFFFFF',
+        'light-on-secondary-background': '#000000',
+        'light-foreground': '#000000',
+        'light-muted': '#4A505E',
+        'dark-background': '#272933',
+        'dark-on-background': '#E6E6E6',
+        'dark-secondary-background': '#212121',
+        'dark-on-secondary-background': '#E6E6E6',
+        'dark-foreground': '#E6E6E6',
+        'dark-muted': '#A1A7B5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '3px',
+        'DEFAULT': '5px',
+        'md': '5px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '64px',
+        'section-desktop': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'bangla': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'bangla-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'bangla-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&amp;family=Hind+Siliguri:wght@500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #000000; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #000000; }
+    .brutal-press:hover { transform: translate(4px, 4px); box-shadow: none; }
+    .brutal-press-sm:hover { transform: translate(2px, 2px); box-shadow: none; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background bg-dot-grid text-light-foreground dark:text-dark-foreground font-body antialiased flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LOCKED LEFT SIDEBAR -->
+  <aside class="w-64 shrink-0 min-h-[1024px] bg-light-secondary-background dark:bg-dark-secondary-background border-r-2 border-border flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b-2 border-border">
+        <span class="inline-flex items-center justify-center w-10 h-10 bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-headline font-black shrink-0">RHR</span>
+        <div>
+          <div class="font-headline font-extrabold text-body-md leading-tight">RHR Admin</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Portfolio CMS</div>
+        </div>
+      </div>
+
+      <nav aria-label="Dashboard navigation" class="flex flex-col gap-1">
+        <a href="../admin-overview/AdminOverview.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></span>
+        </a>
+        <a href="../admin-sections/AdminSections.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>Hero &amp; About</span></span>
+        </a>
+        <a href="../admin-experience/AdminExperience.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span>Experience &amp; Education</span></span>
+        </a>
+        <a href="../admin-projects/AdminProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Projects</span></span>
+        </a>
+        <a href="../admin-team/AdminTeam.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span><span>Core Team</span></span>
+        </a>
+        <a href="../admin-blog-editor/AdminBlogEditor.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span><span>Blog Posts</span></span>
+        </a>
+        <a href="../admin-videos-projects/AdminVideosProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span><span>Watch &amp; Learn</span></span>
+        </a>
+        <a href="../admin-messages-media/AdminMessagesMedia.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span><span>Contact &amp; Messages</span></span>
+          <span class="px-1.5 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm tabular-nums">3</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span>Site Settings &amp; Footer</span></span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t-2 border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <img src="/placeholder.png" alt="Rohanul Haque" class="w-10 h-10 object-cover object-top border-2 border-border rounded shrink-0">
+        <div class="min-w-0">
+          <div class="font-label text-label-lg leading-tight truncate">Rohanul Haque</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Admin</div>
+        </div>
+      </div>
+      <a href="../admin-login/AdminLogin.html" aria-label="Sign out" title="Sign out" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- LOCKED TOP HEADER BAR -->
+    <header class="h-[72px] shrink-0 bg-light-secondary-background dark:bg-dark-secondary-background border-b-2 border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="font-label text-label-lg">RHR Admin / Watch &amp; Learn</div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+          <span class="material-symbols-outlined text-[20px] hidden dark:inline" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../home-desktop/HomeDesktop.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded">
+          <img src="/placeholder.png" alt="Rohan" class="w-7 h-7 object-cover object-top border border-border rounded">
+          <span class="font-label text-label-lg">Rohan Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Header Row -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg">Watch &amp; Learn</h1>
+            <span id="videos-status-badge" class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Section Visible</span>
+          </div>
+          <p class="font-body text-body-md text-light-muted dark:text-dark-muted">Manage YouTube tutorials, playlists, featured videos, and section visibility on your Home &amp; Videos pages.</p>
+        </div>
+        <div class="shrink-0 flex flex-wrap items-center gap-gutter-sm">
+          <button id="toggle-videos-visibility" type="button" role="switch" aria-checked="true" aria-label="Show or hide Watch &amp; Learn section" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+            <span class="font-label text-label-sm uppercase">Show Section</span>
+            <span id="videos-switch-track" class="relative inline-flex items-center w-11 h-6 bg-accent-green border-2 border-border rounded-full transition-colors">
+              <span id="videos-switch-knob" class="inline-block w-4 h-4 bg-light-secondary-background border-2 border-border rounded-full translate-x-5 transition-transform"></span>
+            </span>
+          </button>
+          <button id="open-add-video-modal" type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">video_call</span>
+            <span>Add Video</span>
+          </button>
+          <button type="button" class="min-h-[44px] px-gutter-lg bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg whitespace-nowrap">Save Changes</button>
+        </div>
+      </div>
+
+      <!-- Filter & Search Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" class="min-h-[44px] px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-sm">All (9)</button>
+          <button type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-label text-label-sm">Published (7)</button>
+          <button type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-label text-label-sm">Featured (3)</button>
+          <button type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-label text-label-sm">Drafts (2)</button>
+        </div>
+        <label class="relative min-w-[240px]">
+          <span class="sr-only">Search videos</span>
+          <span class="material-symbols-outlined text-[18px] absolute left-3 top-1/2 -translate-y-1/2 text-light-muted dark:text-dark-muted" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search videos..." class="w-full min-h-[44px] pl-10 pr-gutter-sm bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-body text-body-md">
+        </label>
+      </div>
+
+      <!-- Videos Grid -->
+      <section aria-label="Video tutorials" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+        <article class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <img src="/placeholder.png" alt="Next.js 15 Server Actions" class="w-full aspect-video object-cover border-2 border-border rounded">
+            <div class="flex justify-between items-center pt-1 gap-2">
+              <span class="px-2 py-0.5 bg-accent-pink text-on-accent-pink border border-border rounded font-label text-label-sm">YouTube • 14:22</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Published</span>
+            </div>
+            <h2 class="font-headline font-bold text-body-lg leading-snug mt-1">Next.js 15 Server Actions Deep Dive</h2>
+            <p class="font-body text-label-lg text-light-muted dark:text-dark-muted">Playlist: Next.js &amp; React • 4.2k views</p>
+          </div>
+          <div class="flex justify-between items-center pt-gutter-sm border-t-2 border-border">
+            <span class="px-2 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm font-bold">Featured #1</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-open-modal="video" class="min-h-[44px] inline-flex items-center gap-1 px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span>Edit</span>
+              </button>
+              <a href="../videos/VideosPage.html" aria-label="Preview Next.js 15 video" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+              <button type="button" aria-label="Delete Next.js 15 video" class="w-11 h-11 inline-flex items-center justify-center bg-accent-pink text-on-accent-pink border-2 border-border rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <img src="/placeholder.png" alt="MongoDB Compound Indexes" class="w-full aspect-video object-cover border-2 border-border rounded">
+            <div class="flex justify-between items-center pt-1 gap-2">
+              <span class="px-2 py-0.5 bg-main text-main-foreground border border-border rounded font-label text-label-sm">YouTube • 18:05</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Published</span>
+            </div>
+            <h2 class="font-headline font-bold text-body-lg leading-snug mt-1">Compound Indexes Explained Visually</h2>
+            <p class="font-body text-label-lg text-light-muted dark:text-dark-muted">Playlist: MongoDB &amp; Backend • 6.8k views</p>
+          </div>
+          <div class="flex justify-between items-center pt-gutter-sm border-t-2 border-border">
+            <span class="px-2 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm font-bold">Featured #2</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-open-modal="video" class="min-h-[44px] inline-flex items-center gap-1 px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span>Edit</span>
+              </button>
+              <a href="../videos/VideosPage.html" aria-label="Preview MongoDB video" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+              <button type="button" aria-label="Delete MongoDB video" class="w-11 h-11 inline-flex items-center justify-center bg-accent-pink text-on-accent-pink border-2 border-border rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <img src="/placeholder.png" alt="Real-time WebSockets" class="w-full aspect-video object-cover border-2 border-border rounded">
+            <div class="flex justify-between items-center pt-1 gap-2">
+              <span class="px-2 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm">YouTube • 11:40</span>
+              <span class="px-2 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm">Draft</span>
+            </div>
+            <h2 class="font-headline font-bold text-body-lg leading-snug mt-1">WebSocket Rate Limiting in Node.js</h2>
+            <p class="font-body text-label-lg text-light-muted dark:text-dark-muted">Playlist: Node.js Systems • Scheduled</p>
+          </div>
+          <div class="flex justify-between items-center pt-gutter-sm border-t-2 border-border">
+            <span class="px-2 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm">Unlisted</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-open-modal="video" class="min-h-[44px] inline-flex items-center gap-1 px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span>Edit</span>
+              </button>
+              <a href="../videos/VideosPage.html" aria-label="Preview WebSocket video" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+              <button type="button" aria-label="Delete WebSocket video" class="w-11 h-11 inline-flex items-center justify-center bg-accent-pink text-on-accent-pink border-2 border-border rounded">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- HIDDEN INTERACTIVE MODAL (OPENED BY + ADD VIDEO OR EDIT BUTTONS) -->
+  <div id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" class="hidden fixed inset-0 z-50 bg-border/55 items-center justify-center p-gutter-lg">
+    <div class="w-full max-w-[680px] bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b-2 border-border flex items-center justify-between gap-gutter-md bg-light-background dark:bg-dark-background">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 inline-flex items-center justify-center bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+          </span>
+          <div>
+            <h2 id="video-modal-title" class="font-headline text-headline-sm leading-tight">Add / Edit Video</h2>
+            <p class="font-body text-label-sm text-light-muted dark:text-dark-muted">Configure video URL, custom thumbnail, duration badge, and category.</p>
+          </div>
+        </div>
+        <button id="close-video-modal" type="button" aria-label="Close modal" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form class="p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase">Video URL (YouTube / Vimeo)</span>
+          <input type="url" value="https://youtube.com/watch?v=nextjs15-actions" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase">Video Title</span>
+          <input type="text" value="Next.js 15 Server Actions Deep Dive" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+        </label>
+
+        <div class="p-gutter-md bg-light-background dark:bg-dark-background border-2 border-border rounded flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="/placeholder.png" alt="Video thumbnail" class="w-24 h-14 object-cover border-2 border-border rounded shrink-0">
+            <div>
+              <div class="font-label text-label-lg">Custom Thumbnail (16:9)</div>
+              <div class="font-body text-label-sm text-light-muted dark:text-dark-muted">1280×720px JPG or PNG recommended.</div>
+            </div>
+          </div>
+          <label class="cursor-pointer min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+            <span>Upload Thumbnail</span>
+            <input type="file" accept="image/*" class="sr-only">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Duration Badge</span>
+            <input type="text" value="14:22" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Category Tag</span>
+            <select class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+              <option selected>Next.js &amp; React</option>
+              <option>MongoDB &amp; Backend</option>
+              <option>Node.js Systems</option>
+              <option>UI &amp; Tailwind</option>
+            </select>
+          </label>
+          <div class="flex items-center justify-between min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded">
+            <span class="font-label text-label-sm uppercase">Featured</span>
+            <input type="checkbox" checked aria-label="Featured video" class="w-5 h-5 border-2 border-border rounded">
+          </div>
+        </div>
+      </form>
+
+      <div class="px-gutter-lg py-gutter-md border-t-2 border-border bg-light-background dark:bg-dark-background flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-video-modal" type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">Cancel</button>
+        <button id="save-video-modal" type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-lg bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span>Save Video</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+
+    const videosBtn = document.getElementById('toggle-videos-visibility');
+    const videosTrack = document.getElementById('videos-switch-track');
+    const videosKnob = document.getElementById('videos-switch-knob');
+    const videosBadge = document.getElementById('videos-status-badge');
+    if (videosBtn) {
+      videosBtn.addEventListener('click', () => {
+        const nextVisible = videosBtn.getAttribute('aria-checked') !== 'true';
+        videosBtn.setAttribute('aria-checked', String(nextVisible));
+        if (nextVisible) {
+          videosTrack.classList.remove('bg-light-muted/30');
+          videosTrack.classList.add('bg-accent-green');
+          videosKnob.classList.add('translate-x-5');
+          videosKnob.classList.remove('translate-x-0.5');
+          videosBadge.textContent = 'Section Visible';
+          videosBadge.className = 'px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm';
+        } else {
+          videosTrack.classList.remove('bg-accent-green');
+          videosTrack.classList.add('bg-light-muted/30');
+          videosKnob.classList.remove('translate-x-5');
+          videosKnob.classList.add('translate-x-0.5');
+          videosBadge.textContent = 'Section Hidden';
+          videosBadge.className = 'px-2 py-0.5 bg-accent-pink text-on-accent-pink border border-border rounded font-label text-label-sm';
+        }
+      });
+    }
+
+    const videoModal = document.getElementById('video-modal');
+    const openAddVideoBtn = document.getElementById('open-add-video-modal');
+    const closeVideoBtn = document.getElementById('close-video-modal');
+    const cancelVideoBtn = document.getElementById('cancel-video-modal');
+    const saveVideoBtn = document.getElementById('save-video-modal');
+    const editVideoTriggers = document.querySelectorAll('[data-open-modal="video"]');
+    const openModal = () => { if (videoModal) { videoModal.classList.remove('hidden'); videoModal.classList.add('flex'); } };
+    const closeModal = () => { if (videoModal) { videoModal.classList.add('hidden'); videoModal.classList.remove('flex'); } };
+    if (openAddVideoBtn) openAddVideoBtn.addEventListener('click', openModal);
+    editVideoTriggers.forEach((b) => b.addEventListener('click', openModal));
+    if (closeVideoBtn) closeVideoBtn.addEventListener('click', closeModal);
+    if (cancelVideoBtn) cancelVideoBtn.addEventListener('click', closeModal);
+    if (saveVideoBtn) saveVideoBtn.addEventListener('click', closeModal);
+  </script>
+
+
+</body></html>

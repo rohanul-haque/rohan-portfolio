@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Overview — RHR Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main': '#88AAEE',
+        'main-foreground': '#000000',
+        'border': '#000000',
+        'shadow': '#000000',
+        'accent-yellow': '#FFDC58',
+        'on-accent-yellow': '#000000',
+        'accent-pink': '#FF6B6B',
+        'on-accent-pink': '#000000',
+        'accent-green': '#A3E636',
+        'on-accent-green': '#000000',
+        'error': '#FF6B6B',
+        'on-error': '#000000',
+        'success': '#A3E636',
+        'on-success': '#000000',
+        'warning': '#FFDC58',
+        'on-warning': '#000000',
+        'light-background': '#DFE5F2',
+        'light-on-background': '#000000',
+        'light-secondary-background': '#FFFFFF',
+        'light-on-secondary-background': '#000000',
+        'light-foreground': '#000000',
+        'light-muted': '#4A505E',
+        'dark-background': '#272933',
+        'dark-on-background': '#E6E6E6',
+        'dark-secondary-background': '#212121',
+        'dark-on-secondary-background': '#E6E6E6',
+        'dark-foreground': '#E6E6E6',
+        'dark-muted': '#A1A7B5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '3px',
+        'DEFAULT': '5px',
+        'md': '5px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '64px',
+        'section-desktop': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'bangla': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'bangla-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'bangla-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&amp;family=Hind+Siliguri:wght@500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #000000; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #000000; }
+    .brutal-press:hover { transform: translate(4px, 4px); box-shadow: none; }
+    .brutal-press-sm:hover { transform: translate(2px, 2px); box-shadow: none; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background bg-dot-grid text-light-foreground dark:text-dark-foreground font-body antialiased flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- PERSISTENT LEFT SIDEBAR -->
+  <aside class="w-64 shrink-0 min-h-[1024px] bg-light-secondary-background dark:bg-dark-secondary-background border-r-2 border-border flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Refined Brand Mark -->
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b-2 border-border">
+        <span class="inline-flex items-center justify-center w-11 h-11 bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-headline font-black text-body-lg tracking-tight shrink-0">RHR</span>
+        <div class="flex flex-col">
+          <div class="font-headline font-black text-body-lg tracking-tight leading-none">RHR Admin</div>
+          <div class="font-label text-label-sm uppercase tracking-wider text-light-muted dark:text-dark-muted mt-1">Portfolio CMS</div>
+        </div>
+      </div>
+
+      <nav aria-label="Dashboard navigation" class="flex flex-col gap-1">
+        <a href="../admin-overview/AdminOverview.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></span>
+        </a>
+        <a href="../admin-sections/AdminSections.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>Hero &amp; About</span></span>
+        </a>
+        <a href="../admin-experience/AdminExperience.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span>Experience &amp; Education</span></span>
+        </a>
+        <a href="../admin-projects/AdminProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Projects</span></span>
+        </a>
+        <a href="../admin-team/AdminTeam.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span><span>Core Team</span></span>
+        </a>
+        <a href="../admin-blog-editor/AdminBlogEditor.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span><span>Blog Posts</span></span>
+        </a>
+        <a href="../admin-videos-projects/AdminVideosProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span><span>Watch &amp; Learn</span></span>
+        </a>
+        <a href="../admin-messages-media/AdminMessagesMedia.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span><span>Contact &amp; Messages</span></span>
+          <span class="px-1.5 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm tabular-nums">3</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span>Site Settings &amp; Footer</span></span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t-2 border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <img src="/placeholder.png" alt="Rohanul Haque" class="w-10 h-10 object-cover object-top border-2 border-border rounded shrink-0">
+        <div class="min-w-0">
+          <div class="font-label text-label-lg leading-tight truncate">Rohanul Haque</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Admin</div>
+        </div>
+      </div>
+      <a href="../admin-login/AdminLogin.html" aria-label="Sign out" title="Sign out" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- TOP HEADER BAR -->
+    <header class="h-[72px] shrink-0 bg-light-secondary-background dark:bg-dark-secondary-background border-b-2 border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-label text-label-lg">RHR Admin / Overview</span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-light-foreground"></span>
+          <span>Live CMS</span>
+        </span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+          <span class="material-symbols-outlined text-[20px] hidden dark:inline" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../home-desktop/HomeDesktop.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm">
+          <img src="/placeholder.png" alt="Rohan logo" class="w-7 h-7 object-cover object-top border border-border rounded">
+          <span class="font-label text-label-lg">Rohan Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CANVAS -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Header + Quick Actions -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+        <div class="min-w-0 flex-1">
+          <h1 class="font-headline text-headline-lg">Dashboard Overview</h1>
+          <p class="font-body text-body-md text-light-muted dark:text-dark-muted">Real-time snapshot of your portfolio sections, publishing velocity, and client inquiries.</p>
+        </div>
+        <div class="shrink-0 flex items-center gap-gutter-sm">
+          <a href="../admin-projects/AdminProjects.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add Project</span>
+          </a>
+          <a href="../admin-blog-editor/AdminBlogEditor.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-lg bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+            <span>Write Blog Post</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 8 Comprehensive Stat Cards (4 Cards Per Row) -->
+      <section aria-label="Portfolio summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <div class="h-full bg-main text-main-foreground border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase">Total Projects</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-light-secondary-background text-light-foreground border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">12</span>
+            <span class="px-1.5 py-0.5 bg-light-secondary-background text-light-foreground border border-border rounded font-label text-label-sm whitespace-nowrap">+2 this mo</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase">Blog Posts</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-light-secondary-background text-light-foreground border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">124</span>
+            <span class="px-1.5 py-0.5 bg-light-secondary-background text-light-foreground border border-border rounded font-label text-label-sm whitespace-nowrap">+14% reads</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-accent-pink text-on-accent-pink border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase">Watch &amp; Learn</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-light-secondary-background text-light-foreground border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">24</span>
+            <span class="px-1.5 py-0.5 bg-light-secondary-background text-light-foreground border border-border rounded font-label text-label-sm whitespace-nowrap">18.4k views</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Core Team</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-main text-main-foreground border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">4</span>
+            <span class="px-1.5 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm whitespace-nowrap">All Active</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-accent-green text-on-accent-green border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase">Unread Messages</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-light-secondary-background text-light-foreground border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">3</span>
+            <span class="px-1.5 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm whitespace-nowrap">Reply &lt; 24h</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Experience &amp; Edu</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-accent-yellow text-on-accent-yellow border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">5</span>
+            <span class="px-1.5 py-0.5 bg-main text-main-foreground border border-border rounded font-label text-label-sm whitespace-nowrap">3 Work • 2 Edu</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Monthly Views</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-accent-pink text-on-accent-pink border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">43.6k</span>
+            <span class="px-1.5 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm whitespace-nowrap">+18% MoM</span>
+          </div>
+        </div>
+
+        <div class="h-full bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Live Sections</span>
+            <span class="w-9 h-9 shrink-0 inline-flex items-center justify-center bg-accent-green text-on-accent-green border-2 border-border rounded">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+            </span>
+          </div>
+          <div class="flex items-end justify-between gap-2">
+            <span class="font-headline font-black text-headline-lg tabular-nums leading-none">8/8</span>
+            <span class="px-1.5 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm whitespace-nowrap">100% Online</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Realistic Charts Row -->
+      <section aria-label="Analytics charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+        <!-- Grouped Bar Chart: Content Published Per Month -->
+        <div class="lg:col-span-7 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm">Content Published Per Month</h2>
+              <p class="font-body text-label-lg text-light-muted dark:text-dark-muted">Last 6 months across Blog Posts, Videos, and Projects</p>
+            </div>
+            <div class="flex flex-wrap gap-gutter-sm font-label text-label-sm">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-main border border-border inline-block"></span>Posts</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-accent-yellow border border-border inline-block"></span>Videos</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 bg-accent-pink border border-border inline-block"></span>Projects</span>
+            </div>
+          </div>
+
+          <!-- Chart Grid + Bars -->
+          <div class="flex gap-gutter-sm pt-gutter-sm">
+            <!-- Y-Axis Labels -->
+            <div class="flex flex-col justify-between h-52 pb-6 font-mono text-label-sm text-light-muted dark:text-dark-muted text-right pr-1 tabular-nums">
+              <span>20</span>
+              <span>15</span>
+              <span>10</span>
+              <span>5</span>
+              <span>0</span>
+            </div>
+
+            <!-- Bars & X-Axis -->
+            <div class="flex-1 flex flex-col">
+              <div class="relative h-48 border-l-2 border-b-2 border-border flex items-end justify-between gap-gutter-sm px-gutter-sm">
+                <!-- Horizontal Reference Lines -->
+                <div class="absolute inset-x-0 bottom-1/4 border-t border-dashed border-border/30 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-2/4 border-t border-dashed border-border/30 pointer-events-none"></div>
+                <div class="absolute inset-x-0 bottom-3/4 border-t border-dashed border-border/30 pointer-events-none"></div>
+
+                <!-- Jul -->
+                <div class="flex-1 h-full flex items-end justify-center gap-1 z-10">
+                  <div class="w-1/3 bg-main border-2 border-border h-[45%]" title="Jul Posts: 9"></div>
+                  <div class="w-1/3 bg-accent-yellow border-2 border-border h-[20%]" title="Jul Videos: 4"></div>
+                  <div class="w-1/3 bg-accent-pink border-2 border-border h-[10%]" title="Jul Projects: 2"></div>
+                </div>
+                <!-- Aug -->
+                <div class="flex-1 h-full flex items-end justify-center gap-1 z-10">
+                  <div class="w-1/3 bg-main border-2 border-border h-[60%]" title="Aug Posts: 12"></div>
+                  <div class="w-1/3 bg-accent-yellow border-2 border-border h-[30%]" title="Aug Videos: 6"></div>
+                  <div class="w-1/3 bg-accent-pink border-2 border-border h-[15%]" title="Aug Projects: 3"></div>
+                </div>
+                <!-- Sep -->
+                <div class="flex-1 h-full flex items-end justify-center gap-1 z-10">
+                  <div class="w-1/3 bg-main border-2 border-border h-[70%]" title="Sep Posts: 14"></div>
+                  <div class="w-1/3 bg-accent-yellow border-2 border-border h-[40%]" title="Sep Videos: 8"></div>
+                  <div class="w-1/3 bg-accent-pink border-2 border-border h-[10%]" title="Sep Projects: 2"></div>
+                </div>
+                <!-- Oct -->
+                <div class="flex-1 h-full flex items-end justify-center gap-1 z-10">
+                  <div class="w-1/3 bg-main border-2 border-border h-[55%]" title="Oct Posts: 11"></div>
+                  <div class="w-1/3 bg-accent-yellow border-2 border-border h-[25%]" title="Oct Videos: 5"></div>
+                  <div class="w-1/3 bg-accent-pink border-2 border-border h-[15%]" title="Oct Projects: 3"></div>
+                </div>
+                <!-- Nov -->
+                <div class="flex-1 h-full flex items-end justify-center gap-1 z-10">
+                  <div class="w-1/3 bg-main border-2 border-border h-[80%]" title="Nov Posts: 16"></div>
+                  <div class="w-1/3 bg-accent-yellow border-2 border-border h-[35%]" title="Nov Videos: 7"></div>
+                  <div class="w-1/3 bg-accent-pink border-2 border-border h-[20%]" title="Nov Projects: 4"></div>
+                </div>
+                <!-- Dec -->
+                <div class="flex-1 h-full flex items-end justify-center gap-1 z-10">
+                  <div class="w-1/3 bg-main border-2 border-border h-[95%]" title="Dec Posts: 19"></div>
+                  <div class="w-1/3 bg-accent-yellow border-2 border-border h-[50%]" title="Dec Videos: 10"></div>
+                  <div class="w-1/3 bg-accent-pink border-2 border-border h-[25%]" title="Dec Projects: 5"></div>
+                </div>
+              </div>
+
+              <!-- X-Axis Month Labels -->
+              <div class="flex items-center justify-between gap-gutter-sm px-gutter-sm pt-2 font-label font-bold text-label-sm text-light-foreground dark:text-dark-foreground text-center">
+                <span class="flex-1">Jul</span>
+                <span class="flex-1">Aug</span>
+                <span class="flex-1">Sep</span>
+                <span class="flex-1">Oct</span>
+                <span class="flex-1">Nov</span>
+                <span class="flex-1">Dec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complementary Chart: Portfolio Views Distribution -->
+        <div class="lg:col-span-5 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-headline text-headline-sm">Traffic by Portfolio Section</h2>
+              <p class="font-body text-label-lg text-light-muted dark:text-dark-muted">30-day visitor distribution</p>
+            </div>
+            <span class="px-2 py-1 bg-accent-green text-on-accent-green border-2 border-border rounded font-mono text-label-sm font-bold tabular-nums">43.6k views</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span>Blog Articles</span>
+                <span class="font-mono tabular-nums">42% • 18.4k</span>
+              </div>
+              <div class="w-full h-5 bg-light-background dark:bg-dark-background border-2 border-border rounded overflow-hidden">
+                <div class="h-full w-[42%] bg-main border-r-2 border-border"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span>Projects Showcase</span>
+                <span class="font-mono tabular-nums">28% • 12.1k</span>
+              </div>
+              <div class="w-full h-5 bg-light-background dark:bg-dark-background border-2 border-border rounded overflow-hidden">
+                <div class="h-full w-[28%] bg-accent-yellow border-r-2 border-border"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span>Watch &amp; Learn Videos</span>
+                <span class="font-mono tabular-nums">19% • 8.3k</span>
+              </div>
+              <div class="w-full h-5 bg-light-background dark:bg-dark-background border-2 border-border rounded overflow-hidden">
+                <div class="h-full w-[19%] bg-accent-pink border-r-2 border-border"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm">
+                <span>About &amp; Resume</span>
+                <span class="font-mono tabular-nums">11% • 4.8k</span>
+              </div>
+              <div class="w-full h-5 bg-light-background dark:bg-dark-background border-2 border-border rounded overflow-hidden">
+                <div class="h-full w-[11%] bg-accent-green border-r-2 border-border"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t-2 border-border flex items-center justify-between font-label text-label-sm">
+            <span class="text-light-muted dark:text-dark-muted">Top referrer: LinkedIn (38%)</span>
+            <a href="../admin-import/AdminImport.html" class="underline font-bold">Open Import Center →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Messages Table & Portfolio Sections Status -->
+      <section aria-label="Recent messages and section statuses" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Realistic Neo-Brutalist Messages Table (8 cols) -->
+        <div class="lg:col-span-8 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow overflow-hidden">
+          <div class="p-gutter-md border-b-2 border-border flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-sm">Recent Contact Messages</h2>
+              <p class="font-body text-label-lg text-light-muted dark:text-dark-muted">Latest client inquiries from the public Contact page</p>
+            </div>
+            <a href="../admin-messages-media/AdminMessagesMedia.html" class="min-h-[44px] inline-flex items-center px-gutter-md bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-sm">View All Messages</a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-main text-main-foreground border-b-2 border-border">
+                <tr>
+                  <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Sender &amp; Email</th>
+                  <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Subject</th>
+                  <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Category</th>
+                  <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Status</th>
+                  <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Received</th>
+                  <th class="px-3 py-gutter-sm font-label text-label-sm uppercase text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y-2 divide-border">
+                <tr>
+                  <td class="px-3 py-gutter-sm">
+                    <div class="font-label text-label-lg">Tariqul Islam</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">tariqul@dhakatech.io</div>
+                  </td>
+                  <td class="px-3 py-gutter-sm font-body text-label-lg">Next.js SaaS MVP</td>
+                  <td class="px-3 py-gutter-sm font-label text-label-sm">Freelance</td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap"><span class="px-2 py-0.5 bg-accent-pink text-on-accent-pink border border-border rounded font-label text-label-sm">Unread</span></td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap font-mono text-label-sm text-light-muted dark:text-dark-muted">14m ago</td>
+                  <td class="px-3 py-gutter-sm text-right whitespace-nowrap"><a href="../admin-messages-media/AdminMessagesMedia.html" class="min-h-[44px] inline-flex items-center px-3 bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-gutter-sm">
+                    <div class="font-label text-label-lg">Sarah Chen</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">sarah@cloudscale.dev</div>
+                  </td>
+                  <td class="px-3 py-gutter-sm font-body text-label-lg">Senior Full Stack Role</td>
+                  <td class="px-3 py-gutter-sm font-label text-label-sm">Hiring</td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap"><span class="px-2 py-0.5 bg-accent-pink text-on-accent-pink border border-border rounded font-label text-label-sm">Unread</span></td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap font-mono text-label-sm text-light-muted dark:text-dark-muted">2h ago</td>
+                  <td class="px-3 py-gutter-sm text-right whitespace-nowrap"><a href="../admin-messages-media/AdminMessagesMedia.html" class="min-h-[44px] inline-flex items-center px-3 bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-gutter-sm">
+                    <div class="font-label text-label-lg">Nabil Ahmed</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">nabil@martbd.com</div>
+                  </td>
+                  <td class="px-3 py-gutter-sm font-body text-label-lg">E-Commerce Speed Audit</td>
+                  <td class="px-3 py-gutter-sm font-label text-label-sm">Consulting</td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap"><span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Replied</span></td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap font-mono text-label-sm text-light-muted dark:text-dark-muted">1d ago</td>
+                  <td class="px-3 py-gutter-sm text-right whitespace-nowrap"><a href="../admin-messages-media/AdminMessagesMedia.html" class="min-h-[44px] inline-flex items-center px-3 bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">View</a></td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-gutter-sm">
+                    <div class="font-label text-label-lg">Ayesha Rahman</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">ayesha@techsummit.org</div>
+                  </td>
+                  <td class="px-3 py-gutter-sm font-body text-label-lg">Dhaka JS Speaker Invite</td>
+                  <td class="px-3 py-gutter-sm font-label text-label-sm">Speaking</td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap"><span class="px-2 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm">Read</span></td>
+                  <td class="px-3 py-gutter-sm whitespace-nowrap font-mono text-label-sm text-light-muted dark:text-dark-muted">3d ago</td>
+                  <td class="px-3 py-gutter-sm text-right whitespace-nowrap"><a href="../admin-messages-media/AdminMessagesMedia.html" class="min-h-[44px] inline-flex items-center px-3 bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">View</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Compact Portfolio Sections Status Panel (4 cols) -->
+        <div class="lg:col-span-4 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm">Portfolio Sections Status</h2>
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="../admin-sections/AdminSections.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Hero &amp; About</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+            <a href="../admin-experience/AdminExperience.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Experience &amp; Education</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+            <a href="../admin-projects/AdminProjects.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Projects</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+            <a href="../admin-team/AdminTeam.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Core Team</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+            <a href="../admin-blog-editor/AdminBlogEditor.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Blogs</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+            <a href="../admin-videos-projects/AdminVideosProjects.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Videos</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+            <a href="../admin-messages-media/AdminMessagesMedia.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Contact</span>
+              <span class="px-2 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm">Open to Work</span>
+            </a>
+            <a href="../admin-settings/AdminSettings.html" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex items-center justify-between hover:bg-main/15">
+              <span class="font-label text-label-lg">Footer</span>
+              <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Live</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+  </script>
+
+
+</body></html>

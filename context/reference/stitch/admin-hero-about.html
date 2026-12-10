@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hero &amp; About — RHR Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main': '#88AAEE',
+        'main-foreground': '#000000',
+        'border': '#000000',
+        'shadow': '#000000',
+        'accent-yellow': '#FFDC58',
+        'on-accent-yellow': '#000000',
+        'accent-pink': '#FF6B6B',
+        'on-accent-pink': '#000000',
+        'accent-green': '#A3E636',
+        'on-accent-green': '#000000',
+        'error': '#FF6B6B',
+        'on-error': '#000000',
+        'success': '#A3E636',
+        'on-success': '#000000',
+        'warning': '#FFDC58',
+        'on-warning': '#000000',
+        'light-background': '#DFE5F2',
+        'light-on-background': '#000000',
+        'light-secondary-background': '#FFFFFF',
+        'light-on-secondary-background': '#000000',
+        'light-foreground': '#000000',
+        'light-muted': '#4A505E',
+        'dark-background': '#272933',
+        'dark-on-background': '#E6E6E6',
+        'dark-secondary-background': '#212121',
+        'dark-on-secondary-background': '#E6E6E6',
+        'dark-foreground': '#E6E6E6',
+        'dark-muted': '#A1A7B5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '3px',
+        'DEFAULT': '5px',
+        'md': '5px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '64px',
+        'section-desktop': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'bangla': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'bangla-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'bangla-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&amp;family=Hind+Siliguri:wght@500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #000000; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #000000; }
+    .brutal-press:hover { transform: translate(4px, 4px); box-shadow: none; }
+    .brutal-press-sm:hover { transform: translate(2px, 2px); box-shadow: none; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background bg-dot-grid text-light-foreground dark:text-dark-foreground font-body antialiased flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LOCKED LEFT SIDEBAR -->
+  <aside class="w-64 shrink-0 min-h-[1024px] bg-light-secondary-background dark:bg-dark-secondary-background border-r-2 border-border flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b-2 border-border">
+        <span class="inline-flex items-center justify-center w-10 h-10 bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-headline font-black shrink-0">RHR</span>
+        <div>
+          <div class="font-headline font-extrabold text-body-md leading-tight">RHR Admin</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Portfolio CMS</div>
+        </div>
+      </div>
+
+      <nav aria-label="Dashboard navigation" class="flex flex-col gap-1">
+        <a href="../admin-overview/AdminOverview.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></span>
+        </a>
+        <a href="../admin-sections/AdminSections.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>Hero &amp; About</span></span>
+        </a>
+        <a href="../admin-experience/AdminExperience.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span>Experience &amp; Education</span></span>
+        </a>
+        <a href="../admin-projects/AdminProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Projects</span></span>
+        </a>
+        <a href="../admin-team/AdminTeam.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span><span>Core Team</span></span>
+        </a>
+        <a href="../admin-blog-editor/AdminBlogEditor.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span><span>Blog Posts</span></span>
+        </a>
+        <a href="../admin-videos-projects/AdminVideosProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span><span>Watch &amp; Learn</span></span>
+        </a>
+        <a href="../admin-messages-media/AdminMessagesMedia.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span><span>Contact &amp; Messages</span></span>
+          <span class="px-1.5 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm tabular-nums">3</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span>Site Settings &amp; Footer</span></span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t-2 border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <img src="/placeholder.png" alt="Rohanul Haque" class="w-10 h-10 object-cover object-top border-2 border-border rounded shrink-0">
+        <div class="min-w-0">
+          <div class="font-label text-label-lg leading-tight truncate">Rohanul Haque</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Admin</div>
+        </div>
+      </div>
+      <a href="../admin-login/AdminLogin.html" aria-label="Sign out" title="Sign out" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- LOCKED TOP HEADER BAR -->
+    <header class="h-[72px] shrink-0 bg-light-secondary-background dark:bg-dark-secondary-background border-b-2 border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="font-label text-label-lg">RHR Admin / Hero &amp; About</div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+          <span class="material-symbols-outlined text-[20px] hidden dark:inline" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../home-desktop/HomeDesktop.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded">
+          <img src="/placeholder.png" alt="Rohan" class="w-7 h-7 object-cover object-top border border-border rounded">
+          <span class="font-label text-label-lg">Rohan Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE CONTENT -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg">Hero &amp; About Editor</h1>
+          <p class="font-body text-body-md text-light-muted dark:text-dark-muted">Manage your public Hero &amp; About sections, visibility toggles, CTAs, and portrait media.</p>
+        </div>
+        <button type="button" class="shrink-0 min-h-[44px] px-gutter-lg bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg whitespace-nowrap">Save Hero &amp; About</button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- LEFT COLUMN: HERO & ABOUT FORM CONTROLS -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <!-- HERO SECTION CARD -->
+          <section aria-label="Hero section controls" class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-border">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm">Hero Section</h2>
+                <span id="hero-status-badge" class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Visible</span>
+              </div>
+              <button id="toggle-hero-visibility" type="button" role="switch" aria-checked="true" aria-label="Show or hide Hero section" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+                <span class="font-label text-label-sm uppercase">Show Section</span>
+                <span id="hero-switch-track" class="relative inline-flex items-center w-11 h-6 bg-accent-green border-2 border-border rounded-full transition-colors">
+                  <span id="hero-switch-knob" class="inline-block w-4 h-4 bg-light-secondary-background border-2 border-border rounded-full translate-x-5 transition-transform"></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Greeting Badge</span>
+                <input id="input-hero-badge" type="text" value="Hello, I&#39;m" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Full Name</span>
+                <input id="input-hero-name" type="text" value="Rohanul Haque Rohan" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg">Hero Intro</span>
+              <textarea id="input-hero-intro" rows="3" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">I engineer fast, scalable full-stack web applications from Dhaka, Bangladesh — turning complex product ideas into crisp React, Next.js, Node.js, and MongoDB experiences.</textarea>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase">Primary CTA Label</span>
+                <input id="input-hero-cta1-label" type="text" value="Download CV" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase">Primary CTA Link</span>
+                <input id="input-hero-cta1-link" type="text" value="#about" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase">Secondary CTA Label</span>
+                <input id="input-hero-cta2-label" type="text" value="Contact Me" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase">Secondary CTA Link</span>
+                <input id="input-hero-cta2-link" type="text" value="#contact" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+              </label>
+            </div>
+
+            <!-- Hero Portrait Upload / Preview -->
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-lg">Hero Portrait</span>
+              <div class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img src="/placeholder.png" alt="Hero portrait thumbnail" class="w-14 h-14 object-cover object-top bg-main border-2 border-border rounded shrink-0">
+                  <div class="min-w-0">
+                    <div class="font-label text-label-lg truncate">hero-bd2dd5.png</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">512 × 540 • Public Hero Card</div>
+                  </div>
+                </div>
+                <label class="cursor-pointer min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                  <span>Replace Image</span>
+                  <input type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- ABOUT SECTION CARD -->
+          <section aria-label="About section controls" class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-border">
+              <div class="flex items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-sm">About Section</h2>
+                <span id="about-status-badge" class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Visible</span>
+              </div>
+              <button id="toggle-about-visibility" type="button" role="switch" aria-checked="true" aria-label="Show or hide About section" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+                <span class="font-label text-label-sm uppercase">Show Section</span>
+                <span id="about-switch-track" class="relative inline-flex items-center w-11 h-6 bg-accent-green border-2 border-border rounded-full transition-colors">
+                  <span id="about-switch-knob" class="inline-block w-4 h-4 bg-light-secondary-background border-2 border-border rounded-full translate-x-5 transition-transform"></span>
+                </span>
+              </button>
+            </div>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg">Paragraph 1</span>
+              <textarea id="input-about-p1" rows="3" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">I&#39;m a MERN Stack Developer based in Dhaka with over 3 years of hands-on experience building full-stack SaaS dashboards, e-commerce marketplaces, and developer tools.</textarea>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg">Paragraph 2</span>
+              <textarea id="input-about-p2" rows="3" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">Outside client work, I write technical deep-dives in English and Bangla on Next.js, MongoDB indexing, and system architecture across LinkedIn, Facebook, and my personal blog.</textarea>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase">CV File / URL (&#34;Download CV&#34;)</span>
+                <input id="input-about-cv" type="text" value="/assets/Rohanul-Haque-Rohan-CV.pdf" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm uppercase">&#34;See Work&#34; Button Link</span>
+                <input id="input-about-work-link" type="text" value="#projects" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+              </label>
+            </div>
+
+            <!-- About Portrait Upload / Preview -->
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-lg">About Portrait</span>
+              <div class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <img src="/placeholder.png" alt="About portrait thumbnail" class="w-14 h-14 object-cover object-top bg-main border-2 border-border rounded shrink-0">
+                  <div class="min-w-0">
+                    <div class="font-label text-label-lg truncate">about-4ae413.png</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">512 × 669 • Public About Card</div>
+                  </div>
+                </div>
+                <label class="cursor-pointer min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                  <span>Replace Image</span>
+                  <input type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE MINI-PREVIEW -->
+        <aside aria-label="Live mini-preview" class="lg:col-span-5 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b-2 border-border">
+            <span class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Live Mini-Preview</span>
+            <span class="px-2 py-0.5 bg-main text-main-foreground border border-border rounded font-label text-label-sm">Synced</span>
+          </div>
+
+          <!-- Hero Preview Block -->
+          <div id="preview-hero-card" class="p-gutter-md bg-light-background dark:bg-dark-background border-2 border-border rounded flex flex-col gap-gutter-sm transition-opacity">
+            <div class="flex items-center justify-between gap-2">
+              <span id="preview-hero-badge" class="w-fit px-2 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm">Hello, I&#39;m</span>
+              <span id="preview-hero-state" class="px-1.5 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Hero: Visible</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+              <div class="sm:col-span-8 flex flex-col gap-1.5">
+                <div id="preview-hero-name" class="font-headline font-black text-headline-sm leading-tight">Rohanul Haque Rohan</div>
+                <p id="preview-hero-intro" class="font-body text-label-lg text-light-muted dark:text-dark-muted">I engineer fast, scalable full-stack web applications from Dhaka, Bangladesh — turning complex product ideas into crisp React, Next.js, Node.js, and MongoDB experiences.</p>
+              </div>
+              <div class="sm:col-span-4">
+                <div class="aspect-[3/4] bg-main border-2 border-border rounded overflow-hidden">
+                  <img src="/placeholder.png" alt="Hero portrait preview" class="w-full h-full object-cover object-bottom">
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+              <span id="preview-hero-cta1" class="px-2.5 py-1 bg-main text-main-foreground border border-border rounded font-label text-label-sm">Download CV</span>
+              <span id="preview-hero-cta2" class="px-2.5 py-1 bg-light-secondary-background dark:bg-dark-secondary-background border border-border rounded font-label text-label-sm">Contact Me</span>
+            </div>
+          </div>
+
+          <!-- About Preview Block -->
+          <div id="preview-about-card" class="p-gutter-md bg-light-background dark:bg-dark-background border-2 border-border rounded flex flex-col gap-gutter-sm transition-opacity">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm uppercase">About Me</span>
+              <span id="preview-about-state" class="px-1.5 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">About: Visible</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-start">
+              <div class="sm:col-span-4">
+                <div class="aspect-[4/3] bg-main border-2 border-border rounded overflow-hidden">
+                  <img src="/placeholder.png" alt="About portrait preview" class="w-full h-full object-cover object-[50%_26%]">
+                </div>
+              </div>
+              <div class="sm:col-span-8 flex flex-col gap-1.5">
+                <p id="preview-about-p1" class="font-body text-label-lg">I&#39;m a MERN Stack Developer based in Dhaka with over 3 years of hands-on experience building full-stack SaaS dashboards, e-commerce marketplaces, and developer tools.</p>
+                <p id="preview-about-p2" class="font-body text-label-sm text-light-muted dark:text-dark-muted">Outside client work, I write technical deep-dives in English and Bangla on Next.js, MongoDB indexing, and system architecture across LinkedIn, Facebook, and my personal blog.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+              <span class="px-2.5 py-1 bg-main text-main-foreground border border-border rounded font-label text-label-sm">Download CV</span>
+              <span class="px-2.5 py-1 bg-light-secondary-background dark:bg-dark-secondary-background border border-border rounded font-label text-label-sm">See Work →</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+
+    function bindPreview(inputId, previewId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      if (input && preview) {
+        input.addEventListener('input', () => {
+          preview.textContent = input.value;
+        });
+      }
+    }
+
+    bindPreview('input-hero-badge', 'preview-hero-badge');
+    bindPreview('input-hero-name', 'preview-hero-name');
+    bindPreview('input-hero-intro', 'preview-hero-intro');
+    bindPreview('input-hero-cta1-label', 'preview-hero-cta1');
+    bindPreview('input-hero-cta2-label', 'preview-hero-cta2');
+    bindPreview('input-about-p1', 'preview-about-p1');
+    bindPreview('input-about-p2', 'preview-about-p2');
+
+    function setupVisibilityToggle(btnId, trackId, knobId, statusBadgeId, previewStateId, previewCardId, labelPrefix) {
+      const btn = document.getElementById(btnId);
+      const track = document.getElementById(trackId);
+      const knob = document.getElementById(knobId);
+      const statusBadge = document.getElementById(statusBadgeId);
+      const previewState = document.getElementById(previewStateId);
+      const previewCard = document.getElementById(previewCardId);
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const nextVisible = btn.getAttribute('aria-checked') !== 'true';
+        btn.setAttribute('aria-checked', String(nextVisible));
+
+        if (nextVisible) {
+          track.classList.remove('bg-light-muted/30');
+          track.classList.add('bg-accent-green');
+          knob.classList.add('translate-x-5');
+          knob.classList.remove('translate-x-0.5');
+          statusBadge.textContent = 'Visible';
+          statusBadge.className = 'px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm';
+          previewState.textContent = labelPrefix + ': Visible';
+          previewState.className = 'px-1.5 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm';
+          previewCard.classList.remove('opacity-50', 'border-dashed');
+        } else {
+          track.classList.remove('bg-accent-green');
+          track.classList.add('bg-light-muted/30');
+          knob.classList.remove('translate-x-5');
+          knob.classList.add('translate-x-0.5');
+          statusBadge.textContent = 'Hidden';
+          statusBadge.className = 'px-2 py-0.5 bg-accent-pink text-on-accent-pink border border-border rounded font-label text-label-sm';
+          previewState.textContent = labelPrefix + ': Hidden';
+          previewState.className = 'px-1.5 py-0.5 bg-accent-pink text-on-accent-pink border border-border rounded font-label text-label-sm';
+          previewCard.classList.add('opacity-50', 'border-dashed');
+        }
+      });
+    }
+
+    setupVisibilityToggle('toggle-hero-visibility', 'hero-switch-track', 'hero-switch-knob', 'hero-status-badge', 'preview-hero-state', 'preview-hero-card', 'Hero');
+    setupVisibilityToggle('toggle-about-visibility', 'about-switch-track', 'about-switch-knob', 'about-status-badge', 'preview-about-state', 'preview-about-card', 'About');
+  </script>
+
+
+</body></html>

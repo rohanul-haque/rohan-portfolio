@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Rohanul Haque Rohan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main': '#88AAEE',
+        'main-foreground': '#000000',
+        'border': '#000000',
+        'shadow': '#000000',
+        'accent-yellow': '#FFDC58',
+        'on-accent-yellow': '#000000',
+        'accent-pink': '#FF6B6B',
+        'on-accent-pink': '#000000',
+        'accent-green': '#A3E636',
+        'on-accent-green': '#000000',
+        'error': '#FF6B6B',
+        'on-error': '#000000',
+        'success': '#A3E636',
+        'on-success': '#000000',
+        'warning': '#FFDC58',
+        'on-warning': '#000000',
+        'light-background': '#DFE5F2',
+        'light-on-background': '#000000',
+        'light-secondary-background': '#FFFFFF',
+        'light-on-secondary-background': '#000000',
+        'light-foreground': '#000000',
+        'light-muted': '#4A505E',
+        'dark-background': '#272933',
+        'dark-on-background': '#E6E6E6',
+        'dark-secondary-background': '#212121',
+        'dark-on-secondary-background': '#E6E6E6',
+        'dark-foreground': '#E6E6E6',
+        'dark-muted': '#A1A7B5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '3px',
+        'DEFAULT': '5px',
+        'md': '5px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '64px',
+        'section-desktop': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'bangla': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'bangla-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'bangla-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&amp;family=Hind+Siliguri:wght@500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #000000; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #000000; }
+    .brutal-press:hover { transform: translate(4px, 4px); box-shadow: none; }
+    .brutal-press-sm:hover { transform: translate(2px, 2px); box-shadow: none; }
+    .bg-dot-grid { background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px); background-size: 24px 24px; }
+    .dark .bg-dot-grid { background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px); }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground font-body bg-dot-grid antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- GLOBAL NAVBAR -->
+  <header class="sticky top-0 z-40 h-[72px] bg-light-secondary-background dark:bg-dark-secondary-background border-b-2 border-border">
+    <div class="max-w-[1200px] mx-auto h-full px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-border focus-visible:outline-offset-2 rounded">
+          <span class="inline-flex items-center justify-center w-12 h-12 bg-main border-2 border-border rounded brutal-shadow-sm overflow-hidden shrink-0">
+            <img src="/placeholder.png" alt="Rohan" class="w-full h-full object-cover object-top">
+          </span>
+          <span class="font-headline font-black text-headline-sm tracking-tight">Rohan</span>
+        </a>
+      </div>
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-xs">
+        <a href="#home" class="inline-flex items-center min-h-[44px] px-gutter-md text-light-foreground dark:text-dark-foreground border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">Home</a>
+        <a href="#about" class="inline-flex items-center min-h-[44px] px-gutter-md text-light-foreground dark:text-dark-foreground border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">About</a>
+        <a href="#projects" class="inline-flex items-center min-h-[44px] px-gutter-md text-light-foreground dark:text-dark-foreground border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">Projects</a>
+        <a href="#blog" class="inline-flex items-center min-h-[44px] px-gutter-md text-light-foreground dark:text-dark-foreground border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">Blog</a>
+        <a href="#videos" class="inline-flex items-center min-h-[44px] px-gutter-md text-light-foreground dark:text-dark-foreground border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">Videos</a>
+        <a href="#contact" class="inline-flex items-center min-h-[44px] px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-lg">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button id="theme-toggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-[44px] h-[44px] bg-light-secondary-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="#contact" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg bg-main text-main-foreground border-2 border-border rounded brutal-shadow brutal-press transition-transform duration-press ease-press font-label text-label-lg">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TOP BANNER BLOCK -->
+    <section class="bg-main text-main-foreground border-b-2 border-border py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-display text-display-md">Contact Me</h1>
+          <p class="font-bangla text-bangla-lg">চলুন কথা বলি — Let&#39;s talk about your next build.</p>
+        </div>
+        <span class="px-gutter-md py-gutter-xs bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow-sm font-label text-label-lg">Available for projects ✱</span>
+      </div>
+    </section>
+
+    <section class="py-section-desktop">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left Info Cards -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span class="w-fit px-gutter-md py-1 bg-accent-green text-on-accent-green border-2 border-border rounded brutal-shadow-sm font-label text-label-sm uppercase">Usually replies within 24 hours</span>
+          <div class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg">
+            <div class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Email</div>
+            <div class="font-mono text-body-lg font-bold">rohan@rohanulhaque.dev</div>
+          </div>
+          <div class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg">
+            <div class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Phone / WhatsApp</div>
+            <div class="font-mono text-body-lg font-bold">+880 1712-000000</div>
+          </div>
+          <div class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-lg">
+            <div class="font-label text-label-sm uppercase text-light-muted dark:text-dark-muted">Location</div>
+            <div class="font-headline text-body-lg font-bold">Dhaka, Bangladesh (GMT+6)</div>
+          </div>
+        </div>
+
+        <!-- Right Form Card -->
+        <div class="lg:col-span-7 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow p-gutter-xl flex flex-col gap-gutter-md">
+          <form class="flex flex-col gap-gutter-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Name</span>
+                <input type="text" placeholder="Your full name" class="min-h-[44px] px-gutter-md bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground placeholder:text-light-muted dark:placeholder:text-dark-muted border-2 border-border rounded">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Email</span>
+                <input type="email" value="bad-email" aria-invalid="true" class="min-h-[44px] px-gutter-md bg-accent-pink/20 text-light-foreground dark:text-dark-foreground border-2 border-accent-pink rounded">
+                <span class="font-label text-label-sm bg-accent-pink text-on-accent-pink px-2 py-0.5 rounded w-fit">Please enter a valid email</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Subject</span>
+                <select class="min-h-[44px] px-gutter-md bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground border-2 border-border rounded">
+                  <option>Project</option>
+                  <option>Job</option>
+                  <option>Collaboration</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Budget (Optional)</span>
+                <select class="min-h-[44px] px-gutter-md bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground border-2 border-border rounded">
+                  <option>$1,000 – $3,000</option>
+                  <option>$3,000 – $8,000</option>
+                  <option>$8,000+</option>
+                </select>
+              </label>
+            </div>
+            <label class="flex flex-col gap-1">
+              <div class="flex justify-between">
+                <span class="font-label text-label-lg">Message</span>
+                <span class="font-mono text-label-sm text-light-muted dark:text-dark-muted">0 / 1000</span>
+              </div>
+              <textarea rows="4" placeholder="Tell me about your timeline and goals..." class="p-gutter-md bg-light-background dark:bg-dark-background text-light-foreground dark:text-dark-foreground placeholder:text-light-muted dark:placeholder:text-dark-muted border-2 border-border rounded"></textarea>
+            </label>
+            <button type="submit" class="w-fit min-h-[44px] px-gutter-xl bg-main text-main-foreground border-2 border-border rounded brutal-shadow brutal-press transition-transform duration-press ease-press font-label text-label-lg">Send Message</button>
+          </form>
+
+          <div role="status" class="p-gutter-sm bg-accent-green text-on-accent-green border-2 border-border rounded font-label text-label-lg flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span>Toast: Message sent successfully!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 01 — GLOBAL FOOTER -->
+  <footer class="border-t-2 border-border bg-main text-main-foreground">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="#home" class="flex items-center gap-gutter-sm w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-border focus-visible:outline-offset-2 rounded">
+          <span class="inline-flex items-center justify-center w-12 h-12 bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm overflow-hidden shrink-0">
+            <img src="/placeholder.png" alt="Rohan" class="w-full h-full object-cover object-top">
+          </span>
+          <span class="font-headline font-black text-headline-sm tracking-tight">Rohan</span>
+        </a>
+        <p class="font-body text-body-md">MERN Stack Developer building crisp, fast web products from Dhaka.</p>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-lg uppercase">Quick Links</span>
+        <div class="grid grid-cols-2 gap-gutter-xs font-body text-body-md">
+          <a href="#home" class="hover:underline">Home</a>
+          <a href="#about" class="hover:underline">About</a>
+          <a href="#projects" class="hover:underline">Projects</a>
+          <a href="#blog" class="hover:underline">Blog</a>
+          <a href="#videos" class="hover:underline">Videos</a>
+          <a href="#contact" class="hover:underline">Contact</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-lg uppercase">Connect</span>
+        <div class="flex flex-wrap gap-gutter-xs">
+          <a href="#facebook" title="Facebook" aria-label="Facebook" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background text-light-on-secondary-background dark:text-dark-on-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path></svg></a>
+          <a href="#linkedin" title="LinkedIn" aria-label="LinkedIn" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background text-light-on-secondary-background dark:text-dark-on-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"></path></svg></a>
+          <a href="#instagram" title="Instagram" aria-label="Instagram" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background text-light-on-secondary-background dark:text-dark-on-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zm8.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg></a>
+          <a href="#github" title="GitHub" aria-label="GitHub" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background text-light-on-secondary-background dark:text-dark-on-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z"></path></svg></a>
+          <a href="#youtube" title="YouTube" aria-label="YouTube" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background text-light-on-secondary-background dark:text-dark-on-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.582 6.186a2.506 2.506 0 0 0-1.768-1.768C18.254 4 12 4 12 4s-6.254 0-7.814.418c-.86.23-1.538.908-1.768 1.768C2 7.746 2 12 2 12s0 4.254.418 5.814c.23.86.908 1.538 1.768 1.768C5.746 20 12 20 12 20s6.254 0 7.814-.418a2.506 2.506 0 0 0 1.768-1.768C22 16.254 22 12 22 12s0-4.254-.418-5.814zM10 15.464V8.536L16 12l-6 3.464z"></path></svg></a>
+        </div>
+        <span class="font-mono text-mono-md">rohan@rohanulhaque.dev</span>
+      </div>
+    </div>
+
+    <div class="border-t-2 border-border">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-md relative flex items-center justify-center">
+        <p class="font-body text-label-lg text-center pr-14 sm:pr-0">© 2026 Rohanul Haque Rohan. Built with Next.js &amp; a lot of black borders.</p>
+        <a href="#top" onclick="window.scrollTo({ top: 0, behavior: &#39;smooth&#39; }); return false;" aria-label="Back to top" title="Back to top" class="absolute right-gutter-lg inline-flex items-center justify-center w-11 h-11 bg-light-secondary-background dark:bg-dark-secondary-background text-light-on-secondary-background dark:text-dark-on-secondary-background border-2 border-border rounded-full brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+  </script>
+</body></html>

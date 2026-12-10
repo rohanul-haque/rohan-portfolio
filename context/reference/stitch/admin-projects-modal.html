@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects (Add / Edit Modal) — RHR Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main': '#88AAEE',
+        'main-foreground': '#000000',
+        'border': '#000000',
+        'shadow': '#000000',
+        'accent-yellow': '#FFDC58',
+        'on-accent-yellow': '#000000',
+        'accent-pink': '#FF6B6B',
+        'on-accent-pink': '#000000',
+        'accent-green': '#A3E636',
+        'on-accent-green': '#000000',
+        'error': '#FF6B6B',
+        'on-error': '#000000',
+        'success': '#A3E636',
+        'on-success': '#000000',
+        'warning': '#FFDC58',
+        'on-warning': '#000000',
+        'light-background': '#DFE5F2',
+        'light-on-background': '#000000',
+        'light-secondary-background': '#FFFFFF',
+        'light-on-secondary-background': '#000000',
+        'light-foreground': '#000000',
+        'light-muted': '#4A505E',
+        'dark-background': '#272933',
+        'dark-on-background': '#E6E6E6',
+        'dark-secondary-background': '#212121',
+        'dark-on-secondary-background': '#E6E6E6',
+        'dark-foreground': '#E6E6E6',
+        'dark-muted': '#A1A7B5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '3px',
+        'DEFAULT': '5px',
+        'md': '5px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '64px',
+        'section-desktop': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'bangla': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'bangla-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'bangla-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&amp;family=Hind+Siliguri:wght@500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #000000; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #000000; }
+    .brutal-press:hover { transform: translate(4px, 4px); box-shadow: none; }
+    .brutal-press-sm:hover { transform: translate(2px, 2px); box-shadow: none; }
+    .bg-dot-grid {
+      background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+    .dark .bg-dot-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background dark:bg-dark-background bg-dot-grid text-light-foreground dark:text-dark-foreground font-body antialiased relative flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- LOCKED LEFT SIDEBAR -->
+  <aside class="w-64 shrink-0 min-h-[1024px] bg-light-secondary-background dark:bg-dark-secondary-background border-r-2 border-border flex flex-col justify-between p-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm pb-gutter-md border-b-2 border-border">
+        <span class="inline-flex items-center justify-center w-10 h-10 bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-headline font-black shrink-0">RHR</span>
+        <div>
+          <div class="font-headline font-extrabold text-body-md leading-tight">RHR Admin</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Portfolio CMS</div>
+        </div>
+      </div>
+
+      <nav aria-label="Dashboard navigation" class="flex flex-col gap-1">
+        <a href="../admin-overview/AdminOverview.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Overview</span></span>
+        </a>
+        <a href="../admin-sections/AdminSections.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span><span>Hero &amp; About</span></span>
+        </a>
+        <a href="../admin-experience/AdminExperience.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span><span>Experience &amp; Education</span></span>
+        </a>
+        <a href="../admin-projects/AdminProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span><span>Projects</span></span>
+        </a>
+        <a href="../admin-team/AdminTeam.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">groups</span><span>Core Team</span></span>
+        </a>
+        <a href="../admin-blog-editor/AdminBlogEditor.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">article</span><span>Blog Posts</span></span>
+        </a>
+        <a href="../admin-videos-projects/AdminVideosProjects.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span><span>Watch &amp; Learn</span></span>
+        </a>
+        <a href="../admin-messages-media/AdminMessagesMedia.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span><span>Contact &amp; Messages</span></span>
+          <span class="px-1.5 py-0.5 bg-accent-yellow text-on-accent-yellow border border-border rounded font-label text-label-sm tabular-nums">3</span>
+        </a>
+        <a href="../admin-settings/AdminSettings.html" class="flex items-center justify-between min-h-[44px] px-gutter-sm border-2 border-transparent rounded font-label text-label-lg hover:bg-light-background dark:hover:bg-dark-background">
+          <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span><span>Site Settings &amp; Footer</span></span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-gutter-md border-t-2 border-border flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <img src="/placeholder.png" alt="Rohanul Haque" class="w-10 h-10 object-cover object-top border-2 border-border rounded shrink-0">
+        <div class="min-w-0">
+          <div class="font-label text-label-lg leading-tight truncate">Rohanul Haque</div>
+          <div class="font-label text-label-sm text-light-muted dark:text-dark-muted">Admin</div>
+        </div>
+      </div>
+      <a href="../admin-login/AdminLogin.html" aria-label="Sign out" title="Sign out" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press shrink-0">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN SHELL -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- LOCKED TOP HEADER BAR -->
+    <header class="h-[72px] shrink-0 bg-light-secondary-background dark:bg-dark-secondary-background border-b-2 border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="font-label text-label-lg">RHR Admin / Projects</div>
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme" class="w-11 h-11 inline-flex items-center justify-center bg-light-background dark:bg-dark-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press">
+          <span class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+          <span class="material-symbols-outlined text-[20px] hidden dark:inline" aria-hidden="true">light_mode</span>
+        </button>
+        <a href="../home-desktop/HomeDesktop.html" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">
+          <span>View Live Site</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+        </a>
+        <div class="min-h-[44px] inline-flex items-center gap-gutter-sm px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded">
+          <img src="/placeholder.png" alt="Rohan" class="w-7 h-7 object-cover object-top border border-border rounded">
+          <span class="font-label text-label-lg">Rohan Admin</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CLEAN BACKGROUND PAGE CONTENT -->
+    <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-lg">Projects Manager</h1>
+            <span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Section Visible</span>
+          </div>
+          <p class="font-body text-body-md text-light-muted dark:text-dark-muted">Reorder portfolio projects, toggle featured flags, and manage case studies shown on the Home &amp; Projects pages.</p>
+        </div>
+        <div class="shrink-0 flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" role="switch" aria-checked="true" aria-label="Show or hide Projects section" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm">
+            <span class="font-label text-label-sm uppercase">Show Section</span>
+            <span class="relative inline-flex items-center w-11 h-6 bg-accent-green border-2 border-border rounded-full">
+              <span class="inline-block w-4 h-4 bg-light-secondary-background border-2 border-border rounded-full translate-x-5"></span>
+            </span>
+          </button>
+          <button type="button" class="min-h-[44px] inline-flex items-center gap-gutter-xs px-gutter-md bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow-sm font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add Project</span>
+          </button>
+          <button type="button" class="min-h-[44px] px-gutter-lg bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-lg whitespace-nowrap">Save Changes</button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <button type="button" class="min-h-[44px] px-gutter-md bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-label text-label-sm">All (12)</button>
+          <button type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-label text-label-sm">Published (10)</button>
+          <button type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-label text-label-sm">Featured (4)</button>
+          <button type="button" class="min-h-[44px] px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded font-label text-label-sm">Draft (2)</button>
+        </div>
+        <div class="min-w-[240px] min-h-[44px] px-gutter-sm bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded flex items-center gap-2 text-light-muted dark:text-dark-muted font-body text-body-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span>Search projects...</span>
+        </div>
+      </div>
+
+      <div class="bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-main text-main-foreground border-b-2 border-border">
+            <tr>
+              <th class="w-10 px-3 py-gutter-sm"></th>
+              <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Project</th>
+              <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Category &amp; Stack</th>
+              <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Featured</th>
+              <th class="px-3 py-gutter-sm font-label text-label-sm uppercase">Status</th>
+              <th class="px-3 py-gutter-sm font-label text-label-sm uppercase text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y-2 divide-border">
+            <tr>
+              <td class="px-3 py-gutter-sm"><span class="material-symbols-outlined text-[20px] text-light-muted dark:text-dark-muted" aria-hidden="true">drag_indicator</span></td>
+              <td class="px-3 py-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="/placeholder.png" alt="DhakaMart" class="w-14 h-10 object-cover border-2 border-border rounded shrink-0">
+                  <div>
+                    <div class="font-headline font-bold text-body-md">DhakaMart E-Commerce</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">/projects/dhakamart</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-3 py-gutter-sm">
+                <div class="font-label text-label-sm mb-1">Full Stack</div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-1.5 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm">Next.js</span>
+                  <span class="px-1.5 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm">MongoDB</span>
+                </div>
+              </td>
+              <td class="px-3 py-gutter-sm"><input type="checkbox" checked aria-label="Featured DhakaMart" class="w-5 h-5 border-2 border-border rounded"></td>
+              <td class="px-3 py-gutter-sm whitespace-nowrap"><span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Published</span></td>
+              <td class="px-3 py-gutter-sm text-right whitespace-nowrap">
+                <span class="min-h-[44px] inline-flex items-center gap-1 px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">Edit</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="px-3 py-gutter-sm"><span class="material-symbols-outlined text-[20px] text-light-muted dark:text-dark-muted" aria-hidden="true">drag_indicator</span></td>
+              <td class="px-3 py-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <img src="/placeholder.png" alt="DevPulse" class="w-14 h-10 object-cover border-2 border-border rounded shrink-0">
+                  <div>
+                    <div class="font-headline font-bold text-body-md">DevPulse Analytics</div>
+                    <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">/projects/devpulse</div>
+                  </div>
+                </div>
+              </td>
+              <td class="px-3 py-gutter-sm">
+                <div class="font-label text-label-sm mb-1">SaaS</div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-1.5 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm">React</span>
+                  <span class="px-1.5 py-0.5 bg-light-background dark:bg-dark-background border border-border rounded font-mono text-label-sm">Node.js</span>
+                </div>
+              </td>
+              <td class="px-3 py-gutter-sm"><input type="checkbox" checked aria-label="Featured DevPulse" class="w-5 h-5 border-2 border-border rounded"></td>
+              <td class="px-3 py-gutter-sm whitespace-nowrap"><span class="px-2 py-0.5 bg-accent-green text-on-accent-green border border-border rounded font-label text-label-sm">Published</span></td>
+              <td class="px-3 py-gutter-sm text-right whitespace-nowrap">
+                <span class="min-h-[44px] inline-flex items-center gap-1 px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-label text-label-sm">Edit</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- DIMMED BACKDROP & CENTERED NEO-BRUTALIST MODAL -->
+  <div id="project-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" class="absolute inset-0 z-50 bg-border/55 flex items-start justify-center p-gutter-lg py-gutter-xl">
+    <div class="w-full max-w-[780px] bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow flex flex-col">
+      <div class="px-gutter-lg py-gutter-md border-b-2 border-border flex items-center justify-between gap-gutter-md bg-light-background dark:bg-dark-background">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 inline-flex items-center justify-center bg-accent-yellow text-on-accent-yellow border-2 border-border rounded brutal-shadow-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+          </span>
+          <div>
+            <h2 id="project-modal-title" class="font-headline text-headline-sm leading-tight">Add / Edit Project</h2>
+            <p class="font-body text-label-sm text-light-muted dark:text-dark-muted">Configure project metadata, links, case study details, and media.</p>
+          </div>
+        </div>
+        <a href="../admin-projects/AdminProjects.html" aria-label="Close modal" title="Close modal" class="w-11 h-11 inline-flex items-center justify-center bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </a>
+      </div>
+
+      <form class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <label class="md:col-span-5 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Project Title</span>
+            <input type="text" value="DhakaMart E-Commerce" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+          </label>
+          <label class="md:col-span-4 flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Category</span>
+            <select class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+              <option selected>Full Stack</option>
+              <option>Frontend</option>
+              <option>Backend</option>
+            </select>
+          </label>
+          <div class="md:col-span-3 flex items-center justify-between min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded">
+            <span class="font-label text-label-sm">Featured on Home</span>
+            <input type="checkbox" checked aria-label="Featured on Home" class="w-5 h-5 border-2 border-border rounded">
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase">Short Summary</span>
+          <input type="text" value="Multi-vendor e-commerce platform with bKash &amp; Stripe checkout and real-time inventory sync." class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+        </label>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Role</span>
+            <input type="text" value="Lead Full-Stack Developer" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Duration</span>
+            <input type="text" value="3 Months (2024)" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Tech Stack Tags</span>
+            <input type="text" value="Next.js, MongoDB, Tailwind CSS, Stripe" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Live Demo URL</span>
+            <input type="url" value="https://dhakamart.rohanulhaque.dev" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">Source Code URL</span>
+            <input type="url" value="https://github.com/rohanulhaque/dhakamart" class="min-h-[44px] px-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-mono text-label-lg">
+          </label>
+        </div>
+
+        <div class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="/placeholder.png" alt="DhakaMart cover" class="w-16 h-12 object-cover border-2 border-border rounded shrink-0">
+            <div>
+              <div class="font-label text-label-sm">Cover Image &amp; Screenshots</div>
+              <div class="font-mono text-label-sm text-light-muted dark:text-dark-muted">project_dhakamart.jpg + 3 gallery shots</div>
+            </div>
+          </div>
+          <label class="cursor-pointer min-h-[44px] inline-flex items-center gap-1 px-gutter-sm bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+            <span>Upload Media</span>
+            <input type="file" accept="image/*" multiple class="sr-only">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">The Problem</span>
+            <textarea rows="2" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">Local vendors struggled with slow checkout flows and out-of-sync stock counts during flash sales.</textarea>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm uppercase">The Solution</span>
+            <textarea rows="2" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">Built an atomic MongoDB inventory ledger with optimistic Next.js cart updates and dual bKash/Stripe webhooks.</textarea>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm uppercase">Key Features (One Per Line)</span>
+          <textarea rows="2" class="p-gutter-sm bg-light-background dark:bg-dark-background border-2 border-border rounded font-body text-body-md">Atomic stock reservation with Redis locks
+Real-time vendor payout &amp; order tracking dashboard</textarea>
+        </label>
+      </form>
+
+      <div class="px-gutter-lg py-gutter-md border-t-2 border-border bg-light-background dark:bg-dark-background flex items-center justify-end gap-gutter-sm">
+        <a href="../admin-projects/AdminProjects.html" class="min-h-[44px] inline-flex items-center justify-center px-gutter-md bg-light-secondary-background dark:bg-dark-secondary-background border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">Cancel</a>
+        <a href="../admin-projects/AdminProjects.html" class="min-h-[44px] inline-flex items-center justify-center gap-gutter-xs px-gutter-lg bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm brutal-press-sm transition-transform duration-press ease-press font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+          <span>Save Project</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+  </script>
+
+
+</body></html>
