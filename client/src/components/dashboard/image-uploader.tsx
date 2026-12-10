@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaRef } from "@rohan/shared";
+import type { MediaRef, MediaRefInput } from "@rohan/shared";
 import { ImagePlus } from "lucide-react";
 import { useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { IMAGE_TYPES, type UploadFolder, uploadMedia, validateUpload } from "@/lib/upload-media";
 
 type ImageUploaderProps = {
-  value: MediaRef | null | undefined;
+  value: MediaRefInput | null | undefined;
   onChange: (value: MediaRef | null) => void;
   folder: UploadFolder;
   /** e.g. "Public Hero Card" — shown after the dimensions. */
@@ -20,7 +20,7 @@ type ImageUploaderProps = {
   className?: string;
 };
 
-function describe(value: MediaRef, hint?: string): string {
+function describe(value: MediaRefInput, hint?: string): string {
   const size = value.width && value.height ? `${value.width} × ${value.height}` : value.format?.toUpperCase();
   return [size, hint].filter(Boolean).join(" • ");
 }

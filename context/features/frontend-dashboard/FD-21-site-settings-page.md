@@ -17,8 +17,8 @@ Header ("Live Config", Reset Defaults, Save Settings) and cards: Site Identity &
 One RHF form (`settingsUpdateSchema`) across cards; Save disabled until dirty; Reset Defaults → `alert-dialog` → `POST /admin/settings/reset` → `form.reset(data)`.
 
 ## Tasks
-- [ ] **1.** Cards.
-- [ ] **2.** Form wiring + save + reset.
+- [x] **1.** Cards.
+- [x] **2.** Form wiring + save + reset.
 - [ ] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance

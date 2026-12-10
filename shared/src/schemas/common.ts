@@ -32,3 +32,4 @@ export const seoFieldsSchema = z.object({
 export type Pagination = z.infer<typeof pagination>;
 export type MediaRef = z.infer<typeof mediaRefSchema>;
 export type SeoFields = z.infer<typeof seoFieldsSchema>;
+export type MediaRefInput = z.input<typeof mediaRefSchema>;

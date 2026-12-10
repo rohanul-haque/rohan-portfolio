@@ -52,3 +52,4 @@ export const contactSettingsSchema = z.object({
 export type SettingsUpdateInput = z.infer<typeof settingsUpdateSchema>;
 export type SectionVisibilityInput = z.infer<typeof sectionVisibilitySchema>;
 export type ContactSettingsInput = z.infer<typeof contactSettingsSchema>;
+export type SettingsFormInput = z.input<typeof settingsUpdateSchema>;
