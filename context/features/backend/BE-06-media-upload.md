@@ -21,11 +21,11 @@ Admin can upload an image (or the CV PDF) and gets back a `MediaRef`; replaced/d
 - Helper `cloudinaryUrl(url, "f_auto,q_auto,w_800")` for transformations.
 
 ## Tasks
-- [ ] **1.** Configure Cloudinary from env.
-- [ ] **2.** Write upload middleware with size/type checks.
-- [ ] **3.** Write Media model + service (upload, destroy).
-- [ ] **4.** Write routes on the admin router.
-- [ ] **5.** Tests with Cloudinary mocked: wrong type → 400, too large → 413, ok → 201.
+- [x] **1.** Configure Cloudinary from env.
+- [x] **2.** Write upload middleware with size/type checks.
+- [x] **3.** Write Media model + service (upload, destroy).
+- [x] **4.** Write routes on the admin router.
+- [x] **5.** Tests with Cloudinary mocked: wrong type → 400, too large → 413, ok → 201.
 
 ## Acceptance
 - A renamed `.exe` → `.png` is rejected.

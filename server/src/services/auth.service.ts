@@ -1,24 +1,31 @@
-import bcrypt from "bcrypt";
-import jwt, { type SignOptions } from "jsonwebtoken";
-import type { ChangePasswordInput, LoginInput } from "@rohan/shared";
 import { env } from "@/config/env";
 import { Admin } from "@/models/Admin";
 import { ApiError } from "@/utils/apiError";
+import type { ChangePasswordInput, LoginInput } from "@rohan/shared";
+import bcrypt from "bcrypt";
+import jwt, { type SignOptions } from "jsonwebtoken";
 
 const BCRYPT_COST = 12;
 const MAX_FAILED_LOGINS = 5;
 const LOCK_MS = 15 * 60 * 1000;
 
 let dummyHash: Promise<string> | undefined;
-const getDummyHash = (): Promise<string> => (dummyHash ??= bcrypt.hash("not-a-real-password", BCRYPT_COST));
+const getDummyHash = (): Promise<string> =>
+  (dummyHash ??= bcrypt.hash("not-a-real-password", BCRYPT_COST));
 
 export function signToken(adminId: string): string {
-  return jwt.sign({ sub: adminId }, env.JWT_SECRET, { expiresIn: env.JWT_EXPIRES_IN } as SignOptions);
+  return jwt.sign({ sub: adminId }, env.JWT_SECRET, {
+    expiresIn: env.JWT_EXPIRES_IN,
+  } as SignOptions);
 }
 
 export async function login({ email, password }: LoginInput) {
   const admin = await Admin.findOne({ email }).select("+passwordHash");
-  const invalid = new ApiError(401, "UNAUTHORIZED", "Invalid email or password");
+  const invalid = new ApiError(
+    401,
+    "UNAUTHORIZED",
+    "Invalid email or password",
+  );
 
   if (!admin) {
     await bcrypt.compare(password, await getDummyHash());
@@ -27,7 +34,11 @@ export async function login({ email, password }: LoginInput) {
 
   const now = Date.now();
   if (admin.lockUntil && admin.lockUntil.getTime() > now) {
-    throw new ApiError(423, "ACCOUNT_LOCKED", "Account temporarily locked. Try again later.");
+    throw new ApiError(
+      423,
+      "ACCOUNT_LOCKED",
+      "Account temporarily locked. Try again later.",
+    );
   }
 
   if (!(await bcrypt.compare(password, admin.passwordHash))) {
@@ -50,7 +61,10 @@ export async function login({ email, password }: LoginInput) {
   return { admin, token: signToken(admin.id) };
 }
 
-export async function changePassword(adminId: string, input: ChangePasswordInput) {
+export async function changePassword(
+  adminId: string,
+  input: ChangePasswordInput,
+) {
   const admin = await Admin.findById(adminId).select("+passwordHash");
   if (!admin) throw new ApiError(401, "UNAUTHORIZED", "Not authenticated");
   if (!(await bcrypt.compare(input.currentPassword, admin.passwordHash))) {
