@@ -1,8 +1,13 @@
-import pino from "pino";
 import { env } from "@/config/env";
+import pino from "pino";
 
 export const logger = pino({
-  level: env.NODE_ENV === "production" ? "info" : env.NODE_ENV === "test" ? "silent" : "debug",
+  level:
+    env.NODE_ENV === "production"
+      ? "info"
+      : env.NODE_ENV === "test"
+        ? "silent"
+        : "debug",
   redact: {
     paths: [
       "req.headers.cookie",

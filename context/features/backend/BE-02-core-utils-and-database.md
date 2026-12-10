@@ -42,12 +42,12 @@ export const seoFieldsSchema = z.object({ title: z.string().max(60).optional(), 
 ```
 
 ## Tasks
-- [ ] **1.** Write `db.ts` and connect before `listen` in `server.ts`.
-- [ ] **2.** Write ApiError + response helpers.
-- [ ] **3.** Write `validate` middleware.
-- [ ] **4.** Write error + notFound handlers and register them last in `app.ts`.
-- [ ] **5.** Write `paginate`, `uniqueSlug`, `sanitizeRichHtml`, `readingTime` with unit tests.
-- [ ] **6.** Write `_shared.ts` sub-schemas and `shared/src/schemas/common.ts`.
+- [x] **1.** Write `db.ts` and connect before `listen` in `server.ts`.
+- [x] **2.** Write ApiError + response helpers.
+- [x] **3.** Write `validate` middleware.
+- [x] **4.** Write error + notFound handlers and register them last in `app.ts`.
+- [x] **5.** Write `paginate`, `uniqueSlug`, `sanitizeRichHtml`, `readingTime` with unit tests.
+- [x] **6.** Write `_shared.ts` sub-schemas and `shared/src/schemas/common.ts`.
 
 ## Acceptance
 - Unknown route → 404 envelope; thrown ApiError → its status + envelope.

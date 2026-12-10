@@ -1,7 +1,22 @@
 import { app } from "@/app";
+import { connectDb, registerShutdown } from "@/config/db";
 import { env } from "@/config/env";
 import { logger } from "@/config/logger";
 
-app.listen(env.PORT, () => {
-  logger.info(`API listening on http://localhost:${env.PORT}/api/v1`);
+async function main(): Promise<void> {
+  await connectDb();
+  const server = app.listen(env.PORT, () => {
+    logger.info(`API listening on http://localhost:${env.PORT}/api/v1`);
+  });
+  registerShutdown(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        server.close((err) => (err ? reject(err) : resolve()));
+      }),
+  );
+}
+
+main().catch((err: unknown) => {
+  logger.error(err, "Failed to start server");
+  process.exit(1);
 });

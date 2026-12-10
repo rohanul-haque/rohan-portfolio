@@ -4,7 +4,9 @@ const optionalInDev = (schema: z.ZodString) =>
   process.env.NODE_ENV === "production" ? schema.min(1) : schema.optional();
 
 const envSchema = z.object({
-  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  NODE_ENV: z
+    .enum(["development", "test", "production"])
+    .default("development"),
   PORT: z.coerce.number().int().positive().default(5000),
   CLIENT_URL: z.string().url(),
   MONGODB_URI: z.string().min(1),
@@ -29,7 +31,9 @@ export type Env = z.infer<typeof envSchema>;
 function loadEnv(): Env {
   const result = envSchema.safeParse(process.env);
   if (!result.success) {
-    const lines = result.error.issues.map((i) => `  - ${i.path.join(".") || "(root)"}: ${i.message}`);
+    const lines = result.error.issues.map(
+      (i) => `  - ${i.path.join(".") || "(root)"}: ${i.message}`,
+    );
     console.error(`Invalid environment variables:\n${lines.join("\n")}`);
     process.exit(1);
   }

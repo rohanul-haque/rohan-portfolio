@@ -2,12 +2,12 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** BE-02
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-03
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
 | 1 | BE-01 | Monorepo + Express server bootstrap | 1 | ✅ | 2026-12-10 | Workspaces, shared constants, Express 5 app + health, Zod env |
-| 2 | BE-02 | Database connection + core utilities | 1 | ⬜ |  |  |
+| 2 | BE-02 | Database connection + core utilities | 1 | ✅ | 2026-12-10 | db, ApiError, validate, error handlers, paginate, slug, sanitiser, common schemas |
 | 3 | BE-03 | On-demand revalidation service | 1 | ⬜ |  |  |
 | 4 | BE-04 | Admin model + first-admin seed script | 1 | ⬜ |  |  |
 | 5 | BE-05 | Auth: login, logout, me, change password | 1 | ⬜ |  |  |
