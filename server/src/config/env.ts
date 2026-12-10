@@ -2,9 +2,9 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
 
-// Load server/.env (if present) before validating. Real env vars take precedence.
+// Load server/.env (if present) before validating. Real env vars take precedence; tests stay hermetic.
 const envFile = fileURLToPath(new URL("../../.env", import.meta.url));
-if (existsSync(envFile)) process.loadEnvFile(envFile);
+if (process.env.NODE_ENV !== "test" && existsSync(envFile)) process.loadEnvFile(envFile);
 
 const optionalInDev = (schema: z.ZodString) =>
   process.env.NODE_ENV === "production" ? schema.min(1) : schema.optional();
@@ -18,7 +18,10 @@ const envSchema = z.object({
   MONGODB_URI: z.string().min(1),
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
   JWT_EXPIRES_IN: z.string().min(1).default("7d"),
-  COOKIE_DOMAIN: z.string().optional(),
+  COOKIE_DOMAIN: z
+    .string()
+    .regex(/^(\.?[a-z0-9-]+(\.[a-z0-9-]+)*)?$/i, "COOKIE_DOMAIN must be a bare domain like .example.com (no http://, no port); leave empty locally")
+    .optional(),
   ADMIN_EMAIL: z.string().email(),
   ADMIN_PASSWORD: z.string().min(8),
   CLOUDINARY_CLOUD_NAME: optionalInDev(z.string()),

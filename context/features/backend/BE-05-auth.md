@@ -32,13 +32,13 @@ export const changePasswordSchema = z.object({ currentPassword: z.string().min(1
 Extra: `originCheck` middleware rejects non-GET requests whose `Origin` ≠ `CLIENT_URL` (CSRF defence).
 
 ## Tasks
-- [ ] **1.** Add auth schemas to shared.
-- [ ] **2.** Write rate limiters (`loginLimiter`, `contactLimiter` for later).
-- [ ] **3.** Write auth service (login with lockout, change password).
-- [ ] **4.** Write controllers + routes; mount `/api/v1/auth`.
-- [ ] **5.** Write `requireAuth` + admin router; mount `/api/v1/admin`.
-- [ ] **6.** Write `originCheck` and apply to `/auth` and `/admin`.
-- [ ] **7.** Tests: login ok sets cookie; wrong password 401; 6th try 429; `/admin/*` without cookie 401; logout clears cookie.
+- [x] **1.** Add auth schemas to shared.
+- [x] **2.** Write rate limiters (`loginLimiter`, `contactLimiter` for later).
+- [x] **3.** Write auth service (login with lockout, change password).
+- [x] **4.** Write controllers + routes; mount `/api/v1/auth`.
+- [x] **5.** Write `requireAuth` + admin router; mount `/api/v1/admin`.
+- [x] **6.** Write `originCheck` and apply to `/auth` and `/admin`.
+- [x] **7.** Tests: login ok sets cookie; wrong password 401; 6th try 429; `/admin/*` without cookie 401; logout clears cookie.
 
 ## Acceptance
 - All tests pass; error message never reveals whether the email exists.

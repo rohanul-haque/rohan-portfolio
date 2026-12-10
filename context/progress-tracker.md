@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** BE-05
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-06
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 2 | BE-02 | Database connection + core utilities | 1 | ✅ | 2026-12-10 | db, ApiError, validate, error handlers, paginate, slug, sanitiser, common schemas |
 | 3 | BE-03 | On-demand revalidation service | 1 | ✅ | 2026-12-10 | revalidate() service, CACHE_TAGS + tag helpers |
 | 4 | BE-04 | Admin model + first-admin seed script | 1 | ✅ | 2026-12-10 | Admin model, seedAdmin() upsert (bcrypt 12, pw min 12) |
-| 5 | BE-05 | Auth: login, logout, me, change password | 1 | ⬜ |  |  |
+| 5 | BE-05 | Auth: login, logout, me, change password | 1 | ✅ | 2026-12-10 | login (lockout, rate limit), logout, me, password, requireAuth, originCheck |
 | 6 | BE-06 | Image/file upload to Cloudinary | 1 | ⬜ |  |  |
 | 7 | DS-01 | Create the Next.js client and initialise neobrutalism.dev | 1 | ⬜ |  |  |
 | 8 | DS-02 | Fonts, dark mode, dot grid and rich-text prose styles | 1 | ⬜ |  |  |

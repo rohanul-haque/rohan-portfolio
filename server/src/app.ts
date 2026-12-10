@@ -1,6 +1,9 @@
 import { env } from "@/config/env";
 import { logger } from "@/config/logger";
+import { originCheck } from "@/middleware/auth";
 import { errorHandler, notFound } from "@/middleware/error";
+import { adminRouter } from "@/routes/admin";
+import { authRouter } from "@/routes/auth.routes";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
@@ -22,6 +25,9 @@ app.use(pinoHttp({ logger }));
 app.get("/api/v1/health", (_req, res) => {
   res.json({ success: true, data: { status: "ok" } });
 });
+
+app.use("/api/v1/auth", originCheck, authRouter);
+app.use("/api/v1/admin", originCheck, adminRouter);
 
 app.use(notFound);
 app.use(errorHandler);
