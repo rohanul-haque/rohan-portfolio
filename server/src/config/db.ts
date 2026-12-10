@@ -1,6 +1,6 @@
-import mongoose from "mongoose";
 import { env } from "@/config/env";
 import { logger } from "@/config/logger";
+import mongoose from "mongoose";
 
 mongoose.set("strictQuery", true);
 mongoose.set("sanitizeFilter", true);

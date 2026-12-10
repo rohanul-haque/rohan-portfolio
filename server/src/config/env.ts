@@ -1,4 +1,10 @@
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
+
+// Load server/.env (if present) before validating. Real env vars take precedence.
+const envFile = fileURLToPath(new URL("../../.env", import.meta.url));
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 const optionalInDev = (schema: z.ZodString) =>
   process.env.NODE_ENV === "production" ? schema.min(1) : schema.optional();

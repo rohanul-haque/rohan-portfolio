@@ -22,9 +22,9 @@ Tag constants exported from `shared/src/constants.ts` as `CACHE_TAGS` (`settings
 Callers don't `await` it in the response path (`void revalidate([...])`).
 
 ## Tasks
-- [ ] **1.** Add `CACHE_TAGS` + tag helpers to shared constants.
-- [ ] **2.** Write the service.
-- [ ] **3.** Unit test with mocked `fetch` (sends secret header, swallows errors).
+- [x] **1.** Add `CACHE_TAGS` + tag helpers to shared constants.
+- [x] **2.** Write the service.
+- [x] **3.** Unit test with mocked `fetch` (sends secret header, swallows errors).
 
 ## Acceptance
 - A failing Next endpoint never makes an admin request fail.

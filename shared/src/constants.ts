@@ -57,3 +57,20 @@ export const UPLOAD_FOLDERS = [
   "settings",
   "cv",
 ] as const;
+
+export const CACHE_TAGS = {
+  settings: "settings",
+  home: "home",
+  hero: "hero",
+  counters: "counters",
+  about: "about",
+  skills: "skills",
+  timeline: "timeline",
+  team: "team",
+  projects: "projects",
+  posts: "posts",
+  videos: "videos",
+} as const;
+
+export const projectTag = (slug: string): string => `project:${slug}`;
+export const postTag = (slug: string): string => `post:${slug}`;
