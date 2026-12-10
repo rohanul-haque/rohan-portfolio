@@ -20,11 +20,11 @@ Global look is complete: Space Grotesk / Hind Siliguri / Space Mono via `next/fo
 - `lib/utils.ts`: `cn()` (already from init), `isBangla(text)` = `/[\u0980-\u09FF]/.test(text)`, `formatCompact(n)` (`Intl.NumberFormat("en",{notation:"compact"})`), `formatDate(d)` ("Dec 04, 2026", Asia/Dhaka).
 
 ## Tasks
-- [ ] **1.** Load the three fonts in the root layout and wire the CSS variables.
-- [ ] **2.** Add ThemeProvider and wrap the app.
-- [ ] **3.** Add `.bg-dot-grid`, mobile shadow and reduced-motion rules.
-- [ ] **4.** Add `.prose-brutal` styles (light + dark) adapted from the Stitch blog-detail style block.
-- [ ] **5.** Add the helper functions to `lib/utils.ts`.
+- [x] **1.** Load the three fonts in the root layout and wire the CSS variables.
+- [x] **2.** Add ThemeProvider and wrap the app.
+- [x] **3.** Add `.bg-dot-grid`, mobile shadow and reduced-motion rules.
+- [x] **4.** Add `.prose-brutal` styles (light + dark) adapted from the Stitch blog-detail style block.
+- [x] **5.** Add the helper functions to `lib/utils.ts`.
 
 ## Acceptance
 - Headings render in Space Grotesk, Bangla text with `font-bangla` renders in Hind Siliguri.
