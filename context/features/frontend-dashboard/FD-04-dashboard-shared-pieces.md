@@ -31,12 +31,12 @@ Reusable pieces every editor page uses, so pages stay consistent.
 | `LinesTextarea` | "one per line" textarea ⇄ `string[]` | `textarea` |
 
 ## Tasks
-- [ ] **1.** SectionVisibilitySwitch.
-- [ ] **2.** StatusTabs + SearchInput.
-- [ ] **3.** ImageUploader + FileUploader.
-- [ ] **4.** ConfirmDelete + EditorDialog.
-- [ ] **5.** TagInput + LinesTextarea.
-- [ ] **6.** Add them to the UI-kit page.
+- [x] **1.** SectionVisibilitySwitch.
+- [x] **2.** StatusTabs + SearchInput.
+- [x] **3.** ImageUploader + FileUploader.
+- [x] **4.** ConfirmDelete + EditorDialog.
+- [x] **5.** TagInput + LinesTextarea.
+- [x] **6.** Add them to the UI-kit page.
 
 ## Acceptance
 - All pieces use only library components; uploading an image returns a MediaRef shown in the preview.

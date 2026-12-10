@@ -56,6 +56,16 @@ import { toast } from "@/components/ui/toast";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { ConfirmDelete } from "@/components/dashboard/confirm-delete";
+import { EditorDialog } from "@/components/dashboard/editor-dialog";
+import { FileUploader } from "@/components/dashboard/file-uploader";
+import { ImageUploader } from "@/components/dashboard/image-uploader";
+import { LinesTextarea } from "@/components/dashboard/lines-textarea";
+import { SearchInput } from "@/components/dashboard/search-input";
+import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
+import { StatusTabs } from "@/components/dashboard/status-tabs";
+import { TagInput } from "@/components/dashboard/tag-input";
+import type { MediaRef } from "@rohan/shared";
 import { formatDate } from "@/lib/utils";
 
 const chartConfig = { views: { label: "Views", color: "var(--chart-1)" } } satisfies ChartConfig;
@@ -79,6 +89,12 @@ export function UiKit() {
   const { resolvedTheme, setTheme } = useTheme();
   const [date, setDate] = React.useState<Date | undefined>(new Date());
   const form = useForm<{ name: string }>({ defaultValues: { name: "" } });
+  const [image, setImage] = React.useState<MediaRef | null>(null);
+  const [cv, setCv] = React.useState("");
+  const [tags, setTags] = React.useState<string[]>(["next.js", "mongodb"]);
+  const [lines, setLines] = React.useState<string[]>(["First line", "Second line"]);
+  const [confirmOpen, setConfirmOpen] = React.useState(false);
+  const [editorOpen, setEditorOpen] = React.useState(false);
 
   return (
     <TooltipProvider>
@@ -335,6 +351,51 @@ export function UiKit() {
               <Bar dataKey="views" fill="var(--color-views)" />
             </BarChart>
           </ChartContainer>
+        </Block>
+
+        <Block title="dashboard pieces (FD-04)">
+          <React.Suspense>
+            <div className="flex w-full flex-wrap items-center gap-4">
+              <StatusTabs
+                items={[
+                  { value: "all", label: "All" },
+                  { value: "published", label: "Published" },
+                  { value: "draft", label: "Draft" },
+                ]}
+                counts={{ all: 12, published: 10, draft: 2 }}
+              />
+              <SearchInput placeholder="Search projects" className="w-64" />
+              <SectionVisibilitySwitch sectionKey="projects" />
+            </div>
+          </React.Suspense>
+          <div className="w-72">
+            <ImageUploader value={image} onChange={setImage} folder="hero" hint="Public Hero Card" />
+          </div>
+          <div className="w-80">
+            <FileUploader value={cv} onChange={setCv} />
+          </div>
+          <div className="w-72">
+            <TagInput value={tags} onChange={setTags} max={8} />
+          </div>
+          <div className="w-72">
+            <LinesTextarea value={lines} onChange={setLines} />
+          </div>
+          <Button variant="neutral" onClick={() => setConfirmOpen(true)}>
+            Confirm delete
+          </Button>
+          <ConfirmDelete open={confirmOpen} onOpenChange={setConfirmOpen} itemName="this project" onConfirm={() => toast.add({ title: "Deleted" })} />
+          <Button onClick={() => setEditorOpen(true)}>Editor dialog</Button>
+          <EditorDialog
+            open={editorOpen}
+            onOpenChange={setEditorOpen}
+            icon={Search}
+            title="Edit Project"
+            subtitle="Dirty guard asks before closing with changes."
+            dirty={tags.length !== 2}
+            onSave={() => setEditorOpen(false)}
+          >
+            <TagInput value={tags} onChange={setTags} />
+          </EditorDialog>
         </Block>
 
         <Block title="sidebar (menu inside a contained box)">

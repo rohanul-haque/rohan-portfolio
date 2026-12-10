@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Providers } from "@/components/dashboard/providers";
 import { Patterns } from "./patterns";
 import { UiKit } from "./ui-kit";
 
@@ -7,7 +8,9 @@ export default function UiKitPage() {
   if (process.env.NODE_ENV === "production") notFound();
   return (
     <>
-      <UiKit />
+      <Providers>
+        <UiKit />
+      </Providers>
       <Patterns />
     </>
   );
