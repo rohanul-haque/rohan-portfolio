@@ -14,8 +14,8 @@ Centred card on dotted background: RHR logo block, "Dashboard Login", subtitle, 
 RHF + `zodResolver(loginSchema)`; library `card/form/field/input/button/alert/spinner`; eye icon `Button` toggles input type (`aria-label`). 401 → Alert "Invalid email or password"; 423 → "Too many attempts. Try again in 15 minutes."; 429 → rate-limit text. Success → `router.replace(next ?? "/dashboard")` + invalidate `["me"]`. Metadata `robots: noindex`.
 
 ## Tasks
-- [ ] **1.** Build LoginForm with all states.
-- [ ] **2.** Build page + metadata.
+- [x] **1.** Build LoginForm with all states.
+- [x] **2.** Build page + metadata.
 - [ ] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
