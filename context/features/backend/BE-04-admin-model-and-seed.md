@@ -18,9 +18,9 @@ Admin { name: string; email: string (unique, lowercase); passwordHash: string (s
 `toJSON` removes `passwordHash`, `__v`. `seed.ts` (admin part): read `ADMIN_EMAIL`, `ADMIN_PASSWORD` (min 12 chars), `bcrypt.hash(pw, 12)`, upsert by email. Content seeding is added later by BE-20 in the same script behind a `--content` flag.
 
 ## Tasks
-- [ ] **1.** Create the model.
-- [ ] **2.** Create `seed.ts` admin upsert; script `"seed": "tsx src/scripts/seed.ts"`.
-- [ ] **3.** Test: seeding twice keeps one admin and updates the hash.
+- [x] **1.** Create the model.
+- [x] **2.** Create `seed.ts` admin upsert; script `"seed": "tsx src/scripts/seed.ts"`.
+- [x] **3.** Test: seeding twice keeps one admin and updates the hash.
 
 ## Acceptance
 - `npm run seed -w server` creates the admin; password is never stored in plain text.
