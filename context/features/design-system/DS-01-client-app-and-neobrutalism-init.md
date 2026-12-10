@@ -25,11 +25,11 @@ cd client && npx shadcn@latest init https://neobrutalism.dev/r/styling/blue.json
 - `lib/env.ts`: Zod-validate `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`, server-only `REVALIDATE_SECRET`.
 
 ## Tasks
-- [ ] **1.** Create the app with the command above inside the monorepo (workspace name `client`).
-- [ ] **2.** Run the neobrutalism init command; commit the generated files untouched first.
-- [ ] **3.** Replace palette values with the design-system values (light + dark) and add the extra tokens.
-- [ ] **4.** Configure `next.config.ts` and `lib/env.ts`; add `client/.env.example`.
-- [ ] **5.** Make `src/app/page.tsx` a temporary page showing a library Button in light/dark to verify.
+- [x] **1.** Create the app with the command above inside the monorepo (workspace name `client`).
+- [x] **2.** Run the neobrutalism init command; commit the generated files untouched first.
+- [x] **3.** Replace palette values with the design-system values (light + dark) and add the extra tokens.
+- [x] **4.** Configure `next.config.ts` and `lib/env.ts`; add `client/.env.example`.
+- [x] **5.** Make `src/app/page.tsx` a temporary page showing a library Button in light/dark to verify.
 
 ## Acceptance
 - `npm run dev -w client` serves http://localhost:3000 with a neobrutalism Button that has a black 2px border and 4px hard shadow.
