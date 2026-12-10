@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** FD-22
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-08
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -22,7 +22,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 14 | BE-07 | Site settings (identity, SEO, footer, socials, sections, contact info) | 1 | ✅ | 2026-12-10 | Singleton SiteSettings, public + admin routes, media cleanup, revalidate settings+home |
 | 15 | FD-04 | Shared dashboard pieces | 1 | 🟨 | 2026-12-11 | 9 pieces built + on /ui-kit; typecheck/lint OK; real upload (needs Cloudinary keys + login) and click-through still to verify |
 | 16 | FD-21 | Site Settings & Footer page | 1 | 🟨 | 2026-12-11 | Cards + form + save/reset built; PUT round-trip verified against API; visual QA and public-page effect (needs FS features) still to do |
-| 17 | FD-22 | Change password card | 1 | ⬜ |  |  |
+| 17 | FD-22 | Change password card | 1 | 🟨 | 2026-12-11 | Card built, on Settings page; typecheck/lint OK; not clicked through in a browser (needs login + API) |
 | 18 | BE-08 | Hero section data (+ tech marquee) | 1 | ⬜ |  |  |
 | 19 | BE-09 | Stats counters | 1 | ⬜ |  |  |
 | 20 | BE-10 | About section data (paragraphs, CV, portrait) | 1 | ⬜ |  |  |

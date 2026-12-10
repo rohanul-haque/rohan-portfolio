@@ -13,7 +13,7 @@
 RHF + `changePasswordSchema`; `PATCH /auth/password`; success toast + reset; wrong current password → field error.
 
 ## Tasks
-- [ ] **1.** Build card + mutation.
+- [x] **1.** Build card + mutation.
 
 ## Acceptance
 - After changing, old password no longer logs in.
