@@ -22,10 +22,10 @@ Client API helper with cookies, TanStack Query provider, `proxy.ts` route guard,
 - `applyServerErrors(form, err)` maps `err.details.fieldErrors` to `form.setError`.
 
 ## Tasks
-- [ ] **1.** admin-api + auth api.
-- [ ] **2.** Query client + providers (QueryClientProvider, Toaster).
-- [ ] **3.** proxy.ts.
-- [ ] **4.** useMe + applyServerErrors.
+- [x] **1.** admin-api + auth api.
+- [x] **2.** Query client + providers (QueryClientProvider, Toaster).
+- [x] **3.** proxy.ts.
+- [x] **4.** useMe + applyServerErrors.
 
 ## Acceptance
 - Visiting `/dashboard` logged out redirects to login and returns to the original page after login.
