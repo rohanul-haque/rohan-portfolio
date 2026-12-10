@@ -22,10 +22,10 @@ Hero { greeting: "Hello, I'm", name: "Rohanul Haque Rohan", nameBn?: "রোহ�
 `heroUpdateSchema` mirrors it (`href` accepts `#anchor`, `/path`, or URL). `GET/PUT /admin/hero`; revalidate `hero`,`home`. Public data is served through `/public/home` (BE-18).
 
 ## Tasks
-- [ ] **1.** Schema in shared.
-- [ ] **2.** Model (singleton, created with defaults).
-- [ ] **3.** Service + routes (replace image → destroy old).
-- [ ] **4.** Tests.
+- [x] **1.** Schema in shared.
+- [x] **2.** Model (singleton, created with defaults).
+- [x] **3.** Service + routes (replace image → destroy old).
+- [x] **4.** Tests.
 
 ## Acceptance
 - PUT with intro of 10 chars → 400 with field error on `intro`.

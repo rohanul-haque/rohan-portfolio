@@ -1,4 +1,5 @@
 import { requireAuth } from "@/middleware/auth";
+import { heroRouter } from "@/routes/admin/hero.routes";
 import { mediaRouter } from "@/routes/admin/media.routes";
 import { settingsRouter } from "@/routes/admin/settings.routes";
 import { Router } from "express";
@@ -10,3 +11,4 @@ adminRouter.use(requireAuth);
 
 adminRouter.use("/media", mediaRouter);
 adminRouter.use("/settings", settingsRouter);
+adminRouter.use("/hero", heroRouter);
