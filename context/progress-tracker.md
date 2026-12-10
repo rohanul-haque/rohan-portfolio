@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** FD-02
+**Current phase:** 1 — MVP  ·  **Next feature:** FD-04
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -19,7 +19,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 11 | FD-01 | Dashboard data layer, auth guard and session hook | 1 | ✅ | 2026-12-10 | adminApi/authApi, query client, Providers, proxy.ts guard, useMe, applyServerErrors |
 | 12 | FD-02 | Login page | 1 | 🟨 | 2026-12-10 | Form + page done and API contract verified; visual QA (light/dark, desktop/tablet) still to do in a browser |
 | 13 | FD-03 | Dashboard shell: sidebar + top bar | 1 | 🟨 | 2026-12-10 | Shell, nav, sidebar, topbar done and served; visual QA (light/dark, 768/1280) still to do in a browser |
-| 14 | BE-07 | Site settings (identity, SEO, footer, socials, sections, contact info) | 1 | ⬜ |  |  |
+| 14 | BE-07 | Site settings (identity, SEO, footer, socials, sections, contact info) | 1 | ✅ | 2026-12-10 | Singleton SiteSettings, public + admin routes, media cleanup, revalidate settings+home |
 | 15 | FD-04 | Shared dashboard pieces | 1 | ⬜ |  |  |
 | 16 | FD-21 | Site Settings & Footer page | 1 | ⬜ |  |  |
 | 17 | FD-22 | Change password card | 1 | ⬜ |  |  |

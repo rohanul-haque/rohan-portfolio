@@ -2,9 +2,11 @@ import { app } from "@/app";
 import { connectDb, registerShutdown } from "@/config/db";
 import { env } from "@/config/env";
 import { logger } from "@/config/logger";
+import { ensureSettings } from "@/services/settings.service";
 
 async function main(): Promise<void> {
   await connectDb();
+  await ensureSettings();
   const server = app.listen(env.PORT, () => {
     logger.info(`API listening on http://localhost:${env.PORT}/api/v1`);
   });

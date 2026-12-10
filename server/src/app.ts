@@ -4,6 +4,7 @@ import { originCheck } from "@/middleware/auth";
 import { errorHandler, notFound } from "@/middleware/error";
 import { adminRouter } from "@/routes/admin";
 import { authRouter } from "@/routes/auth.routes";
+import { publicRouter } from "@/routes/public.routes";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
@@ -26,6 +27,7 @@ app.get("/api/v1/health", (_req, res) => {
   res.json({ success: true, data: { status: "ok" } });
 });
 
+app.use("/api/v1/public", publicRouter);
 app.use("/api/v1/auth", originCheck, authRouter);
 app.use("/api/v1/admin", originCheck, adminRouter);
 

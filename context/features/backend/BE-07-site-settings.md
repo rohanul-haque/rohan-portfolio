@@ -40,11 +40,11 @@ Schemas: `settingsUpdateSchema` (all of the above except `sections` and `contact
 | POST | `/admin/settings/reset` | restore defaults from `server/src/config/defaultSettings.ts` |
 
 ## Tasks
-- [ ] **1.** Add schemas to shared.
-- [ ] **2.** Create model + `ensureSettings()` called at boot.
-- [ ] **3.** Write service (get, update, setSection, updateContact, reset) with media cleanup + revalidate.
-- [ ] **4.** Write controllers/routes (public + admin).
-- [ ] **5.** Tests for each route.
+- [x] **1.** Add schemas to shared.
+- [x] **2.** Create model + `ensureSettings()` called at boot.
+- [x] **3.** Write service (get, update, setSection, updateContact, reset) with media cleanup + revalidate.
+- [x] **4.** Write controllers/routes (public + admin).
+- [x] **5.** Tests for each route.
 
 ## Acceptance
 - Toggling a section returns the new flags and triggers revalidation of `settings` and `home`.
