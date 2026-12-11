@@ -19,10 +19,10 @@ Sticky 72px navbar: logo avatar + brand, 6 links with active state, theme toggle
 - Container `sticky top-0 z-50 h-[72px] bg-secondary-background border-b-2 border-border`.
 
 ## Tasks
-- [ ] **1.** Build ThemeToggle.
-- [ ] **2.** Build NavLinks with active state.
-- [ ] **3.** Build Navbar and plug into (site) layout.
-- [ ] **4.** Hide center links + Hire Me below md (mobile menu in FS-04).
+- [x] **1.** Build ThemeToggle.
+- [x] **2.** Build NavLinks with active state.
+- [x] **3.** Build Navbar and plug into (site) layout.
+- [x] **4.** Hide center links + Hire Me below md (mobile menu in FS-04).
 
 ## Acceptance
 - Matches Stitch header in light/dark; active link highlighted on nested routes (`/blog/x` → Blog).

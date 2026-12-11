@@ -1,9 +1,9 @@
-import Link from "next/link";
+import { Navbar } from "@/components/site/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getHome } from "@/lib/api";
 import { buildPersonGraph } from "@/lib/seo";
 
-/** Public pages: skip link, Navbar, content, Footer. Navbar and Footer are filled in by FS-03 and FS-05. */
+/** Public pages: skip link, Navbar, content, Footer. Navbar is FS-03; the Footer is filled in by FS-05. */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { settings, hero, about, timeline } = await getHome();
 
@@ -16,14 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         Skip to content
       </a>
-      {/* Navbar placeholder — replaced in FS-03. */}
-      <header className="border-b-2 border-border bg-secondary-background">
-        <div className="mx-auto flex max-w-[1200px] items-center px-4 py-3">
-          <Link href="/" className="font-heading text-xl">
-            {settings.brandLabel}
-          </Link>
-        </div>
-      </header>
+      <Navbar settings={settings} />
       <main id="main" className="bg-dot-grid flex-1">
         {children}
       </main>
