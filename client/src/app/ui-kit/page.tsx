@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
 import { Providers } from "@/components/dashboard/providers";
+import { notFound } from "next/navigation";
 import { Patterns } from "./patterns";
 import { UiKit } from "./ui-kit";
 

@@ -17,10 +17,10 @@ Reusable client `ContactForm` (validation, honeypot, counter, loading, toast, er
 Home section: "CONTACT ✱" / "Let's Build Something", two columns (info card | form).
 
 ## Tasks
-- [ ] **1.** Build ContactForm with all states.
-- [ ] **2.** Build ContactInfo.
-- [ ] **3.** Build ContactSection.
-- [ ] **4.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build ContactForm with all states.
+- [x] **2.** Build ContactInfo.
+- [x] **3.** Build ContactSection.
+- [x] **4.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Invalid email shows "Please enter a valid email" under the field (pink border) like the Stitch contact screen.

@@ -4,7 +4,7 @@ import { pagination } from "./common";
 
 export const contactSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(80),
-  email: z.email("Enter a valid email").max(120),
+  email: z.email("Please enter a valid email").max(120),
   subject: z.enum(MESSAGE_SUBJECTS),
   budget: z.enum(MESSAGE_BUDGETS).optional(),
   message: z.string().trim().min(10, "Message must be at least 10 characters").max(1000),

@@ -1,4 +1,3 @@
-import { Inbox } from "lucide-react";
 import { DashboardPageHeader } from "@/components/dashboard/dashboard-page-header";
 import { EmptyState } from "@/components/site/empty-state";
 import { PageHeader } from "@/components/site/page-header";
@@ -6,6 +5,7 @@ import { SectionContainer } from "@/components/site/section-container";
 import { SectionHeading } from "@/components/site/section-heading";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Button } from "@/components/ui/button";
+import { Inbox } from "lucide-react";
 
 // Server-rendered on purpose: proves the DS-04 patterns work as Server Components.
 export function Patterns() {
@@ -18,7 +18,10 @@ export function Patterns() {
         count="42 projects"
         backHref="/"
       />
-      <SectionContainer id="kit-patterns" className="flex flex-col gap-10 py-0 md:py-0">
+      <SectionContainer
+        id="kit-patterns"
+        className="flex flex-col gap-10 py-0 md:py-0"
+      >
         <SectionHeading
           label="Selected work ✱"
           title="Featured Projects"
@@ -26,10 +29,18 @@ export function Patterns() {
           action={<Button variant="neutral">View all</Button>}
         />
         <div className="flex flex-wrap gap-4">
-          <StickerBadge color="main" rotate={-2}>Main -2</StickerBadge>
-          <StickerBadge color="yellow" rotate={2}>Featured ✱</StickerBadge>
-          <StickerBadge color="pink" rotate={-1}>Pink -1</StickerBadge>
-          <StickerBadge color="green" rotate={3}>Green 3</StickerBadge>
+          <StickerBadge color="main" rotate={-2}>
+            Main -2
+          </StickerBadge>
+          <StickerBadge color="yellow" rotate={2}>
+            Featured ✱
+          </StickerBadge>
+          <StickerBadge color="pink" rotate={-1}>
+            Pink -1
+          </StickerBadge>
+          <StickerBadge color="green" rotate={3}>
+            Green 3
+          </StickerBadge>
         </div>
         <EmptyState
           icon={Inbox}

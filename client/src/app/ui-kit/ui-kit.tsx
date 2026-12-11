@@ -1,11 +1,20 @@
 "use client";
 
-import { useTheme } from "next-themes";
-import * as React from "react";
-import { useForm } from "react-hook-form";
-import { Bar, BarChart, XAxis } from "recharts";
-import { Search } from "lucide-react";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { ConfirmDelete } from "@/components/dashboard/confirm-delete";
+import { EditorDialog } from "@/components/dashboard/editor-dialog";
+import { FileUploader } from "@/components/dashboard/file-uploader";
+import { ImageUploader } from "@/components/dashboard/image-uploader";
+import { LinesTextarea } from "@/components/dashboard/lines-textarea";
+import { SearchInput } from "@/components/dashboard/search-input";
+import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
+import { StatusTabs } from "@/components/dashboard/status-tabs";
+import { TagInput } from "@/components/dashboard/tag-input";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -20,55 +29,155 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
 import ImageCard from "@/components/ui/image-card";
 import { Input } from "@/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { Label } from "@/components/ui/label";
 import Marquee from "@/components/ui/marquee";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
-import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@/components/ui/navigation-menu";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Progress } from "@/components/ui/progress";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Sidebar, SidebarContent, SidebarGroup, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from "@/components/ui/sidebar";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Switch } from "@/components/ui/switch";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { ConfirmDelete } from "@/components/dashboard/confirm-delete";
-import { EditorDialog } from "@/components/dashboard/editor-dialog";
-import { FileUploader } from "@/components/dashboard/file-uploader";
-import { ImageUploader } from "@/components/dashboard/image-uploader";
-import { LinesTextarea } from "@/components/dashboard/lines-textarea";
-import { SearchInput } from "@/components/dashboard/search-input";
-import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
-import { StatusTabs } from "@/components/dashboard/status-tabs";
-import { TagInput } from "@/components/dashboard/tag-input";
-import type { MediaRef } from "@rohan/shared";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { formatDate } from "@/lib/utils";
+import type { MediaRef } from "@rohan/shared";
+import { Search } from "lucide-react";
+import { useTheme } from "next-themes";
+import * as React from "react";
+import { useForm } from "react-hook-form";
+import { Bar, BarChart, XAxis } from "recharts";
 
-const chartConfig = { views: { label: "Views", color: "var(--chart-1)" } } satisfies ChartConfig;
+const chartConfig = {
+  views: { label: "Views", color: "var(--chart-1)" },
+} satisfies ChartConfig;
 const chartData = [
   { day: "Mon", views: 120 },
   { day: "Tue", views: 200 },
@@ -76,7 +185,13 @@ const chartData = [
   { day: "Thu", views: 280 },
 ];
 
-function Block({ title, children }: { title: string; children: React.ReactNode }) {
+function Block({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className="flex flex-col gap-3">
       <h2 className="text-xl">{title}</h2>
@@ -92,7 +207,10 @@ export function UiKit() {
   const [image, setImage] = React.useState<MediaRef | null>(null);
   const [cv, setCv] = React.useState("");
   const [tags, setTags] = React.useState<string[]>(["next.js", "mongodb"]);
-  const [lines, setLines] = React.useState<string[]>(["First line", "Second line"]);
+  const [lines, setLines] = React.useState<string[]>([
+    "First line",
+    "Second line",
+  ]);
   const [confirmOpen, setConfirmOpen] = React.useState(false);
   const [editorOpen, setEditorOpen] = React.useState(false);
 
@@ -101,7 +219,12 @@ export function UiKit() {
       <main className="mx-auto flex max-w-5xl flex-col gap-10 p-6">
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-3xl">UI kit (dev only)</h1>
-          <Button variant="neutral" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+          <Button
+            variant="neutral"
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
+          >
             Toggle theme
           </Button>
         </div>
@@ -127,7 +250,10 @@ export function UiKit() {
             </CardHeader>
             <CardContent>Card content</CardContent>
           </Card>
-          <ImageCard imageUrl="https://placehold.co/400x300" caption="Image card" />
+          <ImageCard
+            imageUrl="https://placehold.co/400x300"
+            caption="Image card"
+          />
           <Avatar>
             <AvatarFallback>RR</AvatarFallback>
           </Avatar>
@@ -181,7 +307,10 @@ export function UiKit() {
             </SelectContent>
           </Select>
           <Form {...form}>
-            <form className="w-64" onSubmit={form.handleSubmit(() => undefined)}>
+            <form
+              className="w-64"
+              onSubmit={form.handleSubmit(() => undefined)}
+            >
               <FormField
                 control={form.control}
                 name="name"
@@ -201,7 +330,9 @@ export function UiKit() {
 
         <Block title="date-picker (popover + calendar)">
           <Popover>
-            <PopoverTrigger render={<Button variant="neutral" />}>{date ? formatDate(date) : "Pick a date"}</PopoverTrigger>
+            <PopoverTrigger render={<Button variant="neutral" />}>
+              {date ? formatDate(date) : "Pick a date"}
+            </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
               <Calendar mode="single" selected={date} onSelect={setDate} />
             </PopoverContent>
@@ -224,7 +355,9 @@ export function UiKit() {
             </AccordionItem>
           </Accordion>
           <Collapsible className="w-72">
-            <CollapsibleTrigger render={<Button variant="neutral" />}>Collapsible</CollapsibleTrigger>
+            <CollapsibleTrigger render={<Button variant="neutral" />}>
+              Collapsible
+            </CollapsibleTrigger>
             <CollapsibleContent>Hidden content</CollapsibleContent>
           </Collapsible>
         </Block>
@@ -240,11 +373,15 @@ export function UiKit() {
             </DialogContent>
           </Dialog>
           <AlertDialog>
-            <AlertDialogTrigger render={<Button variant="neutral" />}>Alert dialog</AlertDialogTrigger>
+            <AlertDialogTrigger render={<Button variant="neutral" />}>
+              Alert dialog
+            </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Delete this?</AlertDialogTitle>
-                <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+                <AlertDialogDescription>
+                  This cannot be undone.
+                </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -253,7 +390,9 @@ export function UiKit() {
             </AlertDialogContent>
           </AlertDialog>
           <Sheet>
-            <SheetTrigger render={<Button variant="neutral" />}>Sheet</SheetTrigger>
+            <SheetTrigger render={<Button variant="neutral" />}>
+              Sheet
+            </SheetTrigger>
             <SheetContent>
               <SheetHeader>
                 <SheetTitle>Sheet</SheetTitle>
@@ -262,17 +401,26 @@ export function UiKit() {
             </SheetContent>
           </Sheet>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="neutral" />}>Dropdown</DropdownMenuTrigger>
+            <DropdownMenuTrigger render={<Button variant="neutral" />}>
+              Dropdown
+            </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuItem>Item one</DropdownMenuItem>
               <DropdownMenuItem>Item two</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <Tooltip>
-            <TooltipTrigger render={<Button variant="neutral" />}>Tooltip</TooltipTrigger>
+            <TooltipTrigger render={<Button variant="neutral" />}>
+              Tooltip
+            </TooltipTrigger>
             <TooltipContent>Tooltip text</TooltipContent>
           </Tooltip>
-          <Button variant="neutral" onClick={() => toast.add({ title: "Message sent!", description: "Toast works." })}>
+          <Button
+            variant="neutral"
+            onClick={() =>
+              toast.add({ title: "Message sent!", description: "Toast works." })
+            }
+          >
             Toast
           </Button>
         </Block>
@@ -369,7 +517,12 @@ export function UiKit() {
             </div>
           </React.Suspense>
           <div className="w-72">
-            <ImageUploader value={image} onChange={setImage} folder="hero" hint="Public Hero Card" />
+            <ImageUploader
+              value={image}
+              onChange={setImage}
+              folder="hero"
+              hint="Public Hero Card"
+            />
           </div>
           <div className="w-80">
             <FileUploader value={cv} onChange={setCv} />
@@ -383,7 +536,12 @@ export function UiKit() {
           <Button variant="neutral" onClick={() => setConfirmOpen(true)}>
             Confirm delete
           </Button>
-          <ConfirmDelete open={confirmOpen} onOpenChange={setConfirmOpen} itemName="this project" onConfirm={() => toast.add({ title: "Deleted" })} />
+          <ConfirmDelete
+            open={confirmOpen}
+            onOpenChange={setConfirmOpen}
+            itemName="this project"
+            onConfirm={() => toast.add({ title: "Deleted" })}
+          />
           <Button onClick={() => setEditorOpen(true)}>Editor dialog</Button>
           <EditorDialog
             open={editorOpen}
