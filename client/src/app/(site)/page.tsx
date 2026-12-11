@@ -1,7 +1,8 @@
 import { Hero } from "@/components/sections/hero";
+import { Stats } from "@/components/sections/stats";
 import { getHome } from "@/lib/api";
 
-// Interim home page: only the hero for now — FS-16 assembles the full page.
+// Interim home page (hero + stats) — FS-16 assembles the full page.
 export default async function Home() {
   const { settings, hero, about, counters } = await getHome();
   const years = counters.find((c) => /year/i.test(c.label));
@@ -9,13 +10,17 @@ export default async function Home() {
   const parts = settings.contact.location.split(",");
   const place = (parts[1] ?? parts[0] ?? "").replace(/\(.*?\)/g, "").trim();
 
-  if (!hero) return null;
   return (
-    <Hero
-      hero={hero}
-      cv={about?.cv ?? null}
-      availableForWork={settings.availableForWork}
-      stickers={{ experience: years ? `${years.value}${years.suffix} Years` : undefined, location: place || undefined }}
-    />
+    <>
+      {hero && (
+        <Hero
+          hero={hero}
+          cv={about?.cv ?? null}
+          availableForWork={settings.availableForWork}
+          stickers={{ experience: years ? `${years.value}${years.suffix} Years` : undefined, location: place || undefined }}
+        />
+      )}
+      <Stats counters={counters} />
+    </>
   );
 }

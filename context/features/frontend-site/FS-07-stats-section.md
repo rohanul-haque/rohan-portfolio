@@ -13,9 +13,9 @@ Row of up to 4 counter cards with huge numbers and labels, each in an accent col
 Props: `counters[]` (value already resolved). `Card` per counter, background by `counter.color` token (main/yellow/pink/green), number `font-heading text-5xl` + suffix, label `text-sm font-bold uppercase`. Grid 4 cols desktop, 2×2 mobile.
 
 ## Tasks
-- [ ] **1.** Build the section.
-- [ ] **2.** Render nothing when the section flag is off (parent passes `null`).
-- [ ] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build the section.
+- [x] **2.** Render nothing when the section flag is off (parent passes `null`).
+- [x] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Numbers come from the API, including auto-sourced ones.
