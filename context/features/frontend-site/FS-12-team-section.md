@@ -14,9 +14,9 @@ Label "COLLABORATORS ✱", H2 "Core Team", grid of member cards (photo or initia
 `TeamCard`: `Card` + `Avatar` (square, photo or `initials` fallback on a colour picked deterministically from the name: main/yellow/pink/green) + name + role + icon `Button`s (facebook/linkedin/github, only filled) with `Tooltip`; `Hover Card` shows `bio` when present. Grid 4/2/1.
 
 ## Tasks
-- [ ] **1.** Build TeamCard.
-- [ ] **2.** Build Team section.
-- [ ] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build TeamCard.
+- [x] **2.** Build Team section.
+- [x] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - "Farhan Sadik" without photo shows "FS" tile like the Stitch screen.

@@ -104,7 +104,8 @@ export type TeamMember = {
   role: string;
   bio?: string;
   photo: MediaRef | null;
-  socials: Partial<Record<"facebook" | "linkedin" | "github", string>>;
+  /** Omitted by the API when no profile is filled in. */
+  socials?: Partial<Record<"facebook" | "linkedin" | "github", string>>;
   order: number;
   /** "FS" — shown when there is no photo. */
   initials: string;
