@@ -1,5 +1,7 @@
 import { Router } from "express";
-import { projectPublicQuery, projectSlugParams } from "@rohan/shared";
+import { postPublicQuery, postSlugParams, projectPublicQuery, projectSlugParams } from "@rohan/shared";
+import * as postController from "@/controllers/post.controller";
+import { viewLimiter } from "@/middleware/rateLimit";
 import * as projectController from "@/controllers/project.controller";
 import { validate } from "@/middleware/validate";
 import * as settingsController from "@/controllers/settings.controller";
@@ -13,3 +15,9 @@ publicRouter.get("/projects", validate({ query: projectPublicQuery }), projectCo
 // Must stay before "/projects/:slug".
 publicRouter.get("/projects/slugs", projectController.slugs);
 publicRouter.get("/projects/:slug", validate({ params: projectSlugParams }), projectController.getPublic);
+
+publicRouter.get("/posts", validate({ query: postPublicQuery }), postController.listPublic);
+// Must stay before "/posts/:slug".
+publicRouter.get("/posts/slugs", postController.slugs);
+publicRouter.get("/posts/:slug", validate({ params: postSlugParams }), postController.getPublic);
+publicRouter.post("/posts/:slug/view", viewLimiter, validate({ params: postSlugParams }), postController.view);

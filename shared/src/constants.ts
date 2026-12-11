@@ -1,6 +1,7 @@
 export const CONTENT_STATUS = ["draft", "published"] as const;
 export const PROJECT_CATEGORIES = ["fullstack", "frontend", "backend"] as const;
 export const POST_SOURCES = ["original", "linkedin", "facebook"] as const;
+export const POST_LANGUAGES = ["en", "bn", "mixed"] as const;
 export const VIDEO_PLATFORMS = [
   "youtube",
   "facebook",

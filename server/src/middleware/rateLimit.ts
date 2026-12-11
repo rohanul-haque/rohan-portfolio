@@ -16,3 +16,5 @@ function limiter(windowMs: number, limit: number, skipSuccessfulRequests = false
 export const loginLimiter = limiter(15 * 60 * 1000, 5, true);
 /** 5 messages / hour per IP — used by BE-17. */
 export const contactLimiter = limiter(60 * 60 * 1000, 5);
+/** 60 view pings / minute per IP (blog view counter). */
+export const viewLimiter = limiter(60 * 1000, 60);

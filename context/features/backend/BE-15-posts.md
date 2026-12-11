@@ -35,13 +35,13 @@ Public = `status:"published" && publishedAt <= now`.
 | POST/GET/PUT/DELETE | `/admin/posts`, `/admin/posts/:id` | revalidate `posts`, `post:<slug>`, `home` |
 
 ## Tasks
-- [ ] **1.** Schemas in shared.
-- [ ] **2.** Model + indexes (`slug` unique, `{status,publishedAt:-1}`, `{status,source,publishedAt:-1}`, text).
-- [ ] **3.** Save pipeline (sanitise, text, reading time, language, excerpt, slug, publishedAt) with unit tests.
-- [ ] **4.** Admin CRUD + counts + media cleanup + revalidate.
-- [ ] **5.** Public list/detail/related/slugs.
-- [ ] **6.** View counter endpoint with dedupe.
-- [ ] **7.** Tests: `<script>` stripped; future-dated post hidden; featured split on page 1.
+- [x] **1.** Schemas in shared.
+- [x] **2.** Model + indexes (`slug` unique, `{status,publishedAt:-1}`, `{status,source,publishedAt:-1}`, text).
+- [x] **3.** Save pipeline (sanitise, text, reading time, language, excerpt, slug, publishedAt) with unit tests.
+- [x] **4.** Admin CRUD + counts + media cleanup + revalidate.
+- [x] **5.** Public list/detail/related/slugs.
+- [x] **6.** View counter endpoint with dedupe.
+- [x] **7.** Tests: `<script>` stripped; future-dated post hidden; featured split on page 1.
 
 ## Acceptance
 - A Bangla post gets `language: "bn"` and an editable fallback slug.

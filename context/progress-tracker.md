@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** BE-15
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-16
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 22 | BE-12 | Experience & Education timeline | 1 | ✅ | 2026-12-11 | Timeline CRUD + per-type reorder, {experience, education} shape, listPublic() |
 | 23 | BE-13 | Core team members | 1 | ✅ | 2026-12-11 | Team CRUD + reorder, initials virtual, photo cleanup, listPublic() |
 | 24 | BE-14 | Projects (case studies) | 1 | ✅ | 2026-12-11 | Project CRUD, counts, reorder, public list/detail/slugs; 19 tests. Mongoose sanitizeFilter needs `trusted()` for $lte/$ne/$nin (also fixed in slug util) |
-| 25 | BE-15 | Blog posts (manual, Tiptap HTML) | 1 | ⬜ |  |  |
+| 25 | BE-15 | Blog posts (manual, Tiptap HTML) | 1 | ✅ | 2026-12-11 | Posts CRUD, sanitise+derive pipeline, public list (featured split)/detail/slugs, cookie-deduped view counter; 21 tests. Text index needs language_override (our `language` field) |
 | 26 | BE-16 | Videos (added by link) | 1 | ⬜ |  |  |
 | 27 | BE-17 | Contact form + messages inbox + email reply | 1 | ⬜ |  |  |
 | 28 | BE-18 | Public aggregate endpoints (home, about) | 1 | ⬜ |  |  |
