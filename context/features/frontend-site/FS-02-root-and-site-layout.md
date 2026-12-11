@@ -19,9 +19,9 @@ Root `<html>` with fonts/theme, base `generateMetadata` from settings, Person + 
 - `(site)/layout.tsx`: skip-to-content link, `<Navbar/>`, `<main id="main" className="bg-dot-grid">`, `<Footer/>`; renders the Person JSON-LD once.
 
 ## Tasks
-- [ ] **1.** Root layout metadata from settings.
-- [ ] **2.** JsonLd component + Person/WebSite builder.
-- [ ] **3.** (site) layout with placeholders for Navbar/Footer (filled in FS-03/05).
+- [x] **1.** Root layout metadata from settings.
+- [x] **2.** JsonLd component + Person/WebSite builder.
+- [x] **3.** (site) layout with placeholders for Navbar/Footer (filled in FS-03/05).
 
 ## Acceptance
 - View-source of `/` shows title, description, OG tags and valid JSON-LD (Rich Results Test passes for Person).

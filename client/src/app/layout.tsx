@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Hind_Siliguri, Space_Grotesk, Space_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/site/theme-provider";
 import { Toaster } from "@/components/ui/toast";
+import { getSettings } from "@/lib/api";
+import { buildRootMetadata, FALLBACK_METADATA } from "@/lib/seo";
 import "./globals.css";
 
 // Space Grotesk on Google Fonts tops out at 700; heavier weights (800/900) fall back to 700.
@@ -26,10 +28,14 @@ const spaceMono = Space_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Rohanul Haque Rohan",
-  description: "MERN Stack Developer from Dhaka, Bangladesh.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    return buildRootMetadata(await getSettings());
+  } catch {
+    // API unreachable: keep the pages (and the dashboard) rendering with basic metadata.
+    return FALLBACK_METADATA;
+  }
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

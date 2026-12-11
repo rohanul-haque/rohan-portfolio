@@ -36,7 +36,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 28 | BE-18 | Public aggregate endpoints (home, about) | 1 | ✅ | 2026-12-11 | GET /public/home and /public/about; hidden sections → null; auto counters resolved; 9 tests. <150 ms target not timed (no seed data yet) |
 | 29 | BE-20 | Seed default content from the Stitch screens | 1 | ✅ | 2026-12-11 | `npm run seed -w server -- --content [--reset]`; idempotent, never overwrites edits or touches Admin; 6 tests. Not run against the local DB |
 | 30 | FS-01 | Public data layer + revalidate route | 1 | ✅ | 2026-12-11 | lib/api.ts + types/api.ts + /api/revalidate (401/400/200); verified end-to-end against the real API: dashboard write → stale once, fresh on the next request |
-| 31 | FS-02 | Root layout, base metadata and site layout shell | 1 | ⬜ |  |  |
+| 31 | FS-02 | Root layout, base metadata and site layout shell | 1 | ✅ | 2026-12-11 | Root generateMetadata from settings (fallback if API down), Person+WebSite JSON-LD, (site) layout with Navbar/Footer placeholders; `app/page.tsx` moved to `(site)/page.tsx`. Rich Results Test not run (localhost) |
 | 32 | FS-03 | Navbar (desktop) + theme toggle | 1 | ⬜ |  |  |
 | 33 | FS-04 | Mobile menu sheet | 1 | ⬜ |  |  |
 | 34 | FS-05 | Footer + back-to-top | 1 | ⬜ |  |  |
