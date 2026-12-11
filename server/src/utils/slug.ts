@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { trusted } from "mongoose";
 import slugify from "slugify";
 
 type SlugModel = {
@@ -22,7 +23,7 @@ export async function uniqueSlug(
   let candidate = base;
   for (let n = 2; ; n++) {
     const filter: Record<string, unknown> = { slug: candidate };
-    if (excludeId) filter._id = { $ne: excludeId };
+    if (excludeId) filter._id = trusted({ $ne: excludeId });
     if (!(await model.exists(filter))) return candidate;
     candidate = `${base}-${n}`;
   }

@@ -1,7 +1,15 @@
 import { Router } from "express";
+import { projectPublicQuery, projectSlugParams } from "@rohan/shared";
+import * as projectController from "@/controllers/project.controller";
+import { validate } from "@/middleware/validate";
 import * as settingsController from "@/controllers/settings.controller";
 
 /** No auth. Published / visible data only. Other features add their routes here. */
 export const publicRouter = Router();
 
 publicRouter.get("/settings", settingsController.getPublic);
+
+publicRouter.get("/projects", validate({ query: projectPublicQuery }), projectController.listPublic);
+// Must stay before "/projects/:slug".
+publicRouter.get("/projects/slugs", projectController.slugs);
+publicRouter.get("/projects/:slug", validate({ params: projectSlugParams }), projectController.getPublic);

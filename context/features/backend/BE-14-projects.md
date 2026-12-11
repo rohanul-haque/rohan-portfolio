@@ -35,12 +35,12 @@ Schemas: `projectCreateSchema` (+ refine: publishing requires `coverImage`), `pr
 Revalidate `projects`, `project:<slug>` (old + new slug on change), `home`.
 
 ## Tasks
-- [ ] **1.** Schemas in shared.
-- [ ] **2.** Model + indexes.
-- [ ] **3.** Admin service: CRUD, counts, reorder, slug, media cleanup, revalidate.
-- [ ] **4.** Public service: list (search/category/sort/pagination), detail + related, slugs.
-- [ ] **5.** Controllers + routes.
-- [ ] **6.** Tests: draft hidden publicly; publish without cover → 400; duplicate title → `-2` slug; counts correct.
+- [x] **1.** Schemas in shared.
+- [x] **2.** Model + indexes.
+- [x] **3.** Admin service: CRUD, counts, reorder, slug, media cleanup, revalidate.
+- [x] **4.** Public service: list (search/category/sort/pagination), detail + related, slugs.
+- [x] **5.** Controllers + routes.
+- [x] **6.** Tests: draft hidden publicly; publish without cover → 400; duplicate title → `-2` slug; counts correct.
 
 ## Acceptance
 - All tests pass; `/public/projects?category=frontend&sort=newest&page=2` works.

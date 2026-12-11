@@ -8,3 +8,4 @@ export * from "./schemas/about";
 export * from "./schemas/skill";
 export * from "./schemas/timeline";
 export * from "./schemas/team";
+export * from "./schemas/project";
