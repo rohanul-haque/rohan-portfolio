@@ -20,11 +20,11 @@ Reusable `PostCard` (+ skeleton, + `FeaturedPostCard`) and the Home "Latest Writ
 Home section: "BLOG ✱" / "Latest Writings", 4 cards, `Button` "Read all posts".
 
 ## Tasks
-- [ ] **1.** Build SourceBadge.
-- [ ] **2.** Build PostCard + skeleton.
-- [ ] **3.** Build FeaturedPostCard.
-- [ ] **4.** Build BlogPreview section.
-- [ ] **5.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build SourceBadge.
+- [x] **2.** Build PostCard + skeleton.
+- [x] **3.** Build FeaturedPostCard.
+- [x] **4.** Build BlogPreview section.
+- [x] **5.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Bangla title "Next.js ও MongoDB দিয়ে…" renders in Hind Siliguri; no-cover post shows the letter tile.

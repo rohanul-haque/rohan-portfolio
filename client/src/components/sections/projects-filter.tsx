@@ -1,15 +1,25 @@
 "use client";
 
-import { useState } from "react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { useState } from "react";
 
 export type FilterItem = { key: string; node: React.ReactNode };
 export type FilterOption = { value: string; label: string };
 
 /** Client-side category filter over cards already rendered by the server (no refetch). Shows at most `limit` cards. */
-export function ProjectsFilter({ options, items, limit }: { options: FilterOption[]; items: FilterItem[]; limit: number }) {
+export function ProjectsFilter({
+  options,
+  items,
+  limit,
+}: {
+  options: FilterOption[];
+  items: FilterItem[];
+  limit: number;
+}) {
   const [active, setActive] = useState("all");
-  const visible = items.filter((i) => active === "all" || i.key.split("|")[0] === active).slice(0, limit);
+  const visible = items
+    .filter((i) => active === "all" || i.key.split("|")[0] === active)
+    .slice(0, limit);
 
   return (
     <>
@@ -22,7 +32,11 @@ export function ProjectsFilter({ options, items, limit }: { options: FilterOptio
           className="flex-wrap justify-center rounded-base border-2 border-border bg-background p-1"
         >
           {options.map((o) => (
-            <ToggleGroupItem key={o.value} value={o.value} className="h-11 border-transparent bg-transparent px-4">
+            <ToggleGroupItem
+              key={o.value}
+              value={o.value}
+              className="h-11 border-transparent bg-transparent px-4"
+            >
               {o.label}
             </ToggleGroupItem>
           ))}

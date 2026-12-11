@@ -14,3 +14,12 @@ export function isBangla(text: string): boolean {
   if (!letters) return false;
   return (text.match(/[ঀ-৿]/g)?.length ?? 0) / letters > 0.3;
 }
+
+const TILE_COLORS = ["bg-main", "bg-accent-yellow", "bg-accent-pink", "bg-accent-green"] as const;
+
+/** Stable background colour class for a placeholder tile, picked from the text so it never changes between renders. */
+export function tileColor(text: string): string {
+  let hash = 0;
+  for (const ch of text) hash = (hash * 31 + ch.codePointAt(0)!) % 1_000_003;
+  return TILE_COLORS[hash % TILE_COLORS.length];
+}
