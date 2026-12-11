@@ -128,3 +128,24 @@ export async function listPublic(query: VideoPublicQuery) {
     query.featured === true ? { featuredOrder: 1, publishedAt: -1, _id: -1 } : { publishedAt: -1, _id: -1 };
   return paginate(Video, filter, { page: query.page, limit: query.limit, sort, select: `${CARD_FIELDS} -_id` });
 }
+
+export function countPublished() {
+  return Video.countDocuments(published());
+}
+
+/** Featured videos (in their manual order) first, then the newest, as cards — used by the home page. */
+export async function listHome(limit: number) {
+  const select = `${CARD_FIELDS} -_id`;
+  const featured = await Video.find({ ...published(), featured: true })
+    .sort({ featuredOrder: 1, publishedAt: -1, _id: -1 })
+    .limit(limit)
+    .select(select)
+    .lean();
+  if (featured.length >= limit) return featured;
+  const rest = await Video.find({ ...published(), featured: false })
+    .sort({ publishedAt: -1, _id: -1 })
+    .limit(limit - featured.length)
+    .select(select)
+    .lean();
+  return [...featured, ...rest];
+}

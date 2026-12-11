@@ -17,10 +17,10 @@ One request returns everything the Home page needs; another returns the About pa
 Tags used by the client: `home`, `settings` (+ section tags).
 
 ## Tasks
-- [ ] **1.** Write `home.service.ts` reusing each module's public service functions.
-- [ ] **2.** Resolve counters with `autoSource` via `countDocuments` of published items.
-- [ ] **3.** Routes + controllers.
-- [ ] **4.** Tests: hidden section returns null; counter auto value equals published count.
+- [x] **1.** Write `home.service.ts` reusing each module's public service functions.
+- [x] **2.** Resolve counters with `autoSource` via `countDocuments` of published items.
+- [x] **3.** Routes + controllers.
+- [x] **4.** Tests: hidden section returns null; counter auto value equals published count.
 
 ## Acceptance
 - Home data in one call, < 150 ms locally with seed data.

@@ -167,3 +167,7 @@ export async function getPublicBySlug(slug: string) {
 export async function listSlugs() {
   return Project.find(published()).sort({ order: 1, _id: 1 }).select("slug updatedAt -_id").lean();
 }
+
+export function countPublished() {
+  return Project.countDocuments(published());
+}

@@ -1,3 +1,4 @@
+import { toPublicDoc } from "@/utils/publicDoc";
 import { CACHE_TAGS, type HeroUpdateInput } from "@rohan/shared";
 import { Hero } from "@/models/Hero";
 import { destroyMedia } from "@/services/media.service";
@@ -48,4 +49,8 @@ export async function updateHero(input: HeroUpdateInput) {
   }
   void revalidate([CACHE_TAGS.hero, CACHE_TAGS.home]);
   return after;
+}
+
+export async function getPublicHero() {
+  return toPublicDoc(await getHero());
 }

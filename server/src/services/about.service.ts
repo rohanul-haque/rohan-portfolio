@@ -1,3 +1,4 @@
+import { toPublicDoc } from "@/utils/publicDoc";
 import { CACHE_TAGS, type AboutUpdateInput } from "@rohan/shared";
 import { About } from "@/models/About";
 import { destroyMedia } from "@/services/media.service";
@@ -47,4 +48,8 @@ export async function updateAbout(input: AboutUpdateInput) {
   }
   void revalidate([CACHE_TAGS.about, CACHE_TAGS.home]);
   return after;
+}
+
+export async function getPublicAbout() {
+  return toPublicDoc(await getAbout());
 }

@@ -208,3 +208,12 @@ export async function incrementViews(slug: string): Promise<boolean> {
   const res = await Post.updateOne({ slug, ...published() }, { $inc: { views: 1 } });
   return res.matchedCount > 0;
 }
+
+export function countPublished() {
+  return Post.countDocuments(published());
+}
+
+/** Newest published posts as cards (no featured split) — used by the home page. */
+export function listLatest(limit: number) {
+  return Post.find(published()).sort({ publishedAt: -1, _id: -1 }).limit(limit).select(CARD_FIELDS).lean();
+}
