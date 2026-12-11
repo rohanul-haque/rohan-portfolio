@@ -7,3 +7,4 @@ export * from "./schemas/counter";
 export * from "./schemas/about";
 export * from "./schemas/skill";
 export * from "./schemas/timeline";
+export * from "./schemas/team";

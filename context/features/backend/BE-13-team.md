@@ -20,11 +20,11 @@ TeamMember { name: string /* 2–60 */, role: string /* ≤40 */, bio?: string /
 Virtual `initials` (first letters of first two words, uppercase), included in JSON. Endpoints: `GET/POST /admin/team`, `PUT/DELETE /admin/team/:id`, `PATCH /admin/team/reorder`. Delete destroys photo. Revalidate `team`,`home`.
 
 ## Tasks
-- [ ] **1.** Add Zod schemas to `shared/src/schemas/team.ts`.
-- [ ] **2.** Create the `TeamMember` model with indexes.
-- [ ] **3.** Write the service (list, create, update, delete, reorder) — media cleanup + `revalidate` on every write.
-- [ ] **4.** Write controllers + admin routes (mounted on the admin router) and export a `listPublic()` service function (used by BE-18 `/public/home` and `/public/about`).
-- [ ] **5.** Tests: public returns only visible items sorted by `order`; create validation error; reorder; auth required.
+- [x] **1.** Add Zod schemas to `shared/src/schemas/team.ts`.
+- [x] **2.** Create the `TeamMember` model with indexes.
+- [x] **3.** Write the service (list, create, update, delete, reorder) — media cleanup + `revalidate` on every write.
+- [x] **4.** Write controllers + admin routes (mounted on the admin router) and export a `listPublic()` service function (used by BE-18 `/public/home` and `/public/about`).
+- [x] **5.** Tests: public returns only visible items sorted by `order`; create validation error; reorder; auth required.
 
 ## Acceptance
 - Member without photo returns `initials` "FS" for "Farhan Sadik".
