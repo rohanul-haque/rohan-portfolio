@@ -5,6 +5,8 @@ export default defineConfig({
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
   test: {
     environment: "node",
+    // bcrypt (cost 12) is slow when test files run in parallel.
+    testTimeout: 20_000,
     include: ["src/**/*.test.ts"],
     env: {
       NODE_ENV: "test",

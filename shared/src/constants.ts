@@ -31,6 +31,17 @@ export const MESSAGE_SUBJECTS = [
   "other",
 ] as const;
 export const MESSAGE_BUDGETS = ["1k-3k", "3k-8k", "8k-plus"] as const;
+export const SUBJECT_LABELS: Record<(typeof MESSAGE_SUBJECTS)[number], string> = {
+  project: "Project inquiry",
+  job: "Job opportunity",
+  collaboration: "Collaboration",
+  other: "Other",
+};
+export const BUDGET_LABELS: Record<(typeof MESSAGE_BUDGETS)[number], string> = {
+  "1k-3k": "$1k – $3k",
+  "3k-8k": "$3k – $8k",
+  "8k-plus": "$8k+",
+};
 export const MESSAGE_STATUS = [
   "unread",
   "read",

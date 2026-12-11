@@ -34,12 +34,12 @@ ContactMessage { name (2–80), email, subject: MESSAGE_SUBJECTS, budget?: MESSA
 `mail.service.ts`: `sendMail({ to, subject, html, text, replyTo })`; console transport in development when no API key.
 
 ## Tasks
-- [ ] **1.** Schemas + label maps in shared.
-- [ ] **2.** Model + indexes `{status, createdAt:-1}`, text.
-- [ ] **3.** Mail service (Resend + dev console).
-- [ ] **4.** Public submit with honeypot + limiter + notify.
-- [ ] **5.** Admin list/detail/status/reply/mark-all/delete/unread-count.
-- [ ] **6.** Tests (mail mocked).
+- [x] **1.** Schemas + label maps in shared.
+- [x] **2.** Model + indexes `{status, createdAt:-1}`, text.
+- [x] **3.** Mail service (Resend + dev console).
+- [x] **4.** Public submit with honeypot + limiter + notify.
+- [x] **5.** Admin list/detail/status/reply/mark-all/delete/unread-count.
+- [x] **6.** Tests (mail mocked).
 
 ## Acceptance
 - 6th submission within an hour from one IP → 429.
