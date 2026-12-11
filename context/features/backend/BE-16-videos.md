@@ -29,11 +29,11 @@ Video { title (3–120), description?, url, platform: VIDEO_PLATFORMS, embedUrl?
 Endpoints: `GET /public/videos?page&limit&platform&category&featured` (tag `videos`), admin `GET/POST /admin/videos` (+counts), `PUT/DELETE /admin/videos/:id`. Duration regex `^(\d{1,2}:)?\d{1,2}:\d{2}$`.
 
 ## Tasks
-- [ ] **1.** Write `parseVideoUrl` + unit tests for every URL shape.
-- [ ] **2.** Schemas + model.
-- [ ] **3.** Service: derive platform/embed/thumbnail on create/update; counts; revalidate `videos`,`home`.
-- [ ] **4.** Routes (public + admin).
-- [ ] **5.** Tests.
+- [x] **1.** Write `parseVideoUrl` + unit tests for every URL shape.
+- [x] **2.** Schemas + model.
+- [x] **3.** Service: derive platform/embed/thumbnail on create/update; counts; revalidate `videos`,`home`.
+- [x] **4.** Routes (public + admin).
+- [x] **5.** Tests.
 
 ## Acceptance
 - POST with `https://youtu.be/abc123def45` stores platform youtube, embedUrl nocookie, thumbnailUrl from i.ytimg.com.

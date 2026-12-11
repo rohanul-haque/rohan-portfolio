@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { postPublicQuery, postSlugParams, projectPublicQuery, projectSlugParams } from "@rohan/shared";
+import { postPublicQuery, postSlugParams, projectPublicQuery, projectSlugParams, videoPublicQuery } from "@rohan/shared";
 import * as postController from "@/controllers/post.controller";
 import { viewLimiter } from "@/middleware/rateLimit";
+import * as videoController from "@/controllers/video.controller";
 import * as projectController from "@/controllers/project.controller";
 import { validate } from "@/middleware/validate";
 import * as settingsController from "@/controllers/settings.controller";
@@ -21,3 +22,5 @@ publicRouter.get("/posts", validate({ query: postPublicQuery }), postController.
 publicRouter.get("/posts/slugs", postController.slugs);
 publicRouter.get("/posts/:slug", validate({ params: postSlugParams }), postController.getPublic);
 publicRouter.post("/posts/:slug/view", viewLimiter, validate({ params: postSlugParams }), postController.view);
+
+publicRouter.get("/videos", validate({ query: videoPublicQuery }), videoController.listPublic);
