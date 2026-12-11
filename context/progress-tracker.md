@@ -35,7 +35,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 27 | BE-17 | Contact form + messages inbox + email reply | 1 | ✅ | 2026-12-11 | Contact submit (honeypot, 5/h limiter, async notify), admin inbox/reply via Resend (dev console fallback); 16 tests. Resend key + MAIL_FROM still empty locally |
 | 28 | BE-18 | Public aggregate endpoints (home, about) | 1 | ✅ | 2026-12-11 | GET /public/home and /public/about; hidden sections → null; auto counters resolved; 9 tests. <150 ms target not timed (no seed data yet) |
 | 29 | BE-20 | Seed default content from the Stitch screens | 1 | ✅ | 2026-12-11 | `npm run seed -w server -- --content [--reset]`; idempotent, never overwrites edits or touches Admin; 6 tests. Not run against the local DB |
-| 30 | FS-01 | Public data layer + revalidate route | 1 | ⬜ |  |  |
+| 30 | FS-01 | Public data layer + revalidate route | 1 | ✅ | 2026-12-11 | lib/api.ts + types/api.ts + /api/revalidate (401/400/200); verified end-to-end against the real API: dashboard write → stale once, fresh on the next request |
 | 31 | FS-02 | Root layout, base metadata and site layout shell | 1 | ⬜ |  |  |
 | 32 | FS-03 | Navbar (desktop) + theme toggle | 1 | ⬜ |  |  |
 | 33 | FS-04 | Mobile menu sheet | 1 | ⬜ |  |  |

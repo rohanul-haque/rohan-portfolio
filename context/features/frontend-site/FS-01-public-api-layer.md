@@ -31,9 +31,9 @@ Use `React.cache` around `getSettings` so layout + metadata share one call. Type
 `app/api/revalidate/route.ts`: check `x-revalidate-secret`, body `{ tags: string[] }` (Zod), call `revalidateTag(tag, "max")` for each (verify signature for installed Next 16), return `{ ok, tags }`.
 
 ## Tasks
-- [ ] **1.** Write `types/api.ts` (Paginated, envelope) re-exporting shared types.
-- [ ] **2.** Write `lib/api.ts` fetchers.
-- [ ] **3.** Write the revalidate route + manual test with curl.
+- [x] **1.** Write `types/api.ts` (Paginated, envelope) re-exporting shared types.
+- [x] **2.** Write `lib/api.ts` fetchers.
+- [x] **3.** Write the revalidate route + manual test with curl.
 
 ## Acceptance
 - Calling the revalidate route with the right secret refreshes a page on next request; wrong secret → 401.
