@@ -1,8 +1,9 @@
+import { About } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 import { Stats } from "@/components/sections/stats";
 import { getHome } from "@/lib/api";
 
-// Interim home page (hero + stats) — FS-16 assembles the full page.
+// Interim home page (hero, stats, about) — FS-16 assembles the full page.
 export default async function Home() {
   const { settings, hero, about, counters } = await getHome();
   const years = counters.find((c) => /year/i.test(c.label));
@@ -21,6 +22,7 @@ export default async function Home() {
         />
       )}
       <Stats counters={counters} />
+      {about && <About about={about} name={settings.siteName} />}
     </>
   );
 }

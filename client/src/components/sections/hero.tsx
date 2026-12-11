@@ -6,6 +6,7 @@ import { TechMarquee } from "@/components/sections/tech-marquee";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { initials } from "@/lib/text";
 import type { About, Cta, Hero as HeroData } from "@/types/api";
 
 type HeroProps = {
@@ -44,10 +45,6 @@ function CtaButton({ cta, cv, primary }: { cta: Cta; cv: About["cv"]; primary?: 
       {cta.label}
     </Button>
   );
-}
-
-function initials(name: string) {
-  return name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => Array.from(w)[0]?.toUpperCase()).join("");
 }
 
 /** Home hero: greeting, name, rotating role, intro, CTAs and a portrait card; the tech marquee runs underneath. */

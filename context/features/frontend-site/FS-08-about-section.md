@@ -13,9 +13,9 @@ Label "WHO I AM", H2 "About Me", portrait image card, paragraphs, Download CV + 
 Props: `about`, `variant?: "home" | "page"` (page variant uses larger image and no section label). `Image Card` portrait (alt with name), paragraphs (`isBangla` → font-bangla), `Button` "Download CV" (hidden when no CV; `download`, `target=_blank`), `Button` neutral "See Work →" (`about.seeWorkHref`).
 
 ## Tasks
-- [ ] **1.** Build the component with both variants.
-- [ ] **2.** Render nothing when the section flag is off (parent passes `null`).
-- [ ] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build the component with both variants.
+- [x] **2.** Render nothing when the section flag is off (parent passes `null`).
+- [x] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Matches both the Home block and the /about block of the Stitch screens.
