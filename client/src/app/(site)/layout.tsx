@@ -1,9 +1,10 @@
+import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getHome } from "@/lib/api";
 import { buildPersonGraph } from "@/lib/seo";
 
-/** Public pages: skip link, Navbar, content, Footer. Navbar is FS-03; the Footer is filled in by FS-05. */
+/** Public pages: skip link, Navbar, content, Footer. Navbar is FS-03; Footer is FS-05. */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { settings, hero, about, timeline } = await getHome();
 
@@ -20,10 +21,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main" className="bg-dot-grid flex-1">
         {children}
       </main>
-      {/* Footer placeholder — replaced in FS-05. */}
-      <footer className="border-t-2 border-border bg-secondary-background">
-        <p className="mx-auto max-w-[1200px] px-4 py-6 text-sm">{settings.footer.copyright}</p>
-      </footer>
+      <Footer settings={settings} />
     </>
   );
 }

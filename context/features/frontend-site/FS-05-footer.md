@@ -17,9 +17,9 @@
 - `BackToTop` (client): 44×44 `rounded-full` icon Button, smooth scroll (instant when reduced motion).
 
 ## Tasks
-- [ ] **1.** Build SocialLinks (reused by Contact and mobile menu).
-- [ ] **2.** Build Footer.
-- [ ] **3.** Build BackToTop.
+- [x] **1.** Build SocialLinks (reused by Contact and mobile menu).
+- [x] **2.** Build Footer.
+- [x] **3.** Build BackToTop.
 
 ## Acceptance
 - Empty social URL → no icon rendered.

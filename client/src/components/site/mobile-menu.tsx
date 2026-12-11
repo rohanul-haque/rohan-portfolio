@@ -13,12 +13,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { MOBILE_LINKS, isActiveLink, SOCIAL_LABELS } from "@/lib/site-nav";
+import { SocialLinks } from "@/components/site/social-links";
+import { MOBILE_LINKS, isActiveLink } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 import type { Settings } from "@/types/api";
 
 type MobileMenuProps = {
-  settings: Pick<Settings, "brandLabel" | "sections" | "socials">;
+  settings: Pick<Settings, "brandLabel" | "siteName" | "sections" | "socials">;
 };
 
 /** Below md: hamburger → right-hand sheet with stacked links, socials and Hire Me. Focus trap and Esc come from the Sheet. */
@@ -29,7 +30,6 @@ export function MobileMenu({ settings }: MobileMenuProps) {
 
   // Links to a section the admin switched off are left out.
   const links = MOBILE_LINKS.filter((l) => !l.section || settings.sections[l.section] !== false);
-  const socials = SOCIAL_LABELS.flatMap(([key, label]) => (settings.socials[key] ? [{ label, href: settings.socials[key] }] : []));
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -65,22 +65,7 @@ export function MobileMenu({ settings }: MobileMenuProps) {
         </nav>
 
         <div className="mt-auto flex flex-col gap-4 border-t-2 border-border p-4">
-          {socials.length > 0 && (
-            <ul aria-label="Social profiles" className="flex flex-wrap gap-2">
-              {socials.map(({ label, href }) => (
-                <li key={label}>
-                  <Button
-                    variant="neutral"
-                    size="sm"
-                    nativeButton={false}
-                    render={<a href={href} target="_blank" rel="me noopener noreferrer" />}
-                  >
-                    {label}
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <SocialLinks socials={settings.socials} name={settings.siteName} />
           <Button size="lg" nativeButton={false} render={<Link href="/contact" onClick={close} />} className="h-12 text-lg font-heading">
             Hire Me
           </Button>

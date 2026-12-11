@@ -27,12 +27,3 @@ export const MOBILE_LINKS: ReadonlyArray<{ href: string; label: string; section?
   { href: "/blog", label: "Blog", section: "blog" },
   { href: "/videos", label: "Videos", section: "videos" },
 ];
-
-export const SOCIAL_LABELS = [
-  ["github", "GitHub"],
-  ["linkedin", "LinkedIn"],
-  ["facebook", "Facebook"],
-  ["instagram", "Instagram"],
-  ["youtube", "YouTube"],
-  ["x", "X"],
-] as const;
