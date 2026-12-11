@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** BE-12
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-13
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 19 | BE-09 | Stats counters | 1 | ✅ | 2026-12-11 | Counter CRUD + reorder, max 6, listPublic() for BE-18 |
 | 20 | BE-10 | About section data (paragraphs, CV, portrait) | 1 | ✅ | 2026-12-11 | About singleton, GET/PUT /admin/about, CV upload-or-URL, asset cleanup |
 | 21 | BE-11 | Skills | 1 | ✅ | 2026-12-11 | Skill CRUD + per-category reorder, grouped listPublic() for BE-18 |
-| 22 | BE-12 | Experience & Education timeline | 1 | ⬜ |  |  |
+| 22 | BE-12 | Experience & Education timeline | 1 | ✅ | 2026-12-11 | Timeline CRUD + per-type reorder, {experience, education} shape, listPublic() |
 | 23 | BE-13 | Core team members | 1 | ⬜ |  |  |
 | 24 | BE-14 | Projects (case studies) | 1 | ⬜ |  |  |
 | 25 | BE-15 | Blog posts (manual, Tiptap HTML) | 1 | ⬜ |  |  |

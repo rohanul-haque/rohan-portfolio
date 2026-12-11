@@ -12,7 +12,13 @@ export function buildDefaultSettings() {
     seo: {
       metaDescription:
         "Full-stack MERN & Next.js developer in Dhaka building fast, accessible SaaS products, e-commerce platforms, and open-source tools.",
-      keywords: ["Rohanul Haque Rohan", "MERN Stack Developer", "Next.js Developer", "Dhaka", "Bangladesh"],
+      keywords: [
+        "Rohanul Haque Rohan",
+        "MERN Stack Developer",
+        "Next.js Developer",
+        "Dhaka",
+        "Bangladesh",
+      ],
       alternateNames: ["Rohan", "Rohanul Haque", "রোহানুল হক রোহান"],
       ogImage: null,
     },
