@@ -1,6 +1,6 @@
-import type { Metadata } from "next";
 import { PasswordCard } from "@/components/dashboard/settings/password-card";
 import { SettingsForm } from "@/components/dashboard/settings/settings-form";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "Site Settings" };
 
