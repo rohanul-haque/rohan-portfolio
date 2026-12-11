@@ -14,10 +14,10 @@ Label "TECH STACK", H2 "My Skills", four category cards (Frontend, Backend, Data
 `lib/icons.ts` maps the stored icon name to a lucide icon (fallback `Code`). Each category = `Card` with `h3` + list of `Badge`-like tiles. Empty categories hidden. Grid 4/2/1 columns.
 
 ## Tasks
-- [ ] **1.** Icon map.
-- [ ] **2.** Build the section.
-- [ ] **3.** Render nothing when the section flag is off (parent passes `null`).
-- [ ] **4.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Icon map.
+- [x] **2.** Build the section.
+- [x] **3.** Render nothing when the section flag is off (parent passes `null`).
+- [x] **4.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Adding a skill in the dashboard shows it here after revalidation.

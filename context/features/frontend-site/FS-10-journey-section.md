@@ -14,10 +14,10 @@ Label "JOURNEY ✱", H2 "Experience & Education", two columns (Experience | Educ
 `TimelineCard`: `Card` + `Badge` (period) + location text + `h4` "`title` — `organization`" + summary + library `Accordion` "Key highlights" (only when highlights exist; list items). Two columns ≥md, stacked on mobile (Experience first).
 
 ## Tasks
-- [ ] **1.** Build TimelineCard with the accordion.
-- [ ] **2.** Build the section.
-- [ ] **3.** Render nothing when the section flag is off (parent passes `null`).
-- [ ] **4.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build TimelineCard with the accordion.
+- [x] **2.** Build the section.
+- [x] **3.** Render nothing when the section flag is off (parent passes `null`).
+- [x] **4.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Accordion works with keyboard; collapsed by default.
