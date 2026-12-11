@@ -17,11 +17,11 @@ Thumbnail cards that open a `Dialog` with the embedded player only after click (
 Home section: "VIDEOS ✱" / "Watch & Learn", 4 cards.
 
 ## Tasks
-- [ ] **1.** Build PlatformBadge.
-- [ ] **2.** Build VideoCard (server) with a client trigger.
-- [ ] **3.** Build VideoPlayerDialog.
-- [ ] **4.** Build VideoPreview section.
-- [ ] **5.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build PlatformBadge.
+- [x] **2.** Build VideoCard (server) with a client trigger.
+- [x] **3.** Build VideoPlayerDialog.
+- [x] **4.** Build VideoPreview section.
+- [x] **5.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - No iframe in the initial HTML; iframe appears only after clicking play; Esc closes and stops playback.
