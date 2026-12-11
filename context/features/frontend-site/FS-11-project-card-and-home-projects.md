@@ -16,9 +16,9 @@ Reusable `ProjectCard` (+ skeleton) and the Home section with filter tabs and "V
 Home section: `SectionHeading` "SELECTED WORK ✱" / "Featured Projects"; category filter = library `Tabs` **or** `toggle-group` in a tiny client wrapper that filters the ≤8 cards already rendered (no refetch); 4 cards shown; `Button` "View all projects →" `/projects`.
 
 ## Tasks
-- [ ] **1.** Build ProjectCard + skeleton.
-- [ ] **2.** Build ProjectsSection with client-side filter wrapper.
-- [ ] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build ProjectCard + skeleton.
+- [x] **2.** Build ProjectsSection with client-side filter wrapper.
+- [x] **3.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Card matches Stitch in light/dark; filter switches without network requests.

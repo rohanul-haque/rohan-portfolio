@@ -1,13 +1,14 @@
 import { About } from "@/components/sections/about";
 import { Hero } from "@/components/sections/hero";
 import { Journey } from "@/components/sections/journey";
+import { ProjectsSection } from "@/components/sections/projects-section";
 import { Skills } from "@/components/sections/skills";
 import { Stats } from "@/components/sections/stats";
 import { getHome } from "@/lib/api";
 
-// Interim home page (hero, stats, about, skills, journey) — FS-16 assembles the full page.
+// Interim home page (hero, stats, about, skills, journey, projects) — FS-16 assembles the full page.
 export default async function Home() {
-  const { settings, hero, about, counters, skills, timeline } = await getHome();
+  const { settings, hero, about, counters, skills, timeline, projects } = await getHome();
   const years = counters.find((c) => /year/i.test(c.label));
   // "Dhaka, Bangladesh (GMT+6)" → "Bangladesh"
   const parts = settings.contact.location.split(",");
@@ -27,6 +28,7 @@ export default async function Home() {
       {about && <About about={about} name={settings.siteName} />}
       <Skills skills={skills} />
       <Journey timeline={timeline} />
+      <ProjectsSection projects={projects} />
     </>
   );
 }
