@@ -17,13 +17,24 @@ function secretMatches(given: string | null, expected: string): boolean {
 
 /** Called by the API after every dashboard write: `POST` with `x-revalidate-secret` and `{ tags: string[] }`. */
 export async function POST(request: NextRequest) {
-  if (!secretMatches(request.headers.get("x-revalidate-secret"), getServerEnv().REVALIDATE_SECRET)) {
-    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+  if (
+    !secretMatches(
+      request.headers.get("x-revalidate-secret"),
+      getServerEnv().REVALIDATE_SECRET,
+    )
+  ) {
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401 },
+    );
   }
 
   const body = bodySchema.safeParse(await request.json().catch(() => null));
   if (!body.success) {
-    return NextResponse.json({ ok: false, error: "Body must be { tags: string[] }" }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, error: "Body must be { tags: string[] }" },
+      { status: 400 },
+    );
   }
 
   const tags = [...new Set(body.data.tags)];

@@ -20,11 +20,11 @@ Props: `hero`, `about.cv`, `availableForWork`.
 - `TechMarquee`: library `Marquee` with `hero.techMarquee` items separated by ✱; hidden if empty.
 
 ## Tasks
-- [ ] **1.** Build RotatingRoles.
-- [ ] **2.** Build TechMarquee.
-- [ ] **3.** Build Hero (desktop two columns, mobile stacked with portrait first).
-- [ ] **4.** Render nothing when the section flag is off (parent passes `null`).
-- [ ] **5.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build RotatingRoles.
+- [x] **2.** Build TechMarquee.
+- [x] **3.** Build Hero (desktop two columns, mobile stacked with portrait first).
+- [x] **4.** Render nothing when the section flag is off (parent passes `null`).
+- [x] **5.** Check against the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - LCP element is the portrait or H1; no layout shift.
