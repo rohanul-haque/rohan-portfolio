@@ -13,9 +13,9 @@ Below md: hamburger opens a `Sheet` with big stacked links, socials row and Hire
 Client component. Trigger: icon `Button` (`aria-label="Open menu"`). `Sheet` side right. Links: Home, About, Skills (`/#skills`), Journey (`/#journey`), Projects, Team (`/#team`), Blog, Videos, Hire Me (`/contact`, main Button). Hide anchors whose section is hidden (`settings.sections`). Close on link click. Socials row from settings.
 
 ## Tasks
-- [ ] **1.** Build the sheet with links and socials.
-- [ ] **2.** Wire into Navbar for <md.
-- [ ] **3.** Keyboard: focus trap + Esc (library handles; verify).
+- [x] **1.** Build the sheet with links and socials.
+- [x] **2.** Wire into Navbar for <md.
+- [x] **3.** Keyboard: focus trap + Esc (library handles; verify).
 
 ## Acceptance
 - At 375px the drawer matches `home-mobile.html`; tapping a link closes it and scrolls to the anchor.

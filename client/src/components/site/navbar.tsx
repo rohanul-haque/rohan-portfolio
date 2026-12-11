@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { MobileMenu } from "@/components/site/mobile-menu";
 import { NavLinks } from "@/components/site/nav-links";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import type { Settings } from "@/types/api";
 
-type NavbarProps = { settings: Pick<Settings, "brandLabel" | "brandLogo" | "availableForWork"> };
+type NavbarProps = { settings: Pick<Settings, "brandLabel" | "brandLogo" | "availableForWork" | "sections" | "socials"> };
 
-/** Sticky 72px bar: brand, links (md+), theme toggle and Hire Me (md+). The mobile menu comes in FS-04. */
+/** Sticky 72px bar: brand, links (md+), theme toggle and Hire Me (md+). Below md the links collapse into the MobileMenu sheet. */
 export function Navbar({ settings }: NavbarProps) {
   const { brandLabel, brandLogo, availableForWork } = settings;
   return (
@@ -43,6 +44,7 @@ export function Navbar({ settings }: NavbarProps) {
           <Button nativeButton={false} render={<Link href="/contact" />} className="hidden md:inline-flex">
             Hire Me
           </Button>
+          <MobileMenu settings={settings} />
         </div>
       </div>
     </header>
