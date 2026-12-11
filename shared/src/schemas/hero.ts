@@ -1,17 +1,5 @@
 import { z } from "zod";
-import { mediaRefSchema } from "./common";
-
-const isHttpUrl = (v: string) => /^https?:\/\//i.test(v) && z.url().safeParse(v).success;
-
-/** `#anchor`, `/path` (not protocol-relative `//host`), or an absolute http(s) URL. Never `javascript:` etc. */
-const hrefSchema = z
-  .string()
-  .trim()
-  .min(1, "Link is required")
-  .max(300)
-  .refine((v) => v.startsWith("#") || (v.startsWith("/") && !v.startsWith("//")) || isHttpUrl(v), {
-    message: "Use #anchor, /path or a full URL",
-  });
+import { hrefSchema, mediaRefSchema } from "./common";
 
 const ctaSchema = z.object({
   label: z.string().trim().min(1, "Label is required").max(30),

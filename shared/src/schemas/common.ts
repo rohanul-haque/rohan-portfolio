@@ -13,6 +13,21 @@ export const pagination = z.object({
   limit: z.coerce.number().int().min(1).max(50).default(12),
   q: z.string().trim().max(100).optional(),
 });
+const isHttpUrl = (v: string) => /^https?:\/\//i.test(v) && z.url().safeParse(v).success;
+
+/** Absolute http(s) URL only (rejects javascript:, data:, etc.). */
+export const httpUrl = z.string().trim().max(500).refine(isHttpUrl, { message: "Enter a full http(s) URL" });
+
+/** `#anchor`, `/path` (not protocol-relative `//host`), or an absolute http(s) URL. */
+export const hrefSchema = z
+  .string()
+  .trim()
+  .min(1, "Link is required")
+  .max(300)
+  .refine((v) => v.startsWith("#") || (v.startsWith("/") && !v.startsWith("//")) || isHttpUrl(v), {
+    message: "Use #anchor, /path or a full URL",
+  });
+
 export const reorderSchema = z.object({ ids: z.array(objectId).min(1).max(200) });
 export const mediaRefSchema = z.object({
   url: z.url(),

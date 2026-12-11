@@ -20,10 +20,10 @@ About { heading: "About Me", paragraphs: string[] /* 1–4, each 10–600 */, im
 `GET/PUT /admin/about`; replacing image/CV destroys the old asset; revalidate `about`,`home`.
 
 ## Tasks
-- [ ] **1.** Schema in shared.
-- [ ] **2.** Singleton model.
-- [ ] **3.** Service + routes.
-- [ ] **4.** Tests.
+- [x] **1.** Schema in shared.
+- [x] **2.** Singleton model.
+- [x] **3.** Service + routes.
+- [x] **4.** Tests.
 
 ## Acceptance
 - CV can be either an uploaded PDF (`publicId` set) or an external URL.
