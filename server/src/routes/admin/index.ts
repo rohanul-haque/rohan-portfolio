@@ -3,6 +3,7 @@ import { aboutRouter } from "@/routes/admin/about.routes";
 import { countersRouter } from "@/routes/admin/counters.routes";
 import { heroRouter } from "@/routes/admin/hero.routes";
 import { mediaRouter } from "@/routes/admin/media.routes";
+import { skillsRouter } from "@/routes/admin/skills.routes";
 import { settingsRouter } from "@/routes/admin/settings.routes";
 import { Router } from "express";
 
@@ -16,3 +17,4 @@ adminRouter.use("/settings", settingsRouter);
 adminRouter.use("/hero", heroRouter);
 adminRouter.use("/counters", countersRouter);
 adminRouter.use("/about", aboutRouter);
+adminRouter.use("/skills", skillsRouter);

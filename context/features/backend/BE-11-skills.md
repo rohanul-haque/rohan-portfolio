@@ -25,11 +25,11 @@ Endpoints: `GET/POST /admin/skills`, `PUT/DELETE /admin/skills/:id`, `PATCH /adm
 
 ## Tasks
 
-- [ ] **1.** Add Zod schemas to `shared/src/schemas/skill.ts`.
-- [ ] **2.** Create the `Skill` model with indexes.
-- [ ] **3.** Write the service (list, create, update, delete, reorder) — media cleanup + `revalidate` on every write.
-- [ ] **4.** Write controllers + admin routes (mounted on the admin router) and export a `listPublic()` service function (used by BE-18 `/public/home` and `/public/about`).
-- [ ] **5.** Tests: public returns only visible items sorted by `order`; create validation error; reorder; auth required.
+- [x] **1.** Add Zod schemas to `shared/src/schemas/skill.ts`.
+- [x] **2.** Create the `Skill` model with indexes.
+- [x] **3.** Write the service (list, create, update, delete, reorder) — media cleanup + `revalidate` on every write.
+- [x] **4.** Write controllers + admin routes (mounted on the admin router) and export a `listPublic()` service function (used by BE-18 `/public/home` and `/public/about`).
+- [x] **5.** Tests: public returns only visible items sorted by `order`; create validation error; reorder; auth required.
 
 ## Acceptance
 

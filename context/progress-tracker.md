@@ -2,7 +2,7 @@
 
 The agent updates this file at the end of every feature (status, date, short note). Statuses: ⬜ Not started · 🟨 In progress · ✅ Done · ⛔ Blocked.
 
-**Current phase:** 1 — MVP  ·  **Next feature:** BE-11
+**Current phase:** 1 — MVP  ·  **Next feature:** BE-12
 
 | # | ID | Feature | Phase | Status | Date | Notes |
 |---|---|---|---|---|---|---|
@@ -26,7 +26,7 @@ The agent updates this file at the end of every feature (status, date, short not
 | 18 | BE-08 | Hero section data (+ tech marquee) | 1 | ✅ | 2026-12-11 | Hero singleton, GET/PUT /admin/hero, image cleanup, revalidate hero+home |
 | 19 | BE-09 | Stats counters | 1 | ✅ | 2026-12-11 | Counter CRUD + reorder, max 6, listPublic() for BE-18 |
 | 20 | BE-10 | About section data (paragraphs, CV, portrait) | 1 | ✅ | 2026-12-11 | About singleton, GET/PUT /admin/about, CV upload-or-URL, asset cleanup |
-| 21 | BE-11 | Skills | 1 | ⬜ |  |  |
+| 21 | BE-11 | Skills | 1 | ✅ | 2026-12-11 | Skill CRUD + per-category reorder, grouped listPublic() for BE-18 |
 | 22 | BE-12 | Experience & Education timeline | 1 | ⬜ |  |  |
 | 23 | BE-13 | Core team members | 1 | ⬜ |  |  |
 | 24 | BE-14 | Projects (case studies) | 1 | ⬜ |  |  |
