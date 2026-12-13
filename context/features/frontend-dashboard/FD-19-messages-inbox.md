@@ -16,11 +16,11 @@ Header ("3 Unread" badge, Show Section key `contact`, Mark All Read), StatusTabs
 URL `?id=&status=&q=`. Opening a message calls `GET /admin/messages/:id` (marks read) and invalidates unread count. Body rendered as plain text (never HTML). Mobile: list → reader with back button. Library `scroll-area`, `item`/`card`, `textarea`, `button`, `alert-dialog`.
 
 ## Tasks
-- [ ] **1.** List pane.
-- [ ] **2.** Reader pane + actions.
-- [ ] **3.** Reply flow with toast + error alert (502).
-- [ ] **4.** Mobile two-step layout.
-- [ ] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** List pane.
+- [x] **2.** Reader pane + actions.
+- [x] **3.** Reply flow with toast + error alert (502).
+- [x] **4.** Mobile two-step layout.
+- [x] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Sidebar unread badge decreases when a message is opened.
