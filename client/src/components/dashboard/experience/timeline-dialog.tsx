@@ -124,9 +124,9 @@ export function TimelineDialog({ open, onOpenChange, entry, defaultType }: Props
         open={open}
         onOpenChange={onOpenChange}
         icon={NotebookPen}
-        iconClassName="bg-accent-yellow shadow-[2px_2px_0_0_var(--border)]"
+        iconClassName="bg-accent-yellow"
         contentClassName="sm:max-w-[680px]"
-        title={entry ? "Edit Timeline Entry" : "Add Timeline Entry"}
+        title="Add / Edit Timeline Entry"
         subtitle="Choose entry type below to configure work or academic details."
         saveLabel="Save Entry"
         onSave={form.handleSubmit((values) => save.mutate(values))}
@@ -141,11 +141,11 @@ export function TimelineDialog({ open, onOpenChange, entry, defaultType }: Props
             spacing={2}
             className="grid w-full grid-cols-2 rounded-base border-2 border-border bg-background p-1"
           >
-            <ToggleGroupItem value="experience" className="h-11 border-transparent bg-transparent text-sm font-bold aria-pressed:border-border aria-pressed:bg-main">
+            <ToggleGroupItem value="experience" className="h-11 min-w-0 gap-1 border-transparent bg-transparent px-2 text-xs font-bold sm:text-sm aria-pressed:border-border aria-pressed:bg-main aria-pressed:shadow-[2px_2px_0_0_var(--border)]">
               <Briefcase aria-hidden="true" />
               Work Experience
             </ToggleGroupItem>
-            <ToggleGroupItem value="education" className="h-11 border-transparent bg-transparent text-sm font-bold aria-pressed:border-border aria-pressed:bg-main">
+            <ToggleGroupItem value="education" className="h-11 min-w-0 gap-1 border-transparent bg-transparent px-2 text-xs font-bold sm:text-sm aria-pressed:border-border aria-pressed:bg-main aria-pressed:shadow-[2px_2px_0_0_var(--border)]">
               <GraduationCap aria-hidden="true" />
               Education
             </ToggleGroupItem>
