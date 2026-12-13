@@ -34,7 +34,7 @@ type RequestOptions = {
 };
 
 type Envelope<T> =
-  | { success: true; data: T }
+  | { success: true; data: T; meta?: unknown }
   | { success: false; error: { code: string; message: string; details?: unknown } };
 
 const LOGIN_PATH = "/dashboard/login";
@@ -50,7 +50,7 @@ async function redirectToLogin(): Promise<never> {
   throw new AdminApiError(401, "UNAUTHORIZED", "Not authenticated");
 }
 
-async function request<T>(url: string, opts: RequestOptions, redirectOn401: boolean): Promise<T> {
+async function requestEnvelope<T>(url: string, opts: RequestOptions, redirectOn401: boolean): Promise<{ data: T; meta?: unknown }> {
   const headers: Record<string, string> = {};
   let body: BodyInit | undefined;
   if (opts.formData) {
@@ -67,16 +67,25 @@ async function request<T>(url: string, opts: RequestOptions, redirectOn401: bool
     throw new AdminApiError(0, "NETWORK_ERROR", "Could not reach the server. Check your connection.");
   }
 
-  if (res.status === 204) return undefined as T;
+  if (res.status === 204) return { data: undefined as T };
 
   const json = (await res.json().catch(() => null)) as Envelope<T> | null;
-  if (res.ok && json?.success) return json.data;
+  if (res.ok && json?.success) return { data: json.data, meta: json.meta };
 
   if (res.status === 401 && redirectOn401) return redirectToLogin();
   if (json && !json.success) {
     throw new AdminApiError(res.status, json.error.code, json.error.message, json.error.details);
   }
   throw new AdminApiError(res.status, "INTERNAL", "Unexpected server response");
+}
+
+async function request<T>(url: string, opts: RequestOptions, redirectOn401: boolean): Promise<T> {
+  return (await requestEnvelope<T>(url, opts, redirectOn401)).data;
+}
+
+/** Like `adminApi`, but also returns the envelope's `meta` (pagination, counts) for list endpoints. */
+export function adminApiWithMeta<T, M>(path: string, opts: RequestOptions = {}): Promise<{ data: T; meta: M }> {
+  return requestEnvelope<T>(`${API}/admin${path}`, opts, true) as Promise<{ data: T; meta: M }>;
 }
 
 /** Authenticated calls to `/admin/*`. A 401 sends the user to the login page. */

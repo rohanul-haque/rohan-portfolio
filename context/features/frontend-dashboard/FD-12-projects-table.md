@@ -14,11 +14,11 @@ Header (Show Section key `projects`, + Add Project, Save Changes), StatusTabs (A
 Library `table`; dnd-kit rows; featured checkbox → optimistic `PUT /admin/projects/:id { featured }`; open ↗ disabled for drafts. `?new=1` opens the dialog (FD-13). Query key `["projects", status, q, page]`.
 
 ## Tasks
-- [ ] **1.** Table with tabs + search (URL synced).
-- [ ] **2.** Featured toggle (optimistic).
-- [ ] **3.** Reorder + Save Changes.
-- [ ] **4.** `?new=1` handling, empty + skeleton.
-- [ ] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Table with tabs + search (URL synced).
+- [x] **2.** Featured toggle (optimistic).
+- [x] **3.** Reorder + Save Changes.
+- [x] **4.** `?new=1` handling, empty + skeleton.
+- [x] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Counts in tabs match the API; reorder persists.
