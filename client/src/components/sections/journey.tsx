@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { TimelineCard } from "@/components/sections/timeline-card";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import type { Timeline } from "@/types/api";
@@ -8,12 +9,12 @@ const COLUMNS = [
 ] as const;
 
 /** Experience then Education, each a vertical timeline. `null` or no entries renders nothing. */
-export function Journey({ timeline }: { timeline: Timeline | null }) {
+export function Journey({ timeline, className }: { timeline: Timeline | null; className?: string }) {
   const columns = timeline ? COLUMNS.filter((c) => timeline[c.key].length > 0) : [];
   if (!timeline || columns.length === 0) return null;
 
   return (
-    <section id="journey" aria-labelledby="journey-title" className="py-16 md:py-24">
+    <section id="journey" aria-labelledby="journey-title" className={cn("py-16 md:py-24", className)}>
       <div className="mx-auto max-w-[1200px] px-4 md:px-6">
         <div className="mb-8 flex flex-col items-center gap-2 text-center">
           <StickerBadge color="pink" rotate={-1}>

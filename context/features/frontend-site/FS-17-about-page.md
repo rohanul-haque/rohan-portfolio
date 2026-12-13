@@ -14,9 +14,9 @@
 `CtaBand`: `bg-main` (or accent-yellow) bordered block, heading, one line, `Button` "Contact Me →". Metadata: title "About", canonical `/about`, OG type profile; JSON-LD `ProfilePage` + `BreadcrumbList` (`seo.md` §3).
 
 ## Tasks
-- [ ] **1.** Build CtaBand.
-- [ ] **2.** Build the page + metadata + JSON-LD.
-- [ ] **3.** Visual QA.
+- [x] **1.** Build CtaBand.
+- [x] **2.** Build the page + metadata + JSON-LD.
+- [x] **3.** Visual QA.
 
 ## Acceptance
 - First paragraph contains the full name; JSON-LD valid.

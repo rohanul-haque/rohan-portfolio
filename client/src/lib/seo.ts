@@ -24,6 +24,9 @@ function splitName(fullName: string) {
 }
 
 /** Root `generateMetadata()` — everything comes from Site Settings (seo.md §2). */
+/** Favicon served from `public/favicon.ico`. */
+const ICONS: Metadata["icons"] = { icon: "/favicon.ico", shortcut: "/favicon.ico" };
+
 export function buildRootMetadata(settings: Settings): Metadata {
   const { seo } = settings;
   const { firstName, lastName } = splitName(settings.siteName);
@@ -38,6 +41,7 @@ export function buildRootMetadata(settings: Settings): Metadata {
     title: { default: settings.siteTitle, template: `%s | ${settings.siteName}` },
     description: seo.metaDescription,
     applicationName: settings.siteName,
+    icons: ICONS,
     authors: [{ name: settings.siteName, url: settings.canonicalUrl }],
     creator: settings.siteName,
     keywords: [...new Set([...seo.keywords, ...seo.alternateNames, settings.siteNameBn].filter(Boolean))],
@@ -73,6 +77,7 @@ export function buildRootMetadata(settings: Settings): Metadata {
 export const FALLBACK_METADATA: Metadata = {
   title: { default: "Rohanul Haque Rohan", template: "%s | Rohanul Haque Rohan" },
   description: "MERN Stack Developer from Dhaka, Bangladesh.",
+  icons: ICONS,
 };
 
 const personId = (settings: Settings) => `${settings.canonicalUrl.replace(/\/$/, "")}/#person`;
@@ -121,4 +126,29 @@ export function buildPersonGraph(settings: Settings, hero: Hero | null, about: A
   };
 
   return { "@context": "https://schema.org", "@graph": [person, website] };
+}
+
+/** `ProfilePage` + `BreadcrumbList` for /about; `mainEntity` points at the Person node from the root layout. */
+export function buildAboutGraph(settings: Settings) {
+  const base = settings.canonicalUrl.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${base}/about#profilepage`,
+        url: `${base}/about`,
+        name: `About ${settings.siteName}`,
+        isPartOf: { "@id": `${base}/#website` },
+        mainEntity: { "@id": `${base}/#person` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+          { "@type": "ListItem", position: 2, name: "About", item: `${base}/about` },
+        ],
+      },
+    ],
+  };
 }

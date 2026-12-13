@@ -13,7 +13,7 @@ type AboutProps = {
   about: AboutData;
   /** Person's name — used in the portrait's alt text and initials fallback. */
   name: string;
-  /** `home`: label + heading above the block. `page`: no label/heading (the page has its own H1) and a larger portrait. */
+  /** `home`: label + heading above the block. `page`: no label/heading (the page has its own H1), same block. */
   variant?: "home" | "page";
 };
 
@@ -38,21 +38,21 @@ export function About({ about, name, variant = "home" }: AboutProps) {
         )}
 
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className={cn(page ? "lg:col-span-6" : "lg:col-span-5")}>
+          <div className={"lg:col-span-5"}>
             <Card className="gap-0 bg-secondary-background p-2 [--card-spacing:--spacing(2)]">
-              <div className={cn("relative overflow-hidden rounded-base border-2 border-border bg-main", page ? "aspect-[4/3] lg:aspect-[5/4]" : "aspect-[4/3]")}>
+              <div className={"relative aspect-[4/3] overflow-hidden rounded-base border-2 border-border bg-main"}>
                 <Image
                   src={about.image?.url ?? aboutFallback}
                   alt={about.image?.alt || `Portrait of ${name}`}
                   fill
-                  sizes={page ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 460px, 100vw"}
+                  sizes="(min-width: 1024px) 460px, 100vw"
                   className="object-cover object-[50%_26%]"
                 />
               </div>
             </Card>
           </div>
 
-          <Card className={cn("gap-6 bg-secondary-background p-6 [--card-spacing:--spacing(6)] md:p-8", page ? "lg:col-span-6" : "lg:col-span-7")}>
+          <Card className={"gap-6 bg-secondary-background p-6 [--card-spacing:--spacing(6)] md:p-8 lg:col-span-7"}>
             <div className="flex flex-col gap-4">
               {about.paragraphs.map((text, i) => (
                 <p

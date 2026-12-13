@@ -16,13 +16,13 @@ type PageHeaderProps = {
 export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: PageHeaderProps) {
   return (
     <section className="border-b-2 border-border bg-main text-main-foreground">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 md:px-6 py-8 md:py-12">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-8 md:px-6">
         {breadcrumb && breadcrumb.length > 0 ? (
           <Breadcrumb>
-            <BreadcrumbList className="text-main-foreground">
+            <BreadcrumbList className="gap-2 text-sm font-bold text-main-foreground sm:gap-2">
               {breadcrumb.map((item, i) => (
                 <BreadcrumbItem key={`${item.label}-${i}`}>
-                  {i > 0 ? <BreadcrumbSeparator /> : null}
+                  {i > 0 ? <BreadcrumbSeparator>/</BreadcrumbSeparator> : null}
                   {item.href && i < breadcrumb.length - 1 ? (
                     <BreadcrumbLink render={<Link href={item.href} />}>{item.label}</BreadcrumbLink>
                   ) : (
@@ -35,7 +35,7 @@ export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: Pag
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <h1 className="text-4xl font-heading md:text-5xl">{title}</h1>
+            <h1 className="font-heading text-[28px]/8 font-extrabold tracking-[-0.5px] md:text-[56px]/[60px] md:tracking-[-1.5px]">{title}</h1>
             {subtitle ? <p className="max-w-2xl text-base md:text-lg">{subtitle}</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-3">
