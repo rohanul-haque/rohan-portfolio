@@ -16,7 +16,7 @@ type PageHeaderProps = {
 export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: PageHeaderProps) {
   return (
     <section className="border-b-2 border-border bg-main text-main-foreground">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 py-8 md:py-12">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-4 md:px-6 py-8 md:py-12">
         {breadcrumb && breadcrumb.length > 0 ? (
           <Breadcrumb>
             <BreadcrumbList className="text-main-foreground">

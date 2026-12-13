@@ -15,7 +15,7 @@ export function PostCard({ post }: { post: PostCardData }) {
 
   return (
     <Card className="h-full justify-between gap-3 bg-background p-4 [--card-spacing:--spacing(4)]">
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-2">
         <div className={cn("relative aspect-video overflow-hidden rounded-base border-2 border-border", !coverImage && tileColor(title))}>
           {coverImage ? (
             <Image src={coverImage.url} alt={coverImage.alt || title} fill sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw" className="object-cover" />
@@ -39,7 +39,7 @@ export function PostCard({ post }: { post: PostCardData }) {
             <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
           </div>
         </div>
-        <h3 className={cn("truncate text-xl", bangla ? "font-bangla font-bold" : "font-heading")} lang={bangla ? "bn" : undefined} title={title}>
+        <h3 className={cn("truncate text-[22px]/7", bangla ? "font-bangla font-bold" : "font-heading")} lang={bangla ? "bn" : undefined} title={title}>
           <Link href={href} className="hover:underline">
             {title}
           </Link>

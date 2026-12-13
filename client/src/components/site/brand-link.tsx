@@ -16,13 +16,13 @@ export function BrandLink({ brandLabel, brandLogo, tone = "surface" }: BrandLink
       aria-label={`${brandLabel} — home`}
       className="flex w-fit items-center gap-3 rounded-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
     >
-      <Avatar size="lg" className={`rounded-base ${bg}`}>
-        {brandLogo && <AvatarImage src={brandLogo.url} alt="" className="rounded-base object-cover object-top" />}
-        <AvatarFallback className={`rounded-base font-heading ${bg}`}>
+      <Avatar size="lg" className={`overflow-hidden rounded-base! border-2 border-border shadow-[2px_2px_0_0_var(--border)] outline-0 ${bg}`}>
+        <AvatarImage src={brandLogo?.url ?? "/logo.jpg"} alt="" className="rounded-base! object-cover" />
+        <AvatarFallback className={`rounded-base! font-heading ${bg}`}>
           {Array.from(brandLabel)[0]?.toUpperCase()}
         </AvatarFallback>
       </Avatar>
-      <span className="font-heading text-xl tracking-tight">{brandLabel}</span>
+      <span className="font-heading text-[22px]/7 font-black tracking-tight">{brandLabel}</span>
     </Link>
   );
 }

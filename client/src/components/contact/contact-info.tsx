@@ -24,11 +24,10 @@ function InfoCard({ icon: Icon, tint, href, children }: { icon: typeof Mail; tin
   );
 }
 
-/** Email, phone (+ WhatsApp), location and social links, from the site settings. Empty fields are skipped. */
+/** Email, phone (+ WhatsApp) and location cards, then a plain row of social icon buttons. Empty fields are skipped. */
 export function ContactInfo({ contact, socials, name }: { contact: Settings["contact"]; socials: Settings["socials"]; name: string }) {
   const phone = contact.phone?.trim();
   const whatsapp = phone ? phone.replace(/\D/g, "") : "";
-  const hasSocials = Object.values(socials).some((v) => !!v?.trim());
 
   return (
     <div className="flex flex-col gap-4">
@@ -55,12 +54,7 @@ export function ContactInfo({ contact, socials, name }: { contact: Settings["con
           {contact.timezoneLabel ? <span className="block font-mono text-xs text-muted-foreground">{contact.timezoneLabel}</span> : null}
         </InfoCard>
       ) : null}
-      {hasSocials ? (
-        <Card className="flex-row items-center justify-between gap-4 bg-secondary-background p-4 [--card-spacing:--spacing(4)]">
-          <span className="text-xs font-bold uppercase text-muted-foreground">Connect</span>
-          <SocialLinks socials={socials} name={name} />
-        </Card>
-      ) : null}
+      <SocialLinks socials={socials} name={name} />
     </div>
   );
 }

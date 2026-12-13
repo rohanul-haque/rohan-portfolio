@@ -1,3 +1,4 @@
+import { BackToTop } from "@/components/site/back-to-top";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -22,6 +23,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <Footer settings={settings} />
+      <BackToTop className="fixed right-4 bottom-4 z-40 md:right-6 md:bottom-6" />
     </>
   );
 }

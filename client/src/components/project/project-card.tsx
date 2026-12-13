@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
         </StickerBadge>
       ) : null}
 
-      <div className="flex min-w-0 flex-col gap-3">
+      <div className="flex min-w-0 flex-col gap-2">
         <div className="relative aspect-video overflow-hidden rounded-base border-2 border-border bg-main">
           {coverImage ? (
             <Image
@@ -34,7 +34,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             </span>
           )}
         </div>
-        <h3 className="truncate font-heading text-xl" title={title}>
+        <h3 className="truncate font-heading text-[22px]/7" title={title}>
           <Link href={`/projects/${slug}`} className="rounded-base hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
             {title}
           </Link>
@@ -44,7 +44,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
           <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
             {techStack.slice(0, 3).map((tech) => (
               <li key={tech}>
-                <Badge variant="neutral">{tech}</Badge>
+                <Badge variant="neutral" className="font-bold">{tech}</Badge>
               </li>
             ))}
           </ul>
@@ -52,14 +52,14 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
       </div>
 
       {liveUrl || repoUrl ? (
-        <div className="flex items-center gap-3 border-t-2 border-border pt-4">
+        <div className="flex items-center gap-3 border-t-2 border-border pt-2">
           {liveUrl ? (
-            <Button size="sm" nativeButton={false} render={<a href={liveUrl} target="_blank" rel="noopener noreferrer" />}>
+            <Button className="h-11 px-4 max-md:flex-1" nativeButton={false} render={<a href={liveUrl} target="_blank" rel="noopener noreferrer" />}>
               Live
             </Button>
           ) : null}
           {repoUrl ? (
-            <Button size="sm" variant="neutral" nativeButton={false} render={<a href={repoUrl} target="_blank" rel="noopener noreferrer" />}>
+            <Button className="h-11 px-4 max-md:flex-1" variant="neutral" nativeButton={false} render={<a href={repoUrl} target="_blank" rel="noopener noreferrer" />}>
               GitHub
             </Button>
           ) : null}

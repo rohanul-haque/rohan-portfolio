@@ -23,7 +23,7 @@ export function ProjectsFilter({
 
   return (
     <>
-      <div className="mb-10 flex justify-center">
+      <div className="mb-8 flex justify-center">
         <ToggleGroup
           aria-label="Filter projects by category"
           value={[active]}
@@ -35,7 +35,7 @@ export function ProjectsFilter({
             <ToggleGroupItem
               key={o.value}
               value={o.value}
-              className="h-11 border-transparent bg-transparent px-4"
+              className="h-11 border-transparent bg-transparent aria-pressed:border-border aria-pressed:bg-main px-2.5 text-xs font-bold md:px-4 md:text-sm"
             >
               {o.label}
             </ToggleGroupItem>

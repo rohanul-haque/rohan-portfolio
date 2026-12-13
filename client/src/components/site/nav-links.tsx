@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export function NavLinks({ className }: { className?: string }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Primary" className={cn("items-center gap-0.5 lg:gap-1", className)}>
+    <nav aria-label="Primary" className={cn("items-center gap-1", className)}>
       {NAV_LINKS.map(({ href, label }) => {
         const active = isActiveLink(pathname, href);
         return (
@@ -21,7 +21,7 @@ export function NavLinks({ className }: { className?: string }) {
             nativeButton={false}
             render={<Link href={href} aria-current={active ? "page" : undefined} />}
             className={cn(
-              "px-2.5 font-heading text-sm lg:px-4 lg:text-base",
+              "px-4 font-heading text-sm font-bold",
               !active && "border-transparent! bg-transparent! shadow-none! hover:translate-x-0! hover:translate-y-0! hover:bg-background!",
             )}
           >

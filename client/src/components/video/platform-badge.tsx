@@ -14,5 +14,5 @@ export const PLATFORMS: Record<VideoCard["platform"], { label: string; className
 /** Platform label, colour-coded. */
 export function PlatformBadge({ platform, className }: { platform: VideoCard["platform"]; className?: string }) {
   const { label, className: color } = PLATFORMS[platform];
-  return <Badge className={cn("text-main-foreground", color, className)}>{label}</Badge>;
+  return <Badge className={cn("px-2 font-bold text-main-foreground", color, className)}>{label}</Badge>;
 }

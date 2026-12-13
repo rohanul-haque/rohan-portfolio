@@ -26,13 +26,19 @@ type StickerBadgeProps = {
   className?: string;
 };
 
-export function StickerBadge({ children, rotate, color = "yellow", className }: StickerBadgeProps) {
+export function StickerBadge({
+  children,
+  rotate,
+  color = "yellow",
+  className,
+}: StickerBadgeProps) {
   return (
     <Badge
       className={cn(
-        "text-main-foreground uppercase",
+        "px-4 py-1 text-xs font-bold text-main-foreground uppercase shadow-[2px_2px_0_0_var(--border)]",
         STICKER_COLORS[color],
-        rotate !== undefined && STICKER_ROTATIONS[String(rotate) as keyof typeof STICKER_ROTATIONS],
+        rotate !== undefined &&
+          STICKER_ROTATIONS[String(rotate) as keyof typeof STICKER_ROTATIONS],
         className,
       )}
     >

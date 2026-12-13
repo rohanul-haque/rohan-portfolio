@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BUDGET_LABELS, MESSAGE_BUDGETS, MESSAGE_SUBJECTS, contactSchema, type ContactFormInput, type ContactInput } from "@rohan/shared";
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, Send } from "lucide-react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -47,7 +47,7 @@ async function sendMessage(values: ContactInput): Promise<SubmitResult> {
 }
 
 /** Contact form: validated with the shared schema, honeypot, live counter, loading state, success toast and error alert. */
-export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
+export function ContactForm({ showBudget = false, showCounter = true }: { showBudget?: boolean; showCounter?: boolean }) {
   const [formError, setFormError] = useState<string | null>(null);
   const form = useForm<ContactFormInput, unknown, ContactInput>({
     resolver: zodResolver(contactSchema),
@@ -88,10 +88,10 @@ export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
             control={form.control}
             name="name"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>Name</FormLabel>
+              <FormItem className="gap-1">
+                <FormLabel className="text-sm leading-5">Name</FormLabel>
                 <FormControl>
-                  <Input autoComplete="name" placeholder="Your name" className={cn("h-11", INVALID)} {...field} />
+                  <Input autoComplete="name" placeholder="Your name" className={cn("h-11 bg-background px-4 text-base", INVALID)} {...field} />
                 </FormControl>
                 <FormMessage className={ERROR_CHIP} />
               </FormItem>
@@ -101,10 +101,10 @@ export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
             control={form.control}
             name="email"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>Email</FormLabel>
+              <FormItem className="gap-1">
+                <FormLabel className="text-sm leading-5">Email</FormLabel>
                 <FormControl>
-                  <Input type="email" autoComplete="email" placeholder="you@company.com" className={cn("h-11", INVALID)} {...field} />
+                  <Input type="email" autoComplete="email" placeholder="you@company.com" className={cn("h-11 bg-background px-4 text-base", INVALID)} {...field} />
                 </FormControl>
                 <FormMessage className={ERROR_CHIP} />
               </FormItem>
@@ -117,10 +117,10 @@ export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
             control={form.control}
             name="subject"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>Subject</FormLabel>
+              <FormItem className="gap-1">
+                <FormLabel className="text-sm leading-5">Subject</FormLabel>
                 <FormControl>
-                  <NativeSelect className="w-full [&_select]:h-11" {...field}>
+                  <NativeSelect className="w-full [&_select]:h-11 [&_select]:bg-background [&_select]:px-4 [&_select]:text-base" {...field}>
                     {MESSAGE_SUBJECTS.map((s) => (
                       <NativeSelectOption key={s} value={s}>
                         {SUBJECT_OPTIONS[s]}
@@ -137,10 +137,10 @@ export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
               control={form.control}
               name="budget"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Budget (Optional)</FormLabel>
+                <FormItem className="gap-1">
+                  <FormLabel className="text-sm leading-5">Budget (Optional)</FormLabel>
                   <FormControl>
-                    <NativeSelect className="w-full [&_select]:h-11" {...field} value={field.value ?? ""} onChange={(e) => field.onChange(e.target.value || undefined)}>
+                    <NativeSelect className="w-full [&_select]:h-11 [&_select]:bg-background [&_select]:px-4 [&_select]:text-base" {...field} value={field.value ?? ""} onChange={(e) => field.onChange(e.target.value || undefined)}>
                       <NativeSelectOption value="">Not sure yet</NativeSelectOption>
                       {MESSAGE_BUDGETS.map((b) => (
                         <NativeSelectOption key={b} value={b}>
@@ -160,15 +160,17 @@ export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
           control={form.control}
           name="message"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="gap-1">
               <div className="flex items-baseline justify-between gap-2">
-                <FormLabel>Message</FormLabel>
-                <span aria-live="off" className={cn("font-mono text-xs text-muted-foreground", length > MESSAGE_MAX && "font-bold text-foreground")}>
-                  {length} / {MESSAGE_MAX}
-                </span>
+                <FormLabel className="text-sm leading-5">Message</FormLabel>
+                {showCounter ? (
+                  <span aria-live="off" className={cn("font-mono text-xs text-muted-foreground", length > MESSAGE_MAX && "font-bold text-foreground")}>
+                    {length} / {MESSAGE_MAX}
+                  </span>
+                ) : null}
               </div>
               <FormControl>
-                <Textarea rows={5} placeholder="Tell me about your project or role..." className={INVALID} {...field} />
+                <Textarea rows={4} placeholder="Tell me about your project or role..." className={cn("bg-background p-4 text-base", INVALID)} {...field} />
               </FormControl>
               <FormMessage className={ERROR_CHIP} />
             </FormItem>
@@ -190,7 +192,10 @@ export function ContactForm({ showBudget = false }: { showBudget?: boolean }) {
               Sending…
             </>
           ) : (
-            "Send Message"
+            <>
+              <Send aria-hidden="true" />
+              Send Message
+            </>
           )}
         </Button>
       </form>

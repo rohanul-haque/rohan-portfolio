@@ -18,7 +18,7 @@ function playerSrc(embedUrl: string, platform: Props["platform"]): string {
   return u.toString();
 }
 
-const PLAY_BUTTON = "absolute inset-0 m-auto size-12";
+const PLAY_BUTTON = "absolute inset-0 m-auto size-12 bg-border text-main shadow-none! hover:shadow-none!";
 
 /**
  * Play button + player dialog. The iframe is only mounted while the dialog is open, so nothing

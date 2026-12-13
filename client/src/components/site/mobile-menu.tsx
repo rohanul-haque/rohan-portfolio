@@ -33,7 +33,7 @@ export function MobileMenu({ settings }: MobileMenuProps) {
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button variant="default" size="icon" aria-label="Open menu" className="md:hidden" />}>
+      <SheetTrigger render={<Button variant="default" size="icon" aria-label="Open menu" className="lg:hidden" />}>
         <Menu aria-hidden="true" />
       </SheetTrigger>
       <SheetContent side="right" className="bg-secondary-background">

@@ -1,10 +1,11 @@
 import { ArrowRight, Download } from "lucide-react";
 import Image from "next/image";
+import aboutFallback from "../../../public/about.png";
 import Link from "next/link";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { initials, isBangla } from "@/lib/text";
+import { isBangla } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import type { About as AboutData } from "@/types/api";
 
@@ -23,42 +24,36 @@ export function About({ about, name, variant = "home" }: AboutProps) {
   const external = /^https?:\/\//i.test(seeWork);
 
   return (
-    <section id="about" aria-labelledby={page ? undefined : "about-title"} className="py-12 md:py-20">
-      <div className="mx-auto max-w-[1200px] px-4">
+    <section id="about" aria-labelledby={page ? undefined : "about-title"} className="py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 md:px-6">
         {!page && (
-          <div className="mb-10 flex flex-col items-center gap-3 text-center">
+          <div className="mb-8 flex flex-col items-center gap-2 text-center">
             <StickerBadge color="yellow" rotate={-2}>
               Who I Am
             </StickerBadge>
-            <h2 id="about-title" className="font-heading text-3xl md:text-4xl">
+            <h2 id="about-title" className="font-heading text-[26px]/8 tracking-[-0.5px] md:text-[40px]/[46px] md:tracking-[-1px]">
               {about.heading}
             </h2>
           </div>
         )}
 
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className={cn(page ? "lg:col-span-6" : "lg:col-span-5")}>
-            <Card className="gap-0 bg-secondary-background p-3 [--card-spacing:--spacing(3)]">
+            <Card className="gap-0 bg-secondary-background p-2 [--card-spacing:--spacing(2)]">
               <div className={cn("relative overflow-hidden rounded-base border-2 border-border bg-main", page ? "aspect-[4/3] lg:aspect-[5/4]" : "aspect-[4/3]")}>
-                {about.image ? (
-                  <Image
-                    src={about.image.url}
-                    alt={about.image.alt || `Portrait of ${name}`}
-                    fill
-                    sizes={page ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 460px, 100vw"}
-                    className="object-cover object-[50%_26%]"
-                  />
-                ) : (
-                  <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center font-heading text-7xl text-main-foreground">
-                    {initials(name)}
-                  </span>
-                )}
+                <Image
+                  src={about.image?.url ?? aboutFallback}
+                  alt={about.image?.alt || `Portrait of ${name}`}
+                  fill
+                  sizes={page ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 460px, 100vw"}
+                  className="object-cover object-[50%_26%]"
+                />
               </div>
             </Card>
           </div>
 
           <Card className={cn("gap-6 bg-secondary-background p-6 [--card-spacing:--spacing(6)] md:p-8", page ? "lg:col-span-6" : "lg:col-span-7")}>
-            <div className="flex flex-col gap-4 text-lg">
+            <div className="flex flex-col gap-4">
               {about.paragraphs.map((text, i) => (
                 <p
                   key={i}
@@ -85,6 +80,7 @@ export function About({ about, name, variant = "home" }: AboutProps) {
                 <Button
                   size="lg"
                   variant="neutral"
+                  className="bg-background"
                   nativeButton={false}
                   render={external ? <a href={seeWork} target="_blank" rel="noopener noreferrer" /> : <Link href={seeWork} />}
                 >

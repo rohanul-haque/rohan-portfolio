@@ -1,7 +1,6 @@
 import { StickerBadge } from "@/components/site/sticker-badge";
-import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { getIcon } from "@/lib/icons";
+import { getSkillIcon } from "@/lib/icons";
 import type { SkillsByCategory } from "@/types/api";
 
 const CATEGORY_TITLES: Record<keyof SkillsByCategory, string> = {
@@ -18,35 +17,35 @@ export function Skills({ skills }: { skills: SkillsByCategory | null }) {
   if (!skills || groups.length === 0) return null;
 
   return (
-    <section id="skills" aria-labelledby="skills-title" className="border-y-2 border-border bg-secondary-background py-12 md:py-20">
-      <div className="mx-auto max-w-[1200px] px-4">
-        <div className="mb-10 flex flex-col items-center gap-3 text-center">
+    <section id="skills" aria-labelledby="skills-title" className="border-y-2 border-border bg-secondary-background py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 md:px-6">
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
           <StickerBadge color="green" rotate={1}>
             Tech Stack
           </StickerBadge>
-          <h2 id="skills-title" className="font-heading text-3xl md:text-4xl">
+          <h2 id="skills-title" className="font-heading text-[26px]/8 tracking-[-0.5px] md:text-[40px]/[46px] md:tracking-[-1px]">
             My Skills
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <div className="flex flex-col gap-8">
           {groups.map((category) => (
-            <Card key={category} className="gap-4 bg-background p-5 [--card-spacing:--spacing(5)]">
-              <h3 className="border-b-2 border-border pb-2 font-heading text-xl">{CATEGORY_TITLES[category]}</h3>
-              <ul className="flex flex-col gap-3">
+            <div key={category}>
+              <h3 className="mb-3 font-heading text-base font-bold text-muted-foreground">{CATEGORY_TITLES[category]}</h3>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
                 {skills[category].map((skill) => {
-                  const Icon = getIcon(skill.icon);
+                  const { Icon, color } = getSkillIcon(skill.name, skill.icon);
                   return (
-                    <li key={skill.name}>
-                      <Badge variant="neutral" className="w-full justify-start gap-3 px-3 py-2.5 text-base [&>svg]:size-5!">
-                        <Icon aria-hidden="true" className="shrink-0 text-main" />
-                        <span className="font-heading">{skill.name}</span>
-                      </Badge>
+                    <li key={skill.name} className="min-w-0">
+                      <Card className="flex-col items-center gap-2 bg-background px-2 py-4 text-center [--card-spacing:--spacing(2)] transition-all hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none">
+                        <Icon aria-hidden="true" className="size-8 shrink-0 text-foreground md:size-9" style={color ? { color } : undefined} />
+                        <span className="w-full min-w-0 truncate font-heading text-sm font-bold">{skill.name}</span>
+                      </Card>
                     </li>
                   );
                 })}
               </ul>
-            </Card>
+            </div>
           ))}
         </div>
       </div>

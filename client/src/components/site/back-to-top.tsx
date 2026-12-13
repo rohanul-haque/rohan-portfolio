@@ -13,7 +13,7 @@ export function BackToTop({ className }: { className?: string }) {
     <Button
       variant="neutral"
       size="icon-lg"
-      className={`rounded-full ${className ?? ""}`}
+      className={`bg-background ${className ?? ""}`}
       aria-label="Back to top"
       title="Back to top"
       onClick={scrollToTop}

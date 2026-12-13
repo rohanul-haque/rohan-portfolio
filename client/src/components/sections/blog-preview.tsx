@@ -12,14 +12,14 @@ export function BlogPreview({ posts }: { posts: PostCardData[] | null }) {
     <section
       id="blog"
       aria-labelledby="blog-title"
-      className="border-y-2 border-border bg-secondary-background py-12 md:py-20"
+      className="border-y-2 border-border bg-secondary-background py-16 md:py-24"
     >
-      <div className="mx-auto max-w-[1200px] px-4">
-        <div className="mb-10 flex flex-col items-center gap-3 text-center">
+      <div className="mx-auto max-w-[1200px] px-4 md:px-6">
+        <div className="mb-8 flex flex-col items-center gap-2 text-center">
           <StickerBadge color="pink" rotate={-2}>
             Blog ✱
           </StickerBadge>
-          <h2 id="blog-title" className="font-heading text-3xl md:text-4xl">
+          <h2 id="blog-title" className="font-heading text-[26px]/8 tracking-[-0.5px] md:text-[40px]/[46px] md:tracking-[-1px]">
             Latest Writings
           </h2>
         </div>
@@ -30,8 +30,8 @@ export function BlogPreview({ posts }: { posts: PostCardData[] | null }) {
             </li>
           ))}
         </ul>
-        <div className="mt-10 flex justify-center">
-          <Button size="lg" nativeButton={false} render={<Link href="/blog" />}>
+        <div className="mt-8 flex justify-center">
+          <Button size="lg" variant="neutral" nativeButton={false} render={<Link href="/blog" />}>
             Read all posts
           </Button>
         </div>

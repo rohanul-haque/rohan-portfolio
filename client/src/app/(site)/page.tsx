@@ -9,6 +9,7 @@ import { Stats } from "@/components/sections/stats";
 import { Team } from "@/components/sections/team";
 import { VideoPreview } from "@/components/sections/video-preview";
 import { getHome } from "@/lib/api";
+import { withSamples } from "@/lib/sample-content";
 
 // Interim home page (hero, stats, about, skills, journey, projects, team, blog, videos, contact) — FS-16 assembles the full page.
 export default async function Home() {
@@ -23,26 +24,11 @@ export default async function Home() {
     team,
     posts,
     videos,
-  } = await getHome();
-  const years = counters.find((c) => /year/i.test(c.label));
-  // "Dhaka, Bangladesh (GMT+6)" → "Bangladesh"
-  const parts = settings.contact.location.split(",");
-  const place = (parts[1] ?? parts[0] ?? "").replace(/\(.*?\)/g, "").trim();
-
+  } = withSamples(await getHome());
   return (
     <>
       {hero && (
-        <Hero
-          hero={hero}
-          cv={about?.cv ?? null}
-          availableForWork={settings.availableForWork}
-          stickers={{
-            experience: years
-              ? `${years.value}${years.suffix} Years`
-              : undefined,
-            location: place || undefined,
-          }}
-        />
+        <Hero hero={hero} cv={about?.cv ?? null} />
       )}
       <Stats counters={counters} />
       {about && <About about={about} name={settings.siteName} />}

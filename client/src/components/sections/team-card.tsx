@@ -31,18 +31,18 @@ export function TeamCard({ member }: { member: TeamMember }) {
           </span>
         )}
       </div>
-      <h3 className="font-heading text-xl">{name}</h3>
+      <h3 className="font-heading text-base md:text-[22px]/7">{name}</h3>
       <p className="text-xs font-bold uppercase text-muted-foreground">{role}</p>
     </>
   );
 
   return (
-    <Card className="h-full items-center gap-3 bg-secondary-background p-6 text-center [--card-spacing:--spacing(6)]">
+    <Card className="h-full items-center gap-2 bg-secondary-background p-3 text-center [--card-spacing:--spacing(3)] md:p-6 md:[--card-spacing:--spacing(6)]">
       {bio ? (
         <HoverCard>
           <HoverCardTrigger
             delay={150}
-            render={<div tabIndex={0} aria-label={`${name}, ${role}. Show bio`} className="flex flex-col items-center gap-3 rounded-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />}
+            render={<div tabIndex={0} aria-label={`${name}, ${role}. Show bio`} className="flex flex-col items-center gap-2 rounded-base outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />}
           >
             {identity}
           </HoverCardTrigger>
@@ -53,11 +53,11 @@ export function TeamCard({ member }: { member: TeamMember }) {
           </HoverCardContent>
         </HoverCard>
       ) : (
-        <div className="flex flex-col items-center gap-3">{identity}</div>
+        <div className="flex flex-col items-center gap-2">{identity}</div>
       )}
 
       {links.length > 0 ? (
-        <ul aria-label={`${name} on social media`} className="flex gap-2 pt-1">
+        <ul aria-label={`${name} on social media`} className="flex gap-1.5 pt-1 md:gap-2">
           {links.map(({ key, label, path }) => (
             <li key={key}>
               <Tooltip>
@@ -65,7 +65,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
                   render={
                     <Button
                       variant="neutral"
-                      size="icon-lg"
+                      size="icon" className="relative after:absolute after:-inset-1"
                       nativeButton={false}
                       aria-label={`${name} on ${label}`}
                       render={<a href={socials[key]} target="_blank" rel="noopener noreferrer" />}

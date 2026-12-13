@@ -21,19 +21,19 @@ export function ProjectsSection({ projects }: { projects: ProjectCardData[] | nu
   const items = projects.map((p) => ({ key: `${p.category}|${p.slug}`, node: <ProjectCard project={p} /> }));
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="border-y-2 border-border bg-secondary-background py-12 md:py-20">
-      <div className="mx-auto max-w-[1200px] px-4">
-        <div className="mb-10 flex flex-col items-center gap-3 text-center">
+    <section id="projects" aria-labelledby="projects-title" className="border-y-2 border-border bg-secondary-background py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-4 md:px-6">
+        <div className="mb-6 flex flex-col items-center gap-2 text-center">
           <StickerBadge color="main" rotate={-2}>
             Selected Work ✱
           </StickerBadge>
-          <h2 id="projects-title" className="font-heading text-3xl md:text-4xl">
+          <h2 id="projects-title" className="font-heading text-[26px]/8 tracking-[-0.5px] md:text-[40px]/[46px] md:tracking-[-1px]">
             Featured Projects
           </h2>
         </div>
         <ProjectsFilter options={options} items={items} limit={SHOWN} />
-        <div className="mt-10 flex justify-center">
-          <Button size="lg" nativeButton={false} render={<Link href="/projects" />}>
+        <div className="mt-8 flex justify-center">
+          <Button size="lg" className="bg-accent-yellow" nativeButton={false} render={<Link href="/projects" />}>
             View all projects →
           </Button>
         </div>
