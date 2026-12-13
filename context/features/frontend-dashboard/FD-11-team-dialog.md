@@ -13,8 +13,8 @@
 RHF + `teamMemberSchema`; `ImageUploader` folder team; initials preview computed from the name as you type.
 
 ## Tasks
-- [ ] **1.** Build dialog + mutations.
-- [ ] **2.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Build dialog + mutations.
+- [x] **2.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Saving without a photo shows the initials tile on the public site.

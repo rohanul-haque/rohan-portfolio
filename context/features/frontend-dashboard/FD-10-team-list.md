@@ -14,10 +14,10 @@ Header (Show Section key `team`, + Add Team Member, Save Changes) and a grid of 
 `shortUrl()` util: `https://github.com/rohanul` → `github.com/rohanul`. Reorder with dnd-kit grid → Save Changes → `PATCH /admin/team/reorder`.
 
 ## Tasks
-- [ ] **1.** Member card.
-- [ ] **2.** Grid + reorder + save.
-- [ ] **3.** Delete flow + empty state.
-- [ ] **4.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Member card.
+- [x] **2.** Grid + reorder + save.
+- [x] **3.** Delete flow + empty state.
+- [x] **4.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Inactive members appear greyed with "Hidden" badge.

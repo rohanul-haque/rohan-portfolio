@@ -23,3 +23,17 @@ export function tileColor(text: string): string {
   for (const ch of text) hash = (hash * 31 + ch.codePointAt(0)!) % 1_000_003;
   return TILE_COLORS[hash % TILE_COLORS.length];
 }
+
+/** "https://github.com/rohanul" → "github.com/rohanul"; LinkedIn profiles shorten to "in/<handle>". Empty/invalid input → "". */
+export function shortUrl(url: string | undefined | null): string {
+  if (!url?.trim()) return "";
+  try {
+    const u = new URL(url.trim());
+    const host = u.hostname.replace(/^www\./, "");
+    const path = u.pathname.replace(/\/+$/, "");
+    if (host.endsWith("linkedin.com") && path.startsWith("/in/")) return path.slice(1);
+    return `${host}${path}`;
+  } catch {
+    return url.trim();
+  }
+}
