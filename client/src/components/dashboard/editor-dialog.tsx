@@ -15,6 +15,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Spinner } from "@/components/ui/spinner";
+import { cn } from "@/lib/utils";
 
 type EditorDialogProps = {
   open: boolean;
@@ -28,6 +29,9 @@ type EditorDialogProps = {
   /** When true, closing asks "Discard changes?" first. */
   dirty?: boolean;
   saveLabel?: string;
+  /** Extra classes for the dialog box (e.g. a narrower max width) and the header icon tile. */
+  contentClassName?: string;
+  iconClassName?: string;
   children: React.ReactNode;
 };
 
@@ -41,6 +45,8 @@ export function EditorDialog({
   saving = false,
   dirty = false,
   saveLabel = "Save",
+  contentClassName,
+  iconClassName,
   children,
 }: EditorDialogProps) {
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -53,7 +59,7 @@ export function EditorDialog({
   return (
     <>
       <Dialog open={open} onOpenChange={requestClose}>
-        <DialogContent className="flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-3xl">
+        <DialogContent className={cn("flex max-h-[90vh] flex-col gap-0 p-0 sm:max-w-3xl", contentClassName)}>
           <form
             className="flex min-h-0 flex-1 flex-col"
             onSubmit={(e) => {
@@ -63,7 +69,7 @@ export function EditorDialog({
           >
             <DialogHeader className="border-b-2 border-border p-6 pr-14">
               <div className="flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground">
+                <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-base border-2 border-border bg-main text-main-foreground", iconClassName)}>
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <div className="min-w-0">
@@ -75,7 +81,7 @@ export function EditorDialog({
 
             <div className="min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
 
-            <DialogFooter className="sticky bottom-0 border-t-2 border-border bg-background p-4">
+            <DialogFooter className="border-t-2 border-border bg-background p-4">
               <Button type="button" variant="neutral" onClick={() => requestClose(false)}>
                 Cancel
               </Button>

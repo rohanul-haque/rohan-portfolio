@@ -14,11 +14,11 @@ Page header ("Section Visible" badge, Show Section switch key `journey`, + Add E
 Data: `GET /admin/timeline`. Drag reorder inside a card (dnd-kit) → local order; "Save Changes" sends `PATCH /admin/timeline/reorder` per type (disabled until changed). Delete → `ConfirmDelete` → DELETE → invalidate. Edit/Add opens FD-09 dialog.
 
 ## Tasks
-- [ ] **1.** List cards with rows.
-- [ ] **2.** Reorder + Save Changes.
-- [ ] **3.** Delete flow.
-- [ ] **4.** Empty states ("No work entries yet").
-- [ ] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** List cards with rows.
+- [x] **2.** Reorder + Save Changes.
+- [x] **3.** Delete flow.
+- [x] **4.** Empty states ("No work entries yet").
+- [x] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Hidden entry shows a "Hidden" badge here and disappears from the public journey section.

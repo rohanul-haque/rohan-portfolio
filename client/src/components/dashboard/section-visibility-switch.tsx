@@ -19,9 +19,13 @@ type Props = {
   label?: string;
   /** When set, renders the whole card header row: title + status chip on the left, the switch on the right. */
   title?: string;
+  /** Render only the status chip, only the switch, or both (default). */
+  show?: "chip" | "control" | "both";
+  /** Chip text when visible, e.g. "Section Visible" (default "Visible"). */
+  chipLabel?: string;
 };
 
-export function SectionVisibilitySwitch({ sectionKey, label = "Show Section", title }: Props) {
+export function SectionVisibilitySwitch({ sectionKey, label = "Show Section", title, show = "both", chipLabel = "Visible" }: Props) {
   const queryClient = useQueryClient();
   const { data } = useQuery({
     queryKey: SETTINGS_QUERY_KEY,
@@ -63,7 +67,7 @@ export function SectionVisibilitySwitch({ sectionKey, label = "Show Section", ti
           visible ? "bg-accent-green" : "bg-accent-pink",
         )}
       >
-        {visible ? "Visible" : "Hidden"}
+        {visible ? chipLabel : chipLabel.replace("Visible", "Hidden")}
       </span>
     );
   const control = (
@@ -92,6 +96,8 @@ export function SectionVisibilitySwitch({ sectionKey, label = "Show Section", ti
       </div>
     );
   }
+  if (show === "chip") return chip;
+  if (show === "control") return control;
   return (
     <div className="flex flex-wrap items-center gap-3">
       {chip}
