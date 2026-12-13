@@ -32,6 +32,9 @@ type EditorDialogProps = {
   /** Extra classes for the dialog box (e.g. a narrower max width) and the header icon tile. */
   contentClassName?: string;
   iconClassName?: string;
+  /** Optional extra footer button between Cancel and the main one (e.g. "Save Draft"). */
+  secondaryAction?: { label: string; onClick: () => void; icon?: LucideIcon };
+  saveIcon?: LucideIcon;
   children: React.ReactNode;
 };
 
@@ -47,6 +50,8 @@ export function EditorDialog({
   saveLabel = "Save",
   contentClassName,
   iconClassName,
+  secondaryAction,
+  saveIcon: SaveIcon = Check,
   children,
 }: EditorDialogProps) {
   const [confirmDiscard, setConfirmDiscard] = useState(false);
@@ -93,8 +98,14 @@ export function EditorDialog({
               <Button type="button" variant="neutral" onClick={() => requestClose(false)}>
                 Cancel
               </Button>
+              {secondaryAction ? (
+                <Button type="button" variant="neutral" disabled={saving} onClick={secondaryAction.onClick}>
+                  {secondaryAction.icon ? <secondaryAction.icon aria-hidden="true" /> : null}
+                  {secondaryAction.label}
+                </Button>
+              ) : null}
               <Button type="submit" disabled={saving}>
-                {saving ? <Spinner aria-hidden="true" /> : <Check aria-hidden="true" />}
+                {saving ? <Spinner aria-hidden="true" /> : <SaveIcon aria-hidden="true" />}
                 {saveLabel}
               </Button>
             </DialogFooter>

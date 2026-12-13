@@ -15,9 +15,9 @@ Packages: `@tiptap/react @tiptap/pm @tiptap/starter-kit @tiptap/extension-link @
 Toolbar: library `toggle-group` / icon `Button`s with active state + `Tooltip`s: H2, H3, B, I, U, List, Ordered list, Code, Code block, Quote, Link (popover with URL input), Image, Undo/Redo. Editor content area has `.prose-brutal` + border + min-height 320px. Props `{ value: string; onChange(html: string): void }`, `immediatelyRender: false` for SSR safety. Load with `next/dynamic` `ssr:false`.
 
 ## Tasks
-- [ ] **1.** Install Tiptap packages.
-- [ ] **2.** Build toolbar with active states.
-- [ ] **3.** Build editor (controlled) with link popover and image insert.
+- [x] **1.** Install Tiptap packages.
+- [x] **2.** Build toolbar with active states.
+- [x] **3.** Build editor (controlled) with link popover and image insert.
 - [ ] **4.** Add to UI-kit page.
 
 ## Acceptance

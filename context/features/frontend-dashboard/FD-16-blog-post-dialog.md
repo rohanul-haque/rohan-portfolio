@@ -13,11 +13,11 @@
 RHF + `postCreateSchema`; `RichTextEditor` via `Controller`; reading-time preview = words/200 from editor text; autosave draft to `localStorage` every 10s and offer restore on open; dirty-guard on close. Save Draft → `status:"draft"`; Publish Post → `status:"published"`.
 
 ## Tasks
-- [ ] **1.** Dialog layout + fields.
-- [ ] **2.** Editor integration + reading time preview.
-- [ ] **3.** Autosave/restore + dirty guard.
-- [ ] **4.** Mutations + invalidation + toasts.
-- [ ] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Dialog layout + fields.
+- [x] **2.** Editor integration + reading time preview.
+- [x] **3.** Autosave/restore + dirty guard.
+- [x] **4.** Mutations + invalidation + toasts.
+- [x] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Publishing a Bangla post shows it on /blog in Hind Siliguri; a `<script>` pasted into the editor never reaches the public page.

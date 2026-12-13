@@ -14,10 +14,10 @@ Header (Show Section key `blog`, Write New Post, Publish Changes), StatusTabs (A
 Pin = optimistic `PUT { featured }`. "Publish Changes" is not needed for posts (each save is live) — render it as a link to the public blog or hide it; keep header layout. `?new=1` opens FD-16 dialog.
 
 ## Tasks
-- [ ] **1.** Table + tabs + search.
-- [ ] **2.** Pin toggle.
-- [ ] **3.** Empty + skeleton.
-- [ ] **4.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Table + tabs + search.
+- [x] **2.** Pin toggle.
+- [x] **3.** Empty + skeleton.
+- [x] **4.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Pinned post becomes the featured card on /blog.
