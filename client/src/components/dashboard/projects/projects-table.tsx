@@ -8,7 +8,8 @@ import { ExternalLink, GripVertical, Pencil, Plus, Save } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import { ProjectDialog } from "@/components/dashboard/projects/project-dialog";
 import { SearchInput } from "@/components/dashboard/search-input";
 import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
 import { StatusTabs } from "@/components/dashboard/status-tabs";
@@ -168,7 +169,16 @@ export function ProjectsTable() {
     onSettled: () => void queryClient.invalidateQueries({ queryKey: PROJECTS_QUERY_KEY }),
   });
 
-  /** The add/edit dialog (FD-13) listens for `?new=1` / `?edit=<id>`. */
+  const dialogTarget = searchParams.get("new") === "1" ? "new" : searchParams.get("edit");
+  const closeDialog = useCallback(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.delete("new");
+    params.delete("edit");
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }, [router, pathname, searchParams]);
+
+  /** The add/edit dialog lives in the URL: `?new=1` / `?edit=<id>`. */
   const openDialog = (key: "new" | "edit", value: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("new");
@@ -240,6 +250,7 @@ export function ProjectsTable() {
           </DndContext>
         </div>
       )}
+      <ProjectDialog target={dialogTarget} onClose={closeDialog} />
       {data && data.meta.total > PROJECTS_PAGE_SIZE ? <p className="text-sm text-muted-foreground">Showing the first {PROJECTS_PAGE_SIZE} of {data.meta.total} projects.</p> : null}
     </div>
   );

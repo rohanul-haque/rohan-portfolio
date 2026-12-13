@@ -14,9 +14,9 @@
 RHF + `projectCreateSchema`; slug auto-fills from title until edited (`slugify` on client); `TagInput` for tech; `GalleryUploader` (multi upload, reorder thumbnails with dnd-kit, remove); `LinesTextarea` features; status `toggle-group`. Publishing without cover shows the server error under the cover field.
 
 ## Tasks
-- [ ] **1.** Gallery uploader.
-- [ ] **2.** Dialog form + mutations.
-- [ ] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Gallery uploader.
+- [x] **2.** Dialog form + mutations.
+- [x] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Creating a published project shows it on /projects after revalidation.
