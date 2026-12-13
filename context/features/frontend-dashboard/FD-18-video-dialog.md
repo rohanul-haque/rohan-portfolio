@@ -13,9 +13,9 @@
 On URL blur run `parseVideoUrl` from `@rohan/shared` → show platform `Badge`, embed preview (iframe in a bordered 16:9 frame) and YouTube thumbnail fallback. Unknown platform → warning `Alert` but still allowed (opens link in new tab on the site).
 
 ## Tasks
-- [ ] **1.** Dialog + URL detection + preview.
-- [ ] **2.** Mutations.
-- [ ] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Dialog + URL detection + preview.
+- [x] **2.** Mutations.
+- [x] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Pasting a youtu.be link fills platform and thumbnail before saving.

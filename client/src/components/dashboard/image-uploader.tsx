@@ -20,6 +20,9 @@ type ImageUploaderProps = {
   hint?: string;
   /** One-row layout (thumbnail, file name, size, Replace button) used by the Hero & About editor. */
   compact?: boolean;
+  /** Compact layout only: heading shown instead of the file name, and a preview used while no image is set. */
+  title?: string;
+  fallbackUrl?: string | null;
   className?: string;
 };
 
@@ -28,7 +31,7 @@ function describe(value: MediaRefInput, hint?: string): string {
   return [size, hint].filter(Boolean).join(" • ");
 }
 
-export function ImageUploader({ value, onChange, folder, hint, compact, className }: ImageUploaderProps) {
+export function ImageUploader({ value, onChange, folder, hint, compact, title, fallbackUrl, className }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -57,11 +60,11 @@ export function ImageUploader({ value, onChange, folder, hint, compact, classNam
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-base border-2 border-border bg-background p-2">
           <div className="flex min-w-0 items-center gap-2">
             <div className="relative size-14 shrink-0 overflow-hidden rounded-base border-2 border-border bg-main">
-              {value ? <Image src={value.url} alt="" fill unoptimized sizes="56px" className="object-cover object-top" /> : null}
+              {value || fallbackUrl ? <Image src={(value?.url ?? fallbackUrl) as string} alt="" fill unoptimized sizes="56px" className="object-cover object-top" /> : null}
             </div>
             <div className="min-w-0">
-              <div className="truncate text-sm font-bold">{value ? name : "No image yet"}</div>
-              <div className="font-mono text-xs text-muted-foreground">{value ? describe(value, hint) : hint}</div>
+              <div className="truncate text-sm font-bold">{title ?? (value ? name : "No image yet")}</div>
+              <div className={cn("text-xs text-muted-foreground", !title && "font-mono")}>{value && !title ? describe(value, hint) : hint}</div>
             </div>
           </div>
           <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(",")} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => pick(e.target.files?.[0])} />

@@ -14,9 +14,9 @@ Header (Show Section key `videos`, Add Video, Save Changes), StatusTabs (All / P
 Library `image-card` + `badge` + `button`. Delete → ConfirmDelete. `?new=1` opens FD-18.
 
 ## Tasks
-- [ ] **1.** Grid + tabs + search.
-- [ ] **2.** Delete flow, empty + skeleton.
-- [ ] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Grid + tabs + search.
+- [x] **2.** Delete flow, empty + skeleton.
+- [x] **3.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Counts and cards match the API.
