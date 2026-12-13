@@ -2,11 +2,11 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { SECTION_KEYS } from "@rohan/shared";
-import { StickerBadge } from "@/components/site/sticker-badge";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toast";
 import { adminApi } from "@/lib/admin-api";
+import { cn } from "@/lib/utils";
 
 export type SectionKey = (typeof SECTION_KEYS)[number];
 type Sections = Record<SectionKey, boolean>;
@@ -14,7 +14,14 @@ type SettingsWithSections = { sections: Sections };
 
 export const SETTINGS_QUERY_KEY = ["settings"] as const;
 
-export function SectionVisibilitySwitch({ sectionKey, label = "Show Section" }: { sectionKey: SectionKey; label?: string }) {
+type Props = {
+  sectionKey: SectionKey;
+  label?: string;
+  /** When set, renders the whole card header row: title + status chip on the left, the switch on the right. */
+  title?: string;
+};
+
+export function SectionVisibilitySwitch({ sectionKey, label = "Show Section", title }: Props) {
   const queryClient = useQueryClient();
   const { data } = useQuery({
     queryKey: SETTINGS_QUERY_KEY,
@@ -48,20 +55,47 @@ export function SectionVisibilitySwitch({ sectionKey, label = "Show Section" }: 
   const visible = data?.sections[sectionKey];
   const id = `section-visibility-${sectionKey}`;
 
+  const chip =
+    visible === undefined ? null : (
+      <span
+        className={cn(
+          "rounded-base border border-border px-2 py-0.5 text-xs font-bold text-main-foreground",
+          visible ? "bg-accent-green" : "bg-accent-pink",
+        )}
+      >
+        {visible ? "Visible" : "Hidden"}
+      </span>
+    );
+  const control = (
+    <div className="flex min-h-11 items-center gap-2 rounded-base border-2 border-border bg-background px-2 shadow-[2px_2px_0_0_var(--border)]">
+      <Label htmlFor={id} className="text-xs font-bold uppercase">
+        {label}
+      </Label>
+      <Switch
+        id={id}
+        className="data-checked:bg-accent-green"
+        checked={visible ?? false}
+        disabled={visible === undefined}
+        onCheckedChange={(checked) => mutation.mutate(checked)}
+      />
+    </div>
+  );
+
+  if (title) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-border pb-2">
+        <div className="flex items-center gap-2">
+          <h2 className="font-heading text-[22px]/7">{title}</h2>
+          {chip}
+        </div>
+        {control}
+      </div>
+    );
+  }
   return (
     <div className="flex flex-wrap items-center gap-3">
-      {visible === undefined ? null : (
-        <StickerBadge color={visible ? "green" : "pink"}>{visible ? "Section Visible" : "Section Hidden"}</StickerBadge>
-      )}
-      <div className="flex items-center gap-2">
-        <Label htmlFor={id}>{label}</Label>
-        <Switch
-          id={id}
-          checked={visible ?? false}
-          disabled={visible === undefined}
-          onCheckedChange={(checked) => mutation.mutate(checked)}
-        />
-      </div>
+      {chip}
+      {control}
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import type { MediaRef, MediaRefInput } from "@rohan/shared";
-import { ImagePlus } from "lucide-react";
+import { ImagePlus, Upload } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,8 @@ type ImageUploaderProps = {
   folder: UploadFolder;
   /** e.g. "Public Hero Card" — shown after the dimensions. */
   hint?: string;
+  /** One-row layout (thumbnail, file name, size, Replace button) used by the Hero & About editor. */
+  compact?: boolean;
   className?: string;
 };
 
@@ -25,7 +28,7 @@ function describe(value: MediaRefInput, hint?: string): string {
   return [size, hint].filter(Boolean).join(" • ");
 }
 
-export function ImageUploader({ value, onChange, folder, hint, className }: ImageUploaderProps) {
+export function ImageUploader({ value, onChange, folder, hint, compact, className }: ImageUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +49,43 @@ export function ImageUploader({ value, onChange, folder, hint, className }: Imag
       if (inputRef.current) inputRef.current.value = "";
     }
   };
+
+  if (compact) {
+    const name = value ? decodeURIComponent(value.url.split("/").pop()?.split("?")[0] ?? "image") : "";
+    return (
+      <div className={cn("flex flex-col gap-2", className)}>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-base border-2 border-border bg-background p-2">
+          <div className="flex min-w-0 items-center gap-2">
+            <div className="relative size-14 shrink-0 overflow-hidden rounded-base border-2 border-border bg-main">
+              {value ? <Image src={value.url} alt="" fill unoptimized sizes="56px" className="object-cover object-top" /> : null}
+            </div>
+            <div className="min-w-0">
+              <div className="truncate text-sm font-bold">{value ? name : "No image yet"}</div>
+              <div className="font-mono text-xs text-muted-foreground">{value ? describe(value, hint) : hint}</div>
+            </div>
+          </div>
+          <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(",")} className="sr-only" tabIndex={-1} aria-hidden="true" onChange={(e) => pick(e.target.files?.[0])} />
+          <div className="flex gap-2">
+            <Button type="button" variant="neutral" className="h-11" disabled={uploading} onClick={() => inputRef.current?.click()}>
+              <Upload aria-hidden="true" />
+              {value ? "Replace Image" : "Upload Image"}
+            </Button>
+            {value ? (
+              <Button type="button" variant="neutral" className="h-11" disabled={uploading} onClick={() => onChange(null)}>
+                Remove
+              </Button>
+            ) : null}
+          </div>
+        </div>
+        {uploading ? <Progress value={progress} aria-label="Upload progress" /> : null}
+        {error ? (
+          <Alert variant="destructive">
+            <AlertDescription className="text-white">{error}</AlertDescription>
+          </Alert>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>

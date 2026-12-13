@@ -18,11 +18,11 @@ About card: Paragraph 1..n (add up to 4), CV File / URL (`FileUploader`), "See W
 Save: `PUT /admin/hero` and `PUT /admin/about` in parallel; toast; reset dirty state. Preview: scaled render of `<Hero>`/`<About>` from `form.watch()` (desktop xl only; a "Preview" toggle below xl).
 
 ## Tasks
-- [ ] **1.** Hero form card.
-- [ ] **2.** About form card.
-- [ ] **3.** Live preview panel.
-- [ ] **4.** Page with save + dirty guard.
-- [ ] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** Hero form card.
+- [x] **2.** About form card.
+- [x] **3.** Live preview panel.
+- [x] **4.** Page with save + dirty guard.
+- [x] **5.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Typing in the intro updates the preview instantly; after Save the public Home updates within seconds.
