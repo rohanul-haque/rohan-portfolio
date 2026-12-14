@@ -10,6 +10,7 @@ import { messagesRouter } from "@/routes/admin/messages.routes";
 import { teamRouter } from "@/routes/admin/team.routes";
 import { timelineRouter } from "@/routes/admin/timeline.routes";
 import { skillsRouter } from "@/routes/admin/skills.routes";
+import { statsRouter } from "@/routes/admin/stats.routes";
 import { settingsRouter } from "@/routes/admin/settings.routes";
 import { Router } from "express";
 
@@ -30,3 +31,4 @@ adminRouter.use("/projects", projectsRouter);
 adminRouter.use("/posts", postsRouter);
 adminRouter.use("/videos", videosRouter);
 adminRouter.use("/messages", messagesRouter);
+adminRouter.use("/stats", statsRouter);

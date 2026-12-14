@@ -15,9 +15,9 @@ Numbers and series for the Overview page.
 `GET /admin/stats/content-per-month?months=6` → `[{ month: "2026-07", posts, videos, projects }]` — `$group` by `$dateToString` on `publishedAt` (timezone `Asia/Dhaka`), zero-filled.
 
 ## Tasks
-- [ ] **1.** Summary aggregation (parallel counts).
-- [ ] **2.** Content-per-month aggregation with zero-fill + test.
-- [ ] **3.** Routes.
+- [x] **1.** Summary aggregation (parallel counts).
+- [x] **2.** Content-per-month aggregation with zero-fill + test.
+- [x] **3.** Routes.
 
 ## Acceptance
 - Numbers equal the counts shown on each dashboard list page.

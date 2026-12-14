@@ -13,3 +13,4 @@ export * from "./schemas/post";
 export * from "./schemas/video";
 export * from "./utils/videoUrl";
 export * from "./schemas/message";
+export * from "./schemas/stats";
