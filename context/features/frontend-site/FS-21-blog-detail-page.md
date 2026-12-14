@@ -19,12 +19,12 @@
 - `generateStaticParams`, `notFound()`, metadata (type article, publishedTime, modifiedTime, authors, OG image cover, canonical), JSON-LD `BlogPosting` (+ `isBasedOn` originalUrl) + `BreadcrumbList`.
 
 ## Tasks
-- [ ] **1.** Page + static params + metadata + JSON-LD.
-- [ ] **2.** RichContent.
-- [ ] **3.** ShareButtons.
-- [ ] **4.** ViewTracker.
-- [ ] **5.** Original-post card, tags, related posts.
-- [ ] **6.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Page + static params + metadata + JSON-LD.
+- [x] **2.** RichContent.
+- [x] **3.** ShareButtons.
+- [x] **4.** ViewTracker.
+- [x] **5.** Original-post card, tags, related posts.
+- [x] **6.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Article HTML visible in view-source; views increase once per visitor per day.

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { About, Hero, ProjectDetail, Settings, Timeline } from "@/types/api";
+import type { About, Hero, PostDetail, ProjectDetail, Settings, Timeline } from "@/types/api";
 
 /** Absolute URL on the canonical domain. */
 export function absoluteUrl(settings: Pick<Settings, "canonicalUrl">, path = "/"): string {
@@ -180,6 +180,43 @@ export function buildProjectGraph(settings: Settings, project: ProjectDetail) {
           { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
           { "@type": "ListItem", position: 2, name: "Projects", item: `${base}/projects` },
           { "@type": "ListItem", position: 3, name: project.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** `BlogPosting` (+ `isBasedOn` for cross-posted articles) and `BreadcrumbList` for an article. */
+export function buildPostGraph(settings: Settings, post: PostDetail) {
+  const base = settings.canonicalUrl.replace(/\/$/, "");
+  const url = `${base}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#post`,
+        mainEntityOfPage: url,
+        url,
+        headline: post.title,
+        description: post.excerpt,
+        image: post.coverImage?.url,
+        keywords: post.tags.join(", "),
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        author: { "@id": `${base}/#person` },
+        publisher: { "@id": `${base}/#person` },
+        isPartOf: { "@id": `${base}/#website` },
+        inLanguage: post.language,
+        timeRequired: `PT${post.readingTime}M`,
+        ...(post.originalUrl ? { isBasedOn: post.originalUrl } : {}),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${base}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
         ],
       },
     ],
