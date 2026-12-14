@@ -1,4 +1,5 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { CalendarClock, Mail, MapPin, Phone } from "lucide-react";
+import { StickerBadge } from "@/components/site/sticker-badge";
 import { SocialLinks } from "@/components/site/social-links";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -25,12 +26,24 @@ function InfoCard({ icon: Icon, tint, href, children }: { icon: typeof Mail; tin
 }
 
 /** Email, phone (+ WhatsApp) and location cards, then a plain row of social icon buttons. Empty fields are skipped. */
-export function ContactInfo({ contact, socials, name }: { contact: Settings["contact"]; socials: Settings["socials"]; name: string }) {
+export function ContactInfo({
+  contact,
+  socials,
+  name,
+  showExtras = false,
+}: {
+  contact: Settings["contact"];
+  socials: Settings["socials"];
+  name: string;
+  /** Contact page only: reply-time badge on top and the booking link below the cards. */
+  showExtras?: boolean;
+}) {
   const phone = contact.phone?.trim();
   const whatsapp = phone ? phone.replace(/\D/g, "") : "";
 
   return (
     <div className="flex flex-col gap-4">
+      {showExtras && contact.responseSla ? <StickerBadge color="green" rotate={-1} className="w-fit">{contact.responseSla}</StickerBadge> : null}
       {contact.email ? (
         <InfoCard icon={Mail} tint="bg-accent-yellow" href={`mailto:${contact.email}`}>
           <span className="font-mono text-sm">{contact.email}</span>
@@ -52,6 +65,12 @@ export function ContactInfo({ contact, socials, name }: { contact: Settings["con
         <InfoCard icon={MapPin} tint="bg-accent-pink">
           <span className="font-bold">{contact.location}</span>
           {contact.timezoneLabel ? <span className="block font-mono text-xs text-muted-foreground">{contact.timezoneLabel}</span> : null}
+        </InfoCard>
+      ) : null}
+      {showExtras && contact.bookingUrl ? (
+        <InfoCard icon={CalendarClock} tint="bg-main" href={contact.bookingUrl}>
+          <span className="font-bold">Book a call</span>
+          <span className="block font-mono text-xs text-muted-foreground">Pick a time that suits you</span>
         </InfoCard>
       ) : null}
       <SocialLinks socials={socials} name={name} />

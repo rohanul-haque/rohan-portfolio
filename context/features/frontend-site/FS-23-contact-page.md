@@ -13,8 +13,8 @@
 Data from `getSettings()` (`contact`, `availableForWork`, socials). `ContactForm showBudget`. Metadata title "Contact".
 
 ## Tasks
-- [ ] **1.** Build the page.
-- [ ] **2.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build the page.
+- [x] **2.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - All states from the Stitch contact screen reproducible (error, success toast).
