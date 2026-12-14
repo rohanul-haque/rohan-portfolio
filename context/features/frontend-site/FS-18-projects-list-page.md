@@ -21,10 +21,10 @@
 - Metadata: title "Projects", canonical `/projects` (+ `?page=n` only when n>1).
 
 ## Tasks
-- [ ] **1.** Build ListToolbar and LinkPagination (reused by Blog/Videos).
-- [ ] **2.** Build the page + loading state + empty state.
-- [ ] **3.** Metadata.
-- [ ] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build ListToolbar and LinkPagination (reused by Blog/Videos).
+- [x] **2.** Build the page + loading state + empty state.
+- [x] **3.** Metadata.
+- [x] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - `/projects?category=frontend&page=2` renders on the server; filters work with JavaScript disabled.

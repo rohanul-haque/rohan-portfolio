@@ -40,7 +40,7 @@ export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: Pag
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {count !== undefined ? (
-              <Badge className="bg-accent-yellow text-main-foreground tabular-nums">{count}</Badge>
+              <Badge className="bg-accent-yellow px-4 py-1 text-sm text-main-foreground tabular-nums shadow-[2px_2px_0_0_var(--border)]">{count}</Badge>
             ) : null}
             {backHref ? (
               <Link href={backHref} className={cn(buttonVariants({ variant: "neutral" }))}>
