@@ -22,12 +22,12 @@ Recent messages: `table` — sender + email, subject, category label, status `Ba
 Sections status: chips per section flag (Live / Hidden), link to editor.
 
 ## Tasks
-- [ ] **1.** KPI grid with skeletons.
-- [ ] **2.** Content chart.
-- [ ] **3.** Recent messages table.
-- [ ] **4.** Sections status chips.
-- [ ] **5.** Page assembly.
-- [ ] **6.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
+- [x] **1.** KPI grid with skeletons.
+- [x] **2.** Content chart.
+- [x] **3.** Recent messages table.
+- [x] **4.** Sections status chips.
+- [x] **5.** Page assembly.
+- [x] **6.** Visual QA vs the Stitch screen in light + dark, desktop and tablet.
 
 ## Acceptance
 - Numbers match list pages; skeletons while loading; empty states when no data.

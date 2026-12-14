@@ -106,6 +106,8 @@ describe("summary", () => {
     expect(data.messages.unread).toBe(1);
     expect(data.timeline).toEqual({ experience: 2, education: 1 });
     expect(data.recentMessages.map((m) => m.name)).toEqual(["N2", "N1"]);
+    expect(data.recentMessages[0]).toMatchObject({ preview: "hello again", status: "read", subject: "job" });
+    expect(data.recentMessages[0]).not.toHaveProperty("message");
   });
 
   it("limits recent messages to 5 and reflects hidden sections", async () => {

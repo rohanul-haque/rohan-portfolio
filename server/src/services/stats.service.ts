@@ -57,7 +57,7 @@ export async function summary(now = new Date()) {
     Timeline.countDocuments({ type: TIMELINE_TYPES[0] }),
     Timeline.countDocuments({ type: TIMELINE_TYPES[1] }),
     getAdminSettings(),
-    ContactMessage.find({}).sort({ createdAt: -1, _id: -1 }).limit(5).select("name email subject status createdAt").lean(),
+    ContactMessage.find({}).sort({ createdAt: -1, _id: -1 }).limit(5).select("name email subject status message createdAt").lean(),
   ]);
 
   const flags = Object.fromEntries(SECTION_KEYS.map((key) => [key, settings.sections?.[key] !== false])) as Record<(typeof SECTION_KEYS)[number], boolean>;
@@ -76,6 +76,8 @@ export async function summary(now = new Date()) {
       email: r.email,
       subject: r.subject,
       status: r.status,
+      /** First 80 characters on one line, for the Overview table. */
+      preview: r.message.replace(/\s+/g, " ").trim().slice(0, 80),
       createdAt: r.createdAt,
     })),
   };
