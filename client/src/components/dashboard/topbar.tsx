@@ -3,19 +3,18 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { initials } from "@/components/dashboard/app-sidebar";
+import { BrandAvatar } from "@/components/dashboard/brand-avatar";
 import { ThemeToggle } from "@/components/site/theme-toggle";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { useMe } from "@/hooks/use-me";
+import { useBrand } from "@/hooks/use-brand";
 import { publicEnv } from "@/lib/env";
 import { getPageTitle } from "@/lib/dashboard-nav";
 
 export function Topbar() {
   const pathname = usePathname();
-  const { data: admin } = useMe();
+  const brand = useBrand();
 
   return (
     <header className="flex h-[72px] shrink-0 items-center justify-between gap-3 border-b-2 border-border bg-secondary-background px-4 md:px-6">
@@ -24,9 +23,9 @@ export function Topbar() {
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem className="hidden sm:inline-flex">
-              <BreadcrumbLink render={<Link href="/dashboard" />}>RHR Admin</BreadcrumbLink>
-              <BreadcrumbSeparator />
+              <BreadcrumbLink render={<Link href="/dashboard" />}>{brand.label}</BreadcrumbLink>
             </BreadcrumbItem>
+            <BreadcrumbSeparator className="hidden sm:inline-flex" />
             <BreadcrumbItem>
               <BreadcrumbPage>{getPageTitle(pathname)}</BreadcrumbPage>
             </BreadcrumbItem>
@@ -47,11 +46,8 @@ export function Topbar() {
           <ExternalLink aria-hidden="true" />
         </a>
         <div className="hidden items-center gap-2 rounded-base border-2 border-border bg-background px-2 py-1 lg:flex">
-          <Avatar className="size-7">
-            {admin?.avatar?.url ? <AvatarImage src={admin.avatar.url} alt="" /> : null}
-            <AvatarFallback className="text-xs">{initials(admin?.name)}</AvatarFallback>
-          </Avatar>
-          <span className="text-sm">{admin?.name ?? "Admin"}</span>
+          <BrandAvatar className="size-7 shadow-none" />
+          <span className="text-sm font-bold">{brand.label}</span>
         </div>
       </div>
     </header>

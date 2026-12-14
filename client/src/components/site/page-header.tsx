@@ -1,5 +1,6 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button";
@@ -25,14 +26,16 @@ export function PageHeader({ title, subtitle, breadcrumb, count, backHref, backL
           <Breadcrumb>
             <BreadcrumbList className="gap-2 text-sm font-bold text-main-foreground sm:gap-2">
               {breadcrumb.map((item, i) => (
-                <BreadcrumbItem key={`${item.label}-${i}`}>
+                <Fragment key={`${item.label}-${i}`}>
                   {i > 0 ? <BreadcrumbSeparator>/</BreadcrumbSeparator> : null}
-                  {item.href && i < breadcrumb.length - 1 ? (
-                    <BreadcrumbLink render={<Link href={item.href} />}>{item.label}</BreadcrumbLink>
-                  ) : (
-                    <BreadcrumbPage>{item.label}</BreadcrumbPage>
-                  )}
-                </BreadcrumbItem>
+                  <BreadcrumbItem>
+                    {item.href && i < breadcrumb.length - 1 ? (
+                      <BreadcrumbLink render={<Link href={item.href} />}>{item.label}</BreadcrumbLink>
+                    ) : (
+                      <BreadcrumbPage>{item.label}</BreadcrumbPage>
+                    )}
+                  </BreadcrumbItem>
+                </Fragment>
               ))}
             </BreadcrumbList>
           </Breadcrumb>

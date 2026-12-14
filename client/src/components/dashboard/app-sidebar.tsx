@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { BrandAvatar } from "@/components/dashboard/brand-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,6 +18,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { useBrand } from "@/hooks/use-brand";
 import { useMe } from "@/hooks/use-me";
 import { adminApi, authApi } from "@/lib/admin-api";
 import { DASHBOARD_NAV, isNavActive } from "@/lib/dashboard-nav";
@@ -48,6 +49,7 @@ export function AppSidebar() {
   const queryClient = useQueryClient();
   const { setOpenMobile } = useSidebar();
   const { data: admin } = useMe();
+  const brand = useBrand();
   const unread = useUnreadCount();
 
   const logout = useMutation({
@@ -61,15 +63,10 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="gap-0 border-b-2 border-border p-4">
-        <div className="flex items-center gap-3">
-          <Avatar className="size-11">
-            <AvatarFallback className="bg-main font-heading text-main-foreground">RHR</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col">
-            <span className="text-base font-heading leading-none">RHR Admin</span>
-            <span className="mt-1 text-xs uppercase tracking-wider text-muted-foreground">Portfolio CMS</span>
-          </div>
-        </div>
+        <Link href="/dashboard" aria-label={`${brand.label} — dashboard`} className="flex w-fit items-center gap-3 rounded-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border">
+          <BrandAvatar />
+          <span className="font-heading text-[22px]/7 font-black tracking-tight">{brand.label}</span>
+        </Link>
       </SidebarHeader>
 
       <SidebarContent>
@@ -104,10 +101,7 @@ export function AppSidebar() {
       <SidebarFooter className="border-t-2 border-border p-4">
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <Avatar className="size-10">
-              {admin?.avatar?.url ? <AvatarImage src={admin.avatar.url} alt={admin.avatar.alt ?? admin.name} /> : null}
-              <AvatarFallback>{initials(admin?.name)}</AvatarFallback>
-            </Avatar>
+            <BrandAvatar className="size-10" />
             <div className="min-w-0">
               <div className="truncate text-sm leading-tight font-heading">{admin?.name ?? "Admin"}</div>
               <div className="text-xs text-muted-foreground">Admin</div>
