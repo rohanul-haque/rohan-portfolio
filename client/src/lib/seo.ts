@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { About, Hero, PostDetail, ProjectDetail, Settings, Timeline } from "@/types/api";
+import type { About, Hero, PostDetail, ProjectDetail, Settings, Timeline, VideoCard } from "@/types/api";
 
 /** Absolute URL on the canonical domain. */
 export function absoluteUrl(settings: Pick<Settings, "canonicalUrl">, path = "/"): string {
@@ -217,6 +217,49 @@ export function buildPostGraph(settings: Settings, post: PostDetail) {
           { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
           { "@type": "ListItem", position: 2, name: "Blog", item: `${base}/blog` },
           { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** "12:40" → "PT12M40S", "1:02:03" → "PT1H2M3S". Unparseable input → undefined. */
+export function isoDuration(value: string | undefined): string | undefined {
+  if (!value) return undefined;
+  const parts = value.split(":").map((n) => Number.parseInt(n, 10));
+  if (parts.length < 2 || parts.length > 3 || parts.some((n) => !Number.isFinite(n) || n < 0)) return undefined;
+  const [h, m, s] = parts.length === 3 ? parts : [0, parts[0]!, parts[1]!];
+  return `PT${h ? `${h}H` : ""}${m}M${s}S`;
+}
+
+/** `ItemList` of `VideoObject`s for the videos page, plus its `BreadcrumbList`. */
+export function buildVideosGraph(settings: Settings, videos: VideoCard[]) {
+  const base = settings.canonicalUrl.replace(/\/$/, "");
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        itemListElement: videos.map((v, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "VideoObject",
+            name: v.title,
+            description: v.description || v.title,
+            thumbnailUrl: v.thumbnail?.url ?? v.thumbnailUrl,
+            uploadDate: v.publishedAt,
+            contentUrl: v.url,
+            embedUrl: v.embedUrl,
+            duration: isoDuration(v.duration),
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+          { "@type": "ListItem", position: 2, name: "Videos", item: `${base}/videos` },
         ],
       },
     ],

@@ -97,6 +97,9 @@ const videos: VideoCard[] = [
   { title: "MongoDB Aggregation Explained", description: "Pipelines made simple.", url: "https://www.youtube.com/watch?v=sample4", platform: "youtube", thumbnail: null, duration: "15:05", isReel: false, featured: false, publishedAt: daysAgo(50), views: 0 },
 ];
 
+/** Cards for the /videos list while the dashboard has no published videos. */
+export const sampleVideos: VideoCard[] = videos;
+
 const isEmpty = (v: unknown[] | null | undefined) => !v || v.length === 0;
 
 /** Fills every empty home section with placeholder content. */

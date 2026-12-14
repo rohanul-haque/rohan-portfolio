@@ -14,10 +14,10 @@
 URL params `platform`, `page`. JSON-LD `ItemList` of `VideoObject` (name, thumbnailUrl, uploadDate, embedUrl, duration ISO 8601 converted from "mm:ss"). Metadata title "Videos".
 
 ## Tasks
-- [ ] **1.** Page + filters + pagination.
-- [ ] **2.** JSON-LD.
-- [ ] **3.** Loading + empty.
-- [ ] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Page + filters + pagination.
+- [x] **2.** JSON-LD.
+- [x] **3.** Loading + empty.
+- [x] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Page has zero iframes until a play button is clicked.
