@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
   }
 
   const tags = [...new Set(body.data.tags)];
-  // "max": serve stale while the fresh data loads in the background (Next 16 requires the profile argument).
-  for (const tag of tags) revalidateTag(tag, "max");
+  // expire: 0 → the very next visit gets fresh data (a dashboard edit must show up at once, not one request late).
+  for (const tag of tags) revalidateTag(tag, { expire: 0 });
   return NextResponse.json({ ok: true, tags });
 }

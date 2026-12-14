@@ -13,9 +13,9 @@
 Order: Hero(+Marquee) #home → Stats #stats → About #about → Skills #skills → Journey #journey → Projects #projects → Team #team → Blog #blog → Videos #videos → Contact #contact. Each wrapped in `SectionContainer` with its id. `export const revalidate = 3600`. Metadata = root default (canonical `/`).
 
 ## Tasks
-- [ ] **1.** Assemble the page.
-- [ ] **2.** Pass `settings.sections` to skip hidden sections.
-- [ ] **3.** Visual QA vs the three Home screens.
+- [x] **1.** Assemble the page.
+- [x] **2.** Pass `settings.sections` to skip hidden sections.
+- [x] **3.** Visual QA vs the three Home screens.
 
 ## Acceptance
 - One API request for the whole page; hiding "team" in the dashboard removes the section and its mobile-menu link.

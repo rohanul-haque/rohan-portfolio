@@ -100,11 +100,12 @@ const videos: VideoCard[] = [
 /** Cards for the /videos list while the dashboard has no published videos. */
 export const sampleVideos: VideoCard[] = videos;
 
-const isEmpty = (v: unknown[] | null | undefined) => !v || v.length === 0;
+/** `null` means "hidden in the dashboard" and stays hidden; only a visible-but-empty list gets placeholders. */
+const isEmpty = (v: unknown[] | null | undefined) => v !== null && (!v || v.length === 0);
 
 /** Fills every empty home section with placeholder content. */
 export function withSamples(home: HomeData): HomeData {
-  const noTimeline = !home.timeline || (home.timeline.experience.length === 0 && home.timeline.education.length === 0);
+  const noTimeline = home.timeline !== null && (!home.timeline || (home.timeline.experience.length === 0 && home.timeline.education.length === 0));
   return {
     ...home,
     counters: isEmpty(home.counters) ? counters : home.counters,

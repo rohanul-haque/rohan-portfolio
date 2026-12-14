@@ -11,7 +11,7 @@ import { VideoPreview } from "@/components/sections/video-preview";
 import { getHome } from "@/lib/api";
 import { withSamples } from "@/lib/sample-content";
 
-// Interim home page (hero, stats, about, skills, journey, projects, team, blog, videos, contact) — FS-16 assembles the full page.
+/** / — every visible section in order, from one getHome() call. A section hidden in the dashboard comes back as null and is skipped (with its nav links). */
 export default async function Home() {
   const {
     settings,
