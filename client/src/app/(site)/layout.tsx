@@ -1,29 +1,6 @@
-import { BackToTop } from "@/components/site/back-to-top";
-import { Footer } from "@/components/site/footer";
-import { Navbar } from "@/components/site/navbar";
-import { JsonLd } from "@/components/seo/json-ld";
-import { getHome } from "@/lib/api";
-import { buildPersonGraph } from "@/lib/seo";
+import { SiteShell } from "@/components/site/site-shell";
 
 /** Public pages: skip link, Navbar, content, Footer. Navbar is FS-03; Footer is FS-05. */
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const { settings, hero, about, timeline } = await getHome();
-
-  return (
-    <>
-      <JsonLd data={buildPersonGraph(settings, hero, about, timeline)} />
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-base border-2 border-border bg-main px-4 py-2 font-heading text-main-foreground shadow-shadow focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Skip to content
-      </a>
-      <Navbar settings={settings} />
-      <main id="main" className="bg-dot-grid flex-1">
-        {children}
-      </main>
-      <Footer settings={settings} />
-      <BackToTop className="fixed right-4 bottom-4 z-40 md:right-6 md:bottom-6" />
-    </>
-  );
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return <SiteShell>{children}</SiteShell>;
 }

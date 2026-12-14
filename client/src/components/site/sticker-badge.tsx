@@ -9,6 +9,7 @@ export const STICKER_COLORS = {
 } as const;
 
 export const STICKER_ROTATIONS = {
+  "-3": "-rotate-3",
   "-2": "-rotate-2",
   "-1": "-rotate-1",
   "1": "rotate-1",
@@ -17,7 +18,7 @@ export const STICKER_ROTATIONS = {
 } as const;
 
 export type StickerColor = keyof typeof STICKER_COLORS;
-export type StickerRotation = -2 | -1 | 1 | 2 | 3;
+export type StickerRotation = -3 | -2 | -1 | 1 | 2 | 3;
 
 type StickerBadgeProps = {
   children: React.ReactNode;

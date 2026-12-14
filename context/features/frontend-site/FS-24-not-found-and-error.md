@@ -14,9 +14,9 @@ Branded 404 (sticker "Page not found ✱", huge 404, text, Go Home + Read the Bl
 404 uses library `empty` + `Button`s inside the site layout (navbar/footer). `error.tsx` (client): "Something broke ✱", `Button` "Try again" (`reset()`).
 
 ## Tasks
-- [ ] **1.** Build 404.
-- [ ] **2.** Build error boundary.
-- [ ] **3.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build 404.
+- [x] **2.** Build error boundary.
+- [x] **3.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Unknown URL returns HTTP 404 with the branded page.
