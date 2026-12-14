@@ -4,7 +4,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/site/page-header";
 import { Card } from "@/components/ui/card";
 import { getSettings } from "@/lib/api";
-import { absoluteUrl } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const SUBTITLE = "চলুন কথা বলি — Let's talk about your next build.";
@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Contact",
     description,
     alternates: { canonical: "/contact" },
-    openGraph: { title: `Contact | ${settings.siteName}`, description, url: absoluteUrl(settings, "/contact") },
+    openGraph: { title: `Contact | ${settings.siteName}`, description, url: absoluteUrl(settings, "/contact"), images: [DEFAULT_OG_IMAGE] },
   };
 }
 

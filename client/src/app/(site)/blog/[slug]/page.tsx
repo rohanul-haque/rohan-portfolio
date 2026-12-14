@@ -14,7 +14,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getPost, getPostSlugs, getSettings } from "@/lib/api";
 import { samplePostDetail, samplePosts } from "@/lib/sample-content";
-import { absoluteUrl, buildPostGraph } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl, buildPostGraph } from "@/lib/seo";
 import { isBangla, shortUrl } from "@/lib/text";
 import { cn, formatCompact, formatDate } from "@/lib/utils";
 import Image from "next/image";
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     keywords: post.tags,
     authors: [{ name: settings.siteName }],
     alternates: { canonical },
-    twitter: { card: "summary_large_image", title, description, images: image ? [image.url] : undefined },
+    twitter: { card: "summary_large_image", title, description, images: [image?.url ?? DEFAULT_OG_IMAGE.url] },
     robots: post.seo?.noindex ? { index: false, follow: false } : undefined,
     openGraph: {
       type: "article",
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       modifiedTime: post.updatedAt,
       authors: [settings.siteName],
       tags: post.tags,
-      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: image.alt || post.title }] : undefined,
+      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: image.alt || post.title }] : [DEFAULT_OG_IMAGE],
     },
   };
 }

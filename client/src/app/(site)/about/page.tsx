@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/site/cta-band";
 import { PageHeader } from "@/components/site/page-header";
 import { getHome } from "@/lib/api";
 import { withSamples } from "@/lib/sample-content";
-import { absoluteUrl, buildAboutGraph } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl, buildAboutGraph } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { settings, about } = await getHome();
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} | ${settings.siteName}`,
       description,
       url: absoluteUrl(settings, "/about"),
-      images: settings.seo.ogImage ? [{ url: settings.seo.ogImage.url, width: settings.seo.ogImage.width, height: settings.seo.ogImage.height }] : undefined,
+      images: settings.seo.ogImage ? [{ url: settings.seo.ogImage.url, width: settings.seo.ogImage.width, height: settings.seo.ogImage.height }] : [DEFAULT_OG_IMAGE],
     },
   };
 }

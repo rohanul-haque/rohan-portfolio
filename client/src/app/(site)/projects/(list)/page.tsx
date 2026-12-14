@@ -10,7 +10,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { Button } from "@/components/ui/button";
 import { getProjects, getSettings } from "@/lib/api";
 import { firstParam, listHref, pageParam } from "@/lib/list-url";
-import { absoluteUrl } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import ProjectsLoading from "./loading";
 
@@ -50,7 +50,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     title: "Projects",
     description: `${SUBTITLE} Case studies by ${settings.siteName}.`,
     alternates: { canonical },
-    openGraph: { title: `Projects | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical) },
+    openGraph: { title: `Projects | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical), images: [DEFAULT_OG_IMAGE] },
   };
 }
 

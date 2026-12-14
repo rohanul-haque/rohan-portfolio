@@ -25,10 +25,10 @@ Crawl and share files generated from live data.
 
 ## Tasks
 
-- [ ] **1.** sitemap.ts
-- [ ] **2.** robots.ts
-- [ ] **3.** manifest.ts + icons (RHR mark).
-- [ ] **4.** opengraph-image.tsx.
+- [x] **1.** sitemap.ts
+- [x] **2.** robots.ts
+- [x] **3.** manifest.ts + icons (RHR mark).
+- [x] **4.** opengraph-image.tsx.
 
 ## Acceptance
 

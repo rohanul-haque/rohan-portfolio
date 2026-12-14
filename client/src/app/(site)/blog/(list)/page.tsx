@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { getPosts, getSettings } from "@/lib/api";
 import { firstParam, listHref, pageParam } from "@/lib/list-url";
 import { samplePosts } from "@/lib/sample-content";
-import { absoluteUrl } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import BlogLoading from "./loading";
 
@@ -47,7 +47,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     title: "Blog",
     description: `${SUBTITLE}. Articles by ${settings.siteName}.`,
     alternates: { canonical },
-    openGraph: { title: `Blog | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical) },
+    openGraph: { title: `Blog | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical), images: [DEFAULT_OG_IMAGE] },
   };
 }
 

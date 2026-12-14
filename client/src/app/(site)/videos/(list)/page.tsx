@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { getSettings, getVideos } from "@/lib/api";
 import { firstParam, listHref, pageParam } from "@/lib/list-url";
 import { sampleVideos } from "@/lib/sample-content";
-import { absoluteUrl, buildVideosGraph } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl, buildVideosGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 import VideosLoading from "./loading";
 
@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     title: "Videos",
     description: `${SUBTITLE} Videos by ${settings.siteName}.`,
     alternates: { canonical },
-    openGraph: { title: `Videos | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical) },
+    openGraph: { title: `Videos | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical), images: [DEFAULT_OG_IMAGE] },
   };
 }
 

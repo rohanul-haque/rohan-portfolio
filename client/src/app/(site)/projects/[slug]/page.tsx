@@ -11,7 +11,7 @@ import Link from "next/link";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { Card } from "@/components/ui/card";
 import { getProject, getProjectSlugs, getSettings } from "@/lib/api";
-import { absoluteUrl, buildProjectGraph } from "@/lib/seo";
+import { DEFAULT_OG_IMAGE, absoluteUrl, buildProjectGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const CATEGORY_LABELS = { fullstack: "Full Stack", frontend: "Frontend", backend: "Backend" } as const;
@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       title: `${title} | ${settings.siteName}`,
       description,
       url: absoluteUrl(settings, canonical),
-      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: image.alt || project.title }] : undefined,
+      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: image.alt || project.title }] : [DEFAULT_OG_IMAGE],
     },
   };
 }
