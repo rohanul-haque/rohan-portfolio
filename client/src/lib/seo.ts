@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { About, Hero, Settings, Timeline } from "@/types/api";
+import type { About, Hero, ProjectDetail, Settings, Timeline } from "@/types/api";
 
 /** Absolute URL on the canonical domain. */
 export function absoluteUrl(settings: Pick<Settings, "canonicalUrl">, path = "/"): string {
@@ -147,6 +147,39 @@ export function buildAboutGraph(settings: Settings) {
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
           { "@type": "ListItem", position: 2, name: "About", item: `${base}/about` },
+        ],
+      },
+    ],
+  };
+}
+
+/** `CreativeWork` + `BreadcrumbList` for a project case study; the author points at the Person node from the root layout. */
+export function buildProjectGraph(settings: Settings, project: ProjectDetail) {
+  const base = settings.canonicalUrl.replace(/\/$/, "");
+  const url = `${base}/projects/${project.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${url}#project`,
+        url,
+        name: project.title,
+        description: project.summary,
+        image: project.coverImage?.url,
+        keywords: project.techStack.join(", "),
+        datePublished: project.publishedAt,
+        dateModified: project.updatedAt,
+        author: { "@id": `${base}/#person` },
+        isPartOf: { "@id": `${base}/#website` },
+        inLanguage: "en",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
+          { "@type": "ListItem", position: 2, name: "Projects", item: `${base}/projects` },
+          { "@type": "ListItem", position: 3, name: project.title, item: url },
         ],
       },
     ],

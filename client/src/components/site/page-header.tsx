@@ -11,9 +11,13 @@ type PageHeaderProps = {
   breadcrumb?: { label: string; href?: string }[];
   count?: string | number;
   backHref?: string;
+  /** Label of the back button (default "Back"). */
+  backLabel?: string;
+  /** Render the title as a plain paragraph when the page has its own <h1> below. */
+  titleAs?: "h1" | "p";
 };
 
-export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: PageHeaderProps) {
+export function PageHeader({ title, subtitle, breadcrumb, count, backHref, backLabel = "Back", titleAs: Title = "h1" }: PageHeaderProps) {
   return (
     <section className="border-b-2 border-border bg-main text-main-foreground">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-8 md:px-6">
@@ -35,7 +39,7 @@ export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: Pag
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-2">
-            <h1 className="font-heading text-[28px]/8 font-extrabold tracking-[-0.5px] md:text-[56px]/[60px] md:tracking-[-1.5px]">{title}</h1>
+            <Title className="font-heading text-[28px]/8 font-extrabold tracking-[-0.5px] md:text-[56px]/[60px] md:tracking-[-1.5px]">{title}</Title>
             {subtitle ? <p className="max-w-2xl text-base md:text-lg">{subtitle}</p> : null}
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -45,7 +49,7 @@ export function PageHeader({ title, subtitle, breadcrumb, count, backHref }: Pag
             {backHref ? (
               <Link href={backHref} className={cn(buttonVariants({ variant: "neutral" }))}>
                 <ArrowLeft aria-hidden="true" />
-                Back
+                {backLabel}
               </Link>
             ) : null}
           </div>

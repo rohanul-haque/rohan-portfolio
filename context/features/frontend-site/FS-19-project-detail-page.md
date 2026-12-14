@@ -19,10 +19,10 @@
 - Metadata: title = project title, description = summary, canonical, OG image = cover; JSON-LD `CreativeWork` + `BreadcrumbList`.
 
 ## Tasks
-- [ ] **1.** Page + static params + metadata.
-- [ ] **2.** Gallery carousel.
-- [ ] **3.** Info card + sections + related.
-- [ ] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Page + static params + metadata.
+- [x] **2.** Gallery carousel.
+- [x] **3.** Info card + sections + related.
+- [x] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - Draft slug → 404 page; Rich Results Test validates the breadcrumb.
