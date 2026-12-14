@@ -1,4 +1,4 @@
-import type { Counter, HomeData, PostCard, ProjectCard, TeamMember, Timeline, VideoCard } from "@/types/api";
+import type { Counter, HomeData, PostCard, PostDetail, ProjectCard, TeamMember, Timeline, VideoCard } from "@/types/api";
 
 /**
  * TEMPORARY placeholder content for the home page while the dashboard has no data yet.
@@ -57,6 +57,38 @@ const posts: PostCard[] = [
   { title: "JWT Auth with httpOnly Cookies", slug: "jwt-httponly-cookies", excerpt: "A secure authentication setup for Express and Next.js without leaking tokens to JavaScript.", coverImage: null, source: "original", tags: ["Security", "Node.js"], language: "en", readingTime: 7, featured: false, publishedAt: daysAgo(25), views: 0 },
   { title: "Tailwind CSS v4: What Changed", slug: "tailwind-v4", excerpt: "CSS-first configuration, new engine and the features worth upgrading for.", coverImage: null, source: "original", tags: ["Tailwind CSS"], language: "en", readingTime: 4, featured: false, publishedAt: daysAgo(40), views: 0 },
 ];
+
+/** Placeholder article bodies, keyed by slug. Same lifetime as the cards above: delete with this file. */
+const POST_BODIES: Record<string, string> = {
+  "mongodb-indexes":
+    "<p>A slow query is rarely a MongoDB problem; it is usually a missing or badly ordered index. Compound indexes follow the ESR rule: Equality fields first, then Sort, then Range.</p><h2>1. Read the explain() plan</h2><p>Run <code>explain(\"executionStats\")</code> and look for <code>IXSCAN</code> instead of <code>COLLSCAN</code>.</p><ul><li><strong>keysExamined</strong> close to <strong>nReturned</strong> means the index is selective.</li><li>A <code>SORT</code> stage in memory means the index does not cover the sort.</li></ul><blockquote>Put equality fields first, then the sort field, then ranges.</blockquote><h3>Example</h3><pre><code>db.orders.createIndex({ status: 1, createdAt: -1, amount: 1 });</code></pre>",
+  "nextjs-server-components":
+    "<p>Server Components render on the server and ship no JavaScript for themselves, which helps both speed and SEO.</p><h2>What to keep on the server</h2><ul><li>Data fetching and anything that needs secrets.</li><li>Static content such as article bodies and lists.</li></ul><h2>What needs the client</h2><p>Interactive islands only: forms, theme toggles, carousels. Mark them with <code>\"use client\"</code> and keep them small.</p>",
+  "jwt-httponly-cookies":
+    "<p>Storing a JWT in <code>localStorage</code> exposes it to any script on the page. An httpOnly cookie never reaches JavaScript.</p><h2>The setup</h2><ol><li>Sign the token on login and set it as an httpOnly, SameSite cookie.</li><li>Verify it in Express middleware on every request.</li><li>Rate-limit the login route.</li></ol><blockquote>If JavaScript can read the token, so can an attacker's script.</blockquote>",
+  "tailwind-v4":
+    "<p>Tailwind CSS v4 moves configuration into CSS and ships a much faster engine.</p><h2>What changed</h2><ul><li><strong>CSS-first config:</strong> define tokens with <code>@theme</code>.</li><li><strong>New engine:</strong> full builds and incremental rebuilds are dramatically faster.</li></ul><p>Most projects upgrade by running the official codemod and fixing a handful of renamed utilities.</p>",
+};
+
+const SAMPLE_DATE = daysAgo(0);
+
+/** Cards for the /blog list while the dashboard has no published posts. */
+export const samplePosts: PostCard[] = posts;
+
+/** A full article for a placeholder slug, or `null` when the slug is not a placeholder. */
+export function samplePostDetail(slug: string): PostDetail | null {
+  const card = posts.find((p) => p.slug === slug);
+  const contentHtml = POST_BODIES[slug];
+  if (!card || !contentHtml) return null;
+  return {
+    ...card,
+    contentHtml,
+    share: { facebook: true, instagram: true, linkedin: true },
+    createdAt: card.publishedAt,
+    updatedAt: SAMPLE_DATE,
+    related: posts.filter((p) => p.slug !== slug).slice(0, 3),
+  };
+}
 
 const videos: VideoCard[] = [
   { title: "Build a Full-Stack App with Next.js & MongoDB", description: "Step-by-step walkthrough.", url: "https://www.youtube.com/watch?v=sample1", platform: "youtube", thumbnail: null, duration: "24:10", isReel: false, featured: true, publishedAt: daysAgo(7), views: 0 },

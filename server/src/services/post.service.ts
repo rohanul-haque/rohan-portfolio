@@ -203,10 +203,15 @@ export async function listSlugs() {
   return Post.find(published()).sort({ publishedAt: -1 }).select("slug updatedAt -_id").lean();
 }
 
-/** Returns false when the post doesn't exist / isn't public. No revalidation: views aren't cached content. */
+/**
+ * Returns false when the post doesn't exist / isn't public. Views are shown on the list, the article and the
+ * home cards, so the cache tags are revalidated to keep those numbers in sync (one call per visitor per day).
+ */
 export async function incrementViews(slug: string): Promise<boolean> {
   const res = await Post.updateOne({ slug, ...published() }, { $inc: { views: 1 } });
-  return res.matchedCount > 0;
+  if (res.matchedCount === 0) return false;
+  void revalidate(tagsFor(slug));
+  return true;
 }
 
 export function countPublished() {

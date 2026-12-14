@@ -13,12 +13,24 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { getPost, getPostSlugs, getSettings } from "@/lib/api";
+import { samplePostDetail, samplePosts } from "@/lib/sample-content";
 import { absoluteUrl, buildPostGraph } from "@/lib/seo";
 import { isBangla, shortUrl } from "@/lib/text";
 import { cn, formatCompact, formatDate } from "@/lib/utils";
 import Image from "next/image";
 
 type Params = Promise<{ slug: string }>;
+
+/** The real post from the API; while the dashboard has no such post, a placeholder article with the same slug. */
+async function loadPost(slug: string) {
+  const sample = samplePostDetail(slug);
+  try {
+    return await getPost(slug);
+  } catch (error) {
+    if (sample) return sample;
+    throw error;
+  }
+}
 
 const SOURCE_NAMES = { linkedin: "LinkedIn", facebook: "Facebook", original: "this site" } as const;
 
@@ -29,13 +41,14 @@ export async function generateStaticParams() {
   } catch {
     // API unreachable at build time: pages render on demand instead.
   }
+  if (samplePosts.length > 0) return samplePosts.map(({ slug }) => ({ slug }));
   // Cache Components needs at least one param to validate the route; this one simply 404s.
   return [{ slug: "_" }];
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const [post, settings] = await Promise.all([getPost(slug), getSettings()]);
+  const [post, settings] = await Promise.all([loadPost(slug), getSettings()]);
   const title = post.seo?.title || post.title;
   const description = post.seo?.description || post.excerpt;
   const canonical = `/blog/${post.slug}`;
@@ -65,7 +78,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 /** /blog/[slug] — back banner, title + author row, share, cover, sanitised body, original-post card, tags, related posts. */
 export default async function BlogArticlePage({ params }: { params: Params }) {
   const { slug } = await params;
-  const [post, settings] = await Promise.all([getPost(slug), getSettings()]);
+  const [post, settings] = await Promise.all([loadPost(slug), getSettings()]);
   const { title, coverImage, contentHtml, originalUrl, source, tags, share, related, language, readingTime, publishedAt, views } = post;
   const bangla = language === "bn" || isBangla(title);
   const url = absoluteUrl(settings, `/blog/${post.slug}`);

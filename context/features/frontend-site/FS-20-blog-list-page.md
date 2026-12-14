@@ -14,10 +14,10 @@
 Same URL-driven pattern as FS-18 (`q`, `source`, `tag`, `page`). Show `FeaturedPostCard` only when API returns `featured`. Metadata: title "Blog", description, canonical.
 
 ## Tasks
-- [ ] **1.** Build the page using ListToolbar + LinkPagination.
-- [ ] **2.** Loading + empty states.
-- [ ] **3.** Metadata.
-- [ ] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
+- [x] **1.** Build the page using ListToolbar + LinkPagination.
+- [x] **2.** Loading + empty states.
+- [x] **3.** Metadata.
+- [x] **4.** Visual QA vs the Stitch screen at 375 / 768 / 1280 px, light + dark.
 
 ## Acceptance
 - `/blog?source=facebook` shows only Facebook-badged posts, server-rendered.

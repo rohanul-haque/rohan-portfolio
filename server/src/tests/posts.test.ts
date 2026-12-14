@@ -193,10 +193,12 @@ describe("view counter", () => {
   const view = (slug: string, jar = "") =>
     request(app).post(`/api/v1/public/posts/${slug}/view`).set("Cookie", jar);
 
-  it("increments once per visitor (cookie), 204, no revalidate", async () => {
+  it("increments once per visitor (cookie), 204, revalidates list/home/article tags", async () => {
     const p = await publish("Count Me In");
     revalidate.mockClear();
     const first = await view(p.slug);
+    expect(revalidate).toHaveBeenCalledTimes(1);
+    expect(revalidate).toHaveBeenCalledWith(["posts", "home", `post:${p.slug}`]);
     expect(first.status).toBe(204);
     const jar = (first.headers["set-cookie"] as unknown as string[])[0]!.split(";")[0]!;
     expect(jar).toBe(`rv_${p.slug}=1`);
@@ -205,7 +207,8 @@ describe("view counter", () => {
     // a visitor without the cookie counts again
     await view(p.slug);
     expect((await Post.findOne({ slug: p.slug }).lean())?.views).toBe(2);
-    expect(revalidate).not.toHaveBeenCalled();
+    // the cookie-deduped repeat did not revalidate again; the cookie-less visit did
+    expect(revalidate).toHaveBeenCalledTimes(2);
   });
 
   it("unknown slug → 404", async () => {
