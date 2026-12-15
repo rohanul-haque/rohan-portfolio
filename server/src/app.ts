@@ -3,9 +3,9 @@ import { logger } from "@/config/logger";
 import { originCheck } from "@/middleware/auth";
 import { errorHandler, notFound } from "@/middleware/error";
 import { adminRouter } from "@/routes/admin";
-import { refreshStats } from "@/services/video.service";
 import { authRouter } from "@/routes/auth.routes";
 import { publicRouter } from "@/routes/public.routes";
+import { refreshStats } from "@/services/video.service";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express from "express";
@@ -31,8 +31,16 @@ app.get("/api/v1/health", (_req, res) => {
 // Scheduled job (Vercel Cron): re-reads video views / durations. Serverless has no timers, so this replaces setInterval.
 app.get("/api/v1/cron/video-stats", async (req, res, next) => {
   try {
-    if (!env.CRON_SECRET || req.get("authorization") !== `Bearer ${env.CRON_SECRET}`) {
-      res.status(401).json({ success: false, error: { code: "UNAUTHORIZED", message: "Not allowed" } });
+    if (
+      !env.CRON_SECRET ||
+      req.get("authorization") !== `Bearer ${env.CRON_SECRET}`
+    ) {
+      res
+        .status(401)
+        .json({
+          success: false,
+          error: { code: "UNAUTHORIZED", message: "Not allowed" },
+        });
       return;
     }
     res.json({ success: true, data: await refreshStats() });

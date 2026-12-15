@@ -17,6 +17,8 @@ import { absoluteUrl, buildPageMetadata, buildPostGraph } from "@/lib/seo";
 import { isBangla } from "@/lib/text";
 import { cn, formatCompact, formatDate } from "@/lib/utils";
 import Image from "next/image";
+import { Suspense } from "react";
+import { ArticleSkeleton } from "@/components/blog/article-skeleton";
 
 type Params = Promise<{ slug: string }>;
 
@@ -66,8 +68,8 @@ async function loadAuthorImage() {
   }
 }
 
-/** /blog/[slug] — back banner, title + author row, share, cover, sanitised body, original-post card, tags, related posts. */
-export default async function BlogArticlePage({ params }: { params: Params }) {
+/** The article itself: reads the slug, so it renders inside the Suspense boundary of the page below. */
+async function BlogArticle({ params }: { params: Params }) {
   const { slug } = await params;
   const [post, settings, authorImage] = await Promise.all([getPost(slug), getSettings(), loadAuthorImage()]);
   if (settings.sections.blog === false) return <ComingSoon page="Blog" />;
@@ -172,5 +174,14 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         </div>
       </section>
     </>
+  );
+}
+
+/** /blog/[slug] — back banner, title + author row, share, cover, sanitised body, original-post card, tags, related posts. */
+export default function BlogArticlePage({ params }: { params: Params }) {
+  return (
+    <Suspense fallback={<ArticleSkeleton />}>
+      <BlogArticle params={params} />
+    </Suspense>
   );
 }
