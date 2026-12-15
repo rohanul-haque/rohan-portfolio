@@ -1,25 +1,23 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { POST_SOURCES, postCreateSchema, type PostCreateInput, type PostFormInput } from "@rohan/shared";
+import { postCreateSchema, type PostCreateInput, type PostFormInput } from "@/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronDown, NotebookPen, Send } from "lucide-react";
+import { NotebookPen, Send } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useForm, useWatch, type Resolver } from "react-hook-form";
-import { SOURCE_LABELS, POSTS_QUERY_KEY, type AdminPost } from "@/components/dashboard/blog/types";
+import { useForm, type Resolver } from "react-hook-form";
+import { POSTS_QUERY_KEY, type AdminPost } from "@/components/dashboard/blog/types";
+import { DatePicker } from "@/components/dashboard/date-picker";
 import { EditorDialog } from "@/components/dashboard/editor-dialog";
 import { ImageUploader } from "@/components/dashboard/image-uploader";
 import { TagInput } from "@/components/dashboard/tag-input";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { NativeSelect } from "@/components/ui/native-select";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { adminApi } from "@/lib/admin-api";
 import { applyServerErrors } from "@/lib/form-errors";
@@ -35,51 +33,41 @@ const FIELD = "h-11 bg-background px-3 text-base";
 const MONO = "h-11 bg-background px-3 font-mono text-sm";
 const BOX = "rounded-base border-2 border-border bg-background p-3";
 const AUTOSAVE_MS = 10_000;
-const EXCERPT_MAX = 220;
 
 const blank = (): PostFormInput => ({
   title: "",
   slug: "",
-  excerpt: "",
   contentHtml: "",
   coverImage: null,
-  source: "original",
-  originalUrl: "",
   tags: [],
-  readingTime: undefined,
   share: { facebook: false, instagram: false, linkedin: false },
   featured: false,
   status: "draft",
   publishedAt: "",
-  seo: { title: "", description: "" },
 });
 
 const toForm = (p: AdminPost): PostFormInput => ({
   title: p.title,
   slug: p.slug,
-  excerpt: p.excerpt ?? "",
   contentHtml: p.contentHtml ?? "",
   coverImage: p.coverImage ?? null,
-  source: p.source,
-  originalUrl: p.originalUrl ?? "",
   tags: p.tags ?? [],
-  readingTime: p.readingTime,
   share: { facebook: !!p.share?.facebook, instagram: !!p.share?.instagram, linkedin: !!p.share?.linkedin },
   featured: p.featured,
   status: p.status,
   publishedAt: p.publishedAt ? p.publishedAt.slice(0, 10) : "",
-  seo: { title: p.seo?.title ?? "", description: p.seo?.description ?? "" },
 });
 
-/** Empty slug / date / reading time mean "let the server decide", so they must not reach their stricter rules. */
+/**
+ * Empty slug / date mean "let the server decide". Reading time and excerpt are never sent: the server works them
+ * out from the article, and the source, original link and SEO fields are not edited here (an existing value is kept).
+ */
 const resolver: Resolver<PostFormInput, unknown, PostCreateInput> = (values, context, options) =>
   zodResolver(postCreateSchema)(
     {
       ...values,
       slug: values.slug || undefined,
       publishedAt: values.publishedAt || undefined,
-      originalUrl: values.source === "original" ? "" : values.originalUrl,
-      seo: values.seo?.title || values.seo?.description ? values.seo : undefined,
     },
     context,
     options,
@@ -159,8 +147,6 @@ export function PostDialog({ target, onClose }: Props) {
     return () => window.clearInterval(id);
   }, [open, ready, dirty, draftKey, form]);
 
-  const source = useWatch({ control: form.control, name: "source" }) ?? "original";
-  const excerpt = useWatch({ control: form.control, name: "excerpt" }) ?? "";
   const computedMinutes = Math.max(1, Math.ceil(words / 200));
   const onWords = useCallback((n: number) => setWords(n), []);
 
@@ -190,7 +176,7 @@ export function PostDialog({ target, onClose }: Props) {
         iconClassName="bg-accent-yellow"
         contentClassName="sm:max-w-[840px] max-sm:h-dvh max-sm:max-h-dvh max-sm:w-full max-sm:max-w-full max-sm:rounded-none"
         title="Write / Edit Blog Post"
-        subtitle="Compose rich-text article content, set source badge, and configure social sharing."
+        subtitle="Write the article, pick a publish date and image, and choose where to share it."
         saveLabel="Publish Post"
         saveIcon={Send}
         secondaryAction={{ label: "Save Draft", onClick: () => submit("draft") }}
@@ -280,79 +266,20 @@ export function PostDialog({ target, onClose }: Props) {
             )}
           />
 
-          <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-3">
-            <FormField
-              control={form.control}
-              name="source"
-              render={({ field }) => (
-                <FormItem className="gap-1">
-                  <FormLabel className={LABEL}>Category / Source Badge</FormLabel>
-                  <FormControl>
-                    <NativeSelect className="w-full" {...field} value={field.value ?? "original"}>
-                      {POST_SOURCES.map((s) => (
-                        <option key={s} value={s}>
-                          {SOURCE_LABELS[s]}
-                        </option>
-                      ))}
-                    </NativeSelect>
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="readingTime"
-              render={({ field }) => (
-                <FormItem className="gap-1">
-                  <FormLabel className={LABEL}>Read Time (min)</FormLabel>
-                  <FormControl>
-                    <Input
-                      type="number"
-                      min={1}
-                      className={MONO}
-                      placeholder={`${computedMinutes} (auto)`}
-                      name={field.name}
-                      ref={field.ref}
-                      onBlur={field.onBlur}
-                      value={field.value ?? ""}
-                      onChange={(e) => field.onChange(e.target.value === "" ? undefined : Number(e.target.value))}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="publishedAt"
-              render={({ field }) => (
-                <FormItem className="gap-1">
-                  <FormLabel className={LABEL}>Publish Date</FormLabel>
-                  <FormControl>
-                    <Input type="date" className={MONO} {...field} value={typeof field.value === "string" ? field.value : ""} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          </div>
-
-          {source !== "original" ? (
-            <FormField
-              control={form.control}
-              name="originalUrl"
-              render={({ field }) => (
-                <FormItem className="gap-1">
-                  <FormLabel className={LABEL}>Original Post URL</FormLabel>
-                  <FormControl>
-                    <Input type="url" className={MONO} placeholder="https://…" {...field} value={field.value ?? ""} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-          ) : null}
+          <FormField
+            control={form.control}
+            name="publishedAt"
+            render={({ field }) => (
+              <FormItem className="gap-1">
+                <FormLabel className={LABEL}>Publish Date</FormLabel>
+                <FormControl>
+                  <DatePicker value={typeof field.value === "string" ? field.value : ""} onChange={(v) => field.onChange(v)} placeholder="Today (pick a date to schedule)" clearable fromYear={2015} />
+                </FormControl>
+                <FormDescription>Leave empty to use the day you publish. A future date schedules the post.</FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
           <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-12">
             <div className="md:col-span-7">
@@ -389,25 +316,6 @@ export function PostDialog({ target, onClose }: Props) {
 
           <FormField
             control={form.control}
-            name="excerpt"
-            render={({ field }) => (
-              <FormItem className="gap-1">
-                <div className="flex items-center justify-between">
-                  <FormLabel className={LABEL}>Excerpt</FormLabel>
-                  <span className={`font-mono text-xs ${excerpt.length > EXCERPT_MAX ? "text-destructive" : "text-muted-foreground"}`}>
-                    {excerpt.length}/{EXCERPT_MAX}
-                  </span>
-                </div>
-                <FormControl>
-                  <Textarea rows={2} className="bg-background p-3 text-base" placeholder="Leave blank to use the first 180 characters" {...field} value={field.value ?? ""} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
             name="tags"
             render={({ field }) => (
               <FormItem className="gap-1">
@@ -426,56 +334,13 @@ export function PostDialog({ target, onClose }: Props) {
             render={({ field }) => (
               <FormItem className="gap-1">
                 <FormLabel className={LABEL}>
-                  Article <span className="ml-1 font-mono font-normal text-muted-foreground normal-case">{words} words · ~{computedMinutes} min read</span>
+                  Article <span className="ml-1 font-mono font-normal text-muted-foreground normal-case">{words} words · read time ~{computedMinutes} min (automatic)</span>
                 </FormLabel>
                 <RichTextEditor value={field.value ?? ""} onChange={(html) => field.onChange(html)} onWords={onWords} invalid={!!form.formState.errors.contentHtml} />
                 <FormMessage />
               </FormItem>
             )}
           />
-
-          <Collapsible className={BOX}>
-            <CollapsibleTrigger className="flex w-full items-center justify-between text-left text-xs font-bold uppercase">
-              SEO (optional)
-              <ChevronDown aria-hidden="true" className="size-4" />
-            </CollapsibleTrigger>
-            <CollapsibleContent>
-              <div className="mt-3 flex flex-col gap-3">
-                <FormField
-                  control={form.control}
-                  name="seo.title"
-                  render={({ field }) => (
-                    <FormItem className="gap-1">
-                      <div className="flex items-center justify-between">
-                        <FormLabel className={LABEL}>SEO Title</FormLabel>
-                        <span className="font-mono text-xs text-muted-foreground">{(field.value ?? "").length}/60</span>
-                      </div>
-                      <FormControl>
-                        <Input className={FIELD} maxLength={60} {...field} value={field.value ?? ""} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="seo.description"
-                  render={({ field }) => (
-                    <FormItem className="gap-1">
-                      <div className="flex items-center justify-between">
-                        <FormLabel className={LABEL}>SEO Description</FormLabel>
-                        <span className="font-mono text-xs text-muted-foreground">{(field.value ?? "").length}/160</span>
-                      </div>
-                      <FormControl>
-                        <Textarea rows={2} maxLength={160} className="bg-background p-3 text-base" {...field} value={field.value ?? ""} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-            </CollapsibleContent>
-          </Collapsible>
 
           <FormField
             control={form.control}

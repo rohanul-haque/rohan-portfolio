@@ -1,34 +1,35 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { timelineSchema, type TimelineFormInput, type TimelineInput } from "@rohan/shared";
+import { timelineSchema, type TimelineFormInput, type TimelineInput } from "@/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Briefcase, GraduationCap, NotebookPen } from "lucide-react";
 import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { DatePicker } from "@/components/dashboard/date-picker";
 import { EditorDialog } from "@/components/dashboard/editor-dialog";
 import { TIMELINE_QUERY_KEY, type AdminTimelineEntry, type TimelineType } from "@/components/dashboard/experience/types";
 import { LinesTextarea } from "@/components/dashboard/lines-textarea";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "@/components/ui/toast";
 import { adminApi } from "@/lib/admin-api";
 import { applyServerErrors } from "@/lib/form-errors";
 
-const LABELS: Record<TimelineType, { period: string; location: string; title: string; organization: string; highlights: string }> = {
+const LABELS: Record<TimelineType, { ongoing: string; location: string; title: string; organization: string; highlights: string }> = {
   experience: {
-    period: "Period / Duration",
+    ongoing: "I currently work here",
     location: "Location & Work Type",
     title: "Role / Job Title",
     organization: "Company Name",
     highlights: "Key Highlights (One Per Line)",
   },
   education: {
-    period: "Period / Year",
+    ongoing: "I am currently studying here",
     location: "Location / Program Mode",
     title: "Degree / Certification Title",
     organization: "Institution / University Name",
@@ -38,7 +39,9 @@ const LABELS: Record<TimelineType, { period: string; location: string; title: st
 
 const EMPTY = (type: TimelineType): TimelineFormInput => ({
   type,
-  period: "",
+  startDate: "",
+  /** "" = not chosen yet, null = ongoing ("Present"). */
+  endDate: "",
   locationLabel: "",
   title: "",
   organization: "",
@@ -47,9 +50,17 @@ const EMPTY = (type: TimelineType): TimelineFormInput => ({
   isVisible: true,
 });
 
+/** Entries saved before dates existed only have text like "2023 — Present": read the years from it so editing starts close. */
+function legacyDates(period: string): { startDate: string; endDate: string | null } {
+  const years = period.match(/\b(19|20)\d{2}\b/g) ?? [];
+  const startDate = years[0] ? `${years[0]}-01-01` : "";
+  const ongoing = /present|current|now/i.test(period) || years.length < 2;
+  return { startDate, endDate: ongoing ? null : `${years[years.length - 1]}-12-31` };
+}
+
 const toForm = (e: AdminTimelineEntry): TimelineFormInput => ({
   type: e.type,
-  period: e.period,
+  ...(e.startDate ? { startDate: e.startDate, endDate: e.endDate ?? null } : legacyDates(e.period)),
   locationLabel: e.locationLabel ?? "",
   title: e.title,
   organization: e.organization,
@@ -102,7 +113,9 @@ export function TimelineDialog({ open, onOpenChange, entry, defaultType }: Props
 
   const rootError = form.formState.errors.root?.server?.message;
 
-  const text = (name: "period" | "locationLabel" | "title" | "organization", label: string, mono?: boolean) => (
+  const submit = form.handleSubmit((values) => save.mutate(values));
+
+  const text = (name: "locationLabel" | "title" | "organization", label: string, mono?: boolean) => (
     <FormField
       control={form.control}
       name={name}
@@ -129,7 +142,7 @@ export function TimelineDialog({ open, onOpenChange, entry, defaultType }: Props
         title="Add / Edit Timeline Entry"
         subtitle="Choose entry type below to configure work or academic details."
         saveLabel="Save Entry"
-        onSave={form.handleSubmit((values) => save.mutate(values))}
+        onSave={submit}
         saving={save.isPending}
         dirty={form.formState.isDirty}
       >
@@ -158,7 +171,50 @@ export function TimelineDialog({ open, onOpenChange, entry, defaultType }: Props
           ) : null}
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {text("period", labels.period, true)}
+            <FormField
+              control={form.control}
+              name="startDate"
+              render={({ field, fieldState }) => (
+                <FormItem className="gap-1">
+                  <FormLabel className={LABEL}>Start date</FormLabel>
+                  <FormControl>
+                    <DatePicker value={field.value} onChange={(v) => field.onChange(v)} placeholder="Pick a start date" invalid={!!fieldState.error} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="endDate"
+              render={({ field, fieldState }) => (
+                <FormItem className="gap-1">
+                  <FormLabel className={LABEL}>End date</FormLabel>
+                  <FormControl>
+                    <DatePicker
+                      value={field.value}
+                      onChange={(v) => field.onChange(v)}
+                      placeholder={field.value === null ? "Present" : "Pick an end date"}
+                      disabled={field.value === null}
+                      invalid={!!fieldState.error}
+                    />
+                  </FormControl>
+                  <label className="flex w-fit cursor-pointer items-center gap-2 pt-1 text-sm">
+                    <Checkbox
+                      checked={field.value === null}
+                      onCheckedChange={(v) => {
+                        field.onChange(v ? null : "");
+                        form.clearErrors("endDate");
+                      }}
+                    />
+                    {labels.ongoing}
+                  </label>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
+          <div className="grid grid-cols-1 gap-4">
             {text("locationLabel", labels.location)}
           </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -188,16 +244,6 @@ export function TimelineDialog({ open, onOpenChange, entry, defaultType }: Props
                   <LinesTextarea rows={3} className="bg-background p-3 text-base" value={field.value ?? []} onChange={field.onChange} />
                 </FormControl>
                 <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="isVisible"
-            render={({ field }) => (
-              <FormItem className="flex items-center justify-between gap-4 rounded-base border-2 border-border bg-background p-3">
-                <FormLabel className={LABEL}>Visible on public site</FormLabel>
-                <Switch className="data-checked:bg-accent-green" checked={!!field.value} onCheckedChange={field.onChange} />
               </FormItem>
             )}
           />

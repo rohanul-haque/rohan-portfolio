@@ -1,6 +1,7 @@
 "use client";
 
-import { BUDGET_LABELS, SUBJECT_LABELS } from "@rohan/shared";
+import { DashboardError } from "@/components/dashboard/dashboard-states";
+import { BUDGET_LABELS, SUBJECT_LABELS } from "@/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Archive, ArrowLeft, ArchiveRestore, Send, Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -103,9 +104,7 @@ export function MessageReader({ id, onBack, onDeleted }: Props) {
     return (
       <div className="flex flex-col gap-4">
         {back}
-        <Alert variant="destructive">
-          <AlertDescription className="text-white">{error instanceof AdminApiError ? error.message : "Could not load this message."}</AlertDescription>
-        </Alert>
+        <DashboardError what="this message" error={error} />
       </div>
     );
   }

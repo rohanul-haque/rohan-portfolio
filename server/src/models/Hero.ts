@@ -9,6 +9,15 @@ const ctaSchema = new Schema(
   { _id: false },
 );
 
+const floatCardSchema = new Schema(
+  {
+    icon: { type: String, default: "" },
+    text: { type: String, required: true },
+    visible: { type: Boolean, default: true },
+  },
+  { _id: false },
+);
+
 const heroSchema = new Schema(
   {
     key: { type: String, default: "global", unique: true, immutable: true },
@@ -20,7 +29,8 @@ const heroSchema = new Schema(
     primaryCta: { type: ctaSchema, required: true },
     secondaryCta: { type: ctaSchema, required: true },
     image: { type: mediaRefSchema, default: null },
-    techMarquee: { type: [String], default: [] },
+    // Missing on older documents; the public site then falls back to the cards it used to derive.
+    floatCards: { type: [floatCardSchema], default: undefined },
   },
   { timestamps: true },
 );

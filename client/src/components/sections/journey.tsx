@@ -1,3 +1,4 @@
+import { SectionComingSoon, SectionEmpty } from "@/components/site/section-notice";
 import { cn } from "@/lib/utils";
 import { TimelineCard } from "@/components/sections/timeline-card";
 import { StickerBadge } from "@/components/site/sticker-badge";
@@ -8,10 +9,9 @@ const COLUMNS = [
   { key: "education", title: "Education" },
 ] as const;
 
-/** Experience then Education, each a vertical timeline. `null` or no entries renders nothing. */
+/** Experience then Education, each a vertical timeline. `null` (switched off) renders nothing; an empty column shows "No experience found" / "No education found". */
 export function Journey({ timeline, className }: { timeline: Timeline | null; className?: string }) {
-  const columns = timeline ? COLUMNS.filter((c) => timeline[c.key].length > 0) : [];
-  if (!timeline || columns.length === 0) return null;
+  if (!timeline) return <SectionComingSoon id="journey" title="Experience &amp; Education" />;
 
   return (
     <section id="journey" aria-labelledby="journey-title" className={cn("py-16 md:py-24", className)}>
@@ -26,16 +26,20 @@ export function Journey({ timeline, className }: { timeline: Timeline | null; cl
         </div>
 
         <div className="flex flex-col gap-8">
-          {columns.map(({ key, title }) => (
+          {COLUMNS.map(({ key, title }) => (
             <div key={key}>
               <h3 className="mb-4 border-b-2 border-border pb-1 font-heading text-[22px]/7">{title}</h3>
-              <ul className="flex flex-col gap-6 border-l-4 border-border pl-4 md:pl-6">
-                {timeline[key].map((entry, i) => (
-                  <li key={`${entry.title}-${entry.period}`}>
-                    <TimelineCard entry={entry} current={i === 0} />
-                  </li>
-                ))}
-              </ul>
+              {timeline[key].length === 0 ? (
+                <SectionEmpty what={key} />
+              ) : (
+                <ul className="flex flex-col gap-6 border-l-4 border-border pl-4 md:pl-6">
+                  {timeline[key].map((entry, i) => (
+                    <li key={`${entry.title}-${entry.period}`}>
+                      <TimelineCard entry={entry} current={i === 0} />
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
         </div>

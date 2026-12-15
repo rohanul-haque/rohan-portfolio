@@ -6,7 +6,11 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vites
 const revalidate = vi.hoisted(() => vi.fn());
 const destroyMedia = vi.hoisted(() => vi.fn());
 vi.mock("@/services/revalidate.service", () => ({ revalidate }));
-vi.mock("@/services/media.service", () => ({ destroyMedia, uploadMedia: vi.fn() }));
+const uploadRemoteImage = vi.hoisted(() => vi.fn());
+const fetchVideoMeta = vi.hoisted(() => vi.fn());
+vi.mock("@/services/media.service", () => ({ destroyMedia, uploadMedia: vi.fn(), uploadRemoteImage }));
+// The real lookup reads the platform's website; tests decide what it "finds".
+vi.mock("@/services/videoMeta.service", async (orig) => ({ ...(await orig<typeof import("@/services/videoMeta.service")>()), fetchVideoMeta }));
 
 import { app } from "@/app";
 import { Video } from "@/models/Video";
@@ -45,6 +49,9 @@ beforeEach(async () => {
   await Video.deleteMany({});
   revalidate.mockClear();
   destroyMedia.mockClear();
+  uploadRemoteImage.mockReset();
+  fetchVideoMeta.mockReset();
+  fetchVideoMeta.mockResolvedValue({});
 });
 
 describe("admin videos", () => {
@@ -84,11 +91,11 @@ describe("admin videos", () => {
     expect(res.body.data.thumbnailUrl).toBeNull();
   });
 
-  it("validates input (title, url scheme, duration, category)", async () => {
+  it("validates input (title, url scheme, duration, category length)", async () => {
     expect((await admin("post").send({ title: "ab", url: YT })).status).toBe(400);
     expect((await admin("post").send(body("Bad Url Here", { url: "javascript:alert(1)" }))).status).toBe(400);
     expect((await admin("post").send(body("Bad Duration", { duration: "1:2" }))).status).toBe(400);
-    expect((await admin("post").send(body("Bad Category", { category: "nope" }))).status).toBe(400);
+    expect((await admin("post").send(body("Bad Category", { category: "x".repeat(31) }))).status).toBe(400);
     for (const d of ["14:22", "1:14:22", "0:09"]) expect((await admin("post").send(body("Good Duration", { duration: d }))).status).toBe(201);
   });
 
@@ -160,5 +167,68 @@ describe("public videos", () => {
     await publish("Second Feat", { featured: true, featuredOrder: 2 });
     await publish("First Feat", { featured: true, featuredOrder: 1 });
     expect(titles(await pub("?featured=true"))).toEqual(["First Feat", "Second Feat"]);
+  });
+});
+
+describe("details read from the link", () => {
+  it("POST /metadata returns what the link tells us, plus the detected platform", async () => {
+    fetchVideoMeta.mockResolvedValue({ title: "From the page", duration: "12:40", views: 1500, thumbnailUrl: "https://i.ytimg.com/vi/abc123def45/hqdefault.jpg" });
+    const res = await admin("post", "/metadata").send({ url: YT });
+    expect(res.status).toBe(200);
+    expect(res.body.data).toMatchObject({ platform: "youtube", title: "From the page", duration: "12:40", views: 1500 });
+    expect((await admin("post", "/metadata").send({ url: "nope" })).status).toBe(400);
+    expect((await request(app).post("/api/v1/admin/videos/metadata").send({ url: YT })).status).toBe(401);
+  });
+
+  it("create fills duration and views from the link when they are not typed", async () => {
+    fetchVideoMeta.mockResolvedValue({ duration: "9:05", views: 4200 });
+    const res = await admin("post").send(body("Auto numbers", { status: "published" }));
+    expect(res.status).toBe(201);
+    expect(res.body.data).toMatchObject({ duration: "9:05", views: 4200 });
+  });
+
+  it("a Facebook-style picture is copied into our storage and used as the thumbnail", async () => {
+    fetchVideoMeta.mockResolvedValue({ thumbnailUrl: "https://scontent.example/x.jpg" });
+    uploadRemoteImage.mockResolvedValue(img("copied"));
+    const res = await admin("post").send({ title: "FB clip", url: "https://www.facebook.com/watch/?v=123456789" });
+    expect(uploadRemoteImage).toHaveBeenCalledWith("https://scontent.example/x.jpg", "videos");
+    expect(res.body.data.thumbnail).toMatchObject({ publicId: "copied" });
+  });
+
+  it("YouTube keeps its own thumbnail (nothing is uploaded) and a failed lookup does not block saving", async () => {
+    fetchVideoMeta.mockRejectedValue(new Error("network down"));
+    const res = await admin("post").send(body("Offline"));
+    expect(res.status).toBe(201); // saving never depends on the lookup working
+    fetchVideoMeta.mockResolvedValue({ thumbnailUrl: "https://i.ytimg.com/vi/abc123def45/hqdefault.jpg" });
+    const ok = await admin("post").send(body("Online"));
+    expect(ok.status).toBe(201);
+    expect(uploadRemoteImage).not.toHaveBeenCalled();
+  });
+
+  it("changing the link re-reads the numbers; keeping it does not look anything up again", async () => {
+    fetchVideoMeta.mockResolvedValue({ duration: "1:00", views: 10 });
+    const v = await create("Switch link");
+    fetchVideoMeta.mockClear();
+    fetchVideoMeta.mockResolvedValue({ duration: "2:00", views: 99 });
+    await admin("put", `/${v._id}`).send({ title: "Switch link renamed" });
+    expect(fetchVideoMeta).not.toHaveBeenCalled();
+    const changed = await admin("put", `/${v._id}`).send({ url: "https://youtu.be/zzz123def45" });
+    expect(changed.body.data).toMatchObject({ duration: "2:00", views: 99 });
+  });
+
+  it("POST /refresh re-reads views for every video", async () => {
+    fetchVideoMeta.mockResolvedValue({ views: 5 });
+    await create("One");
+    await create("Two");
+    fetchVideoMeta.mockResolvedValue({ views: 777 });
+    const res = await admin("post", "/refresh");
+    expect(res.body.data).toEqual({ checked: 2, updated: 2 });
+    expect((await Video.find({}).lean()).map((v) => v.views)).toEqual([777, 777]);
+  });
+
+  it("category is free text now", async () => {
+    const res = await admin("post").send(body("Custom category", { category: "My own topic" }));
+    expect(res.status).toBe(201);
+    expect(res.body.data.category).toBe("My own topic");
   });
 });

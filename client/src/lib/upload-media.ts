@@ -1,4 +1,4 @@
-import type { MediaRef, UPLOAD_FOLDERS } from "@rohan/shared";
+import type { MediaRef, UPLOAD_FOLDERS } from "@/shared";
 import { AdminApiError } from "@/lib/admin-api";
 import { publicEnv } from "@/lib/env";
 

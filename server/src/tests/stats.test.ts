@@ -8,6 +8,7 @@ vi.mock("@/services/media.service", () => ({ destroyMedia: vi.fn(), uploadMedia:
 
 import { app } from "@/app";
 import { ContactMessage } from "@/models/ContactMessage";
+import { Marquee } from "@/models/Marquee";
 import { Post } from "@/models/Post";
 import { Project } from "@/models/Project";
 import { SiteSettings } from "@/models/SiteSettings";
@@ -49,12 +50,13 @@ beforeEach(async () => {
 });
 
 const NOW = new Date("2026-12-14T08:00:00Z"); // 14 Dec, Dhaka
+/** `publishedAt` doubles as the creation date: the chart counts by `createdAt`, so the helpers set both. */
 const project = (slug: string, publishedAt: Date | undefined, status: "draft" | "published" = "published") =>
-  Project.create({ title: slug, slug, category: "fullstack", summary: "s", status, publishedAt, techStack: [] });
+  Project.create({ title: slug, slug, category: "fullstack", summary: "s", status, publishedAt, createdAt: publishedAt, techStack: [] });
 const post = (slug: string, publishedAt: Date | undefined, status: "draft" | "published" = "published") =>
-  Post.create({ title: slug, slug, excerpt: "e", contentHtml: "<p>x</p>", contentText: "x", status, publishedAt });
+  Post.create({ title: slug, slug, excerpt: "e", contentHtml: "<p>x</p>", contentText: "x", status, publishedAt, createdAt: publishedAt });
 const video = (n: string, publishedAt: Date | undefined, views = 0, status: "draft" | "published" = "published") =>
-  Video.create({ title: n, url: "https://youtu.be/abc123def45", platform: "youtube", status, publishedAt, views });
+  Video.create({ title: n, url: "https://youtu.be/abc123def45", platform: "youtube", status, publishedAt, createdAt: publishedAt, views });
 
 describe("auth", () => {
   it("requires a login", async () => {
@@ -74,7 +76,7 @@ describe("summary", () => {
       team: { total: 0, active: 0 },
       messages: { unread: 0 },
       timeline: { experience: 0, education: 0 },
-      sections: { visible: 9, total: 9 },
+      sections: { visible: 11, total: 11, flags: { marquee: true } },
       recentMessages: [],
     });
   });
@@ -116,7 +118,20 @@ describe("summary", () => {
     await SiteSettings.updateOne({ key: "global" }, { $set: { "sections.blog": false, "sections.videos": false } });
     const { body } = await get("/summary");
     expect(body.data.recentMessages).toHaveLength(5);
-    expect(body.data.sections).toMatchObject({ visible: 7, total: 9, flags: { blog: false, videos: false, hero: true } });
+    expect(body.data.sections).toMatchObject({ visible: 9, total: 11, flags: { blog: false, videos: false, hero: true, marquee: true } });
+  });
+});
+
+describe("summary: marquee", () => {
+  it("counts as a live section only while it is on and has words", async () => {
+    await get("/summary"); // creates the marquee singleton with its default words
+    expect((await get("/summary")).body.data.sections.flags.marquee).toBe(true);
+    await Marquee.updateOne({ key: "global" }, { $set: { isVisible: false } });
+    const off = (await get("/summary")).body.data.sections;
+    expect(off.flags.marquee).toBe(false);
+    expect(off.visible).toBe(Object.values(off.flags).filter(Boolean).length); // the headline count follows the flags
+    await Marquee.updateOne({ key: "global" }, { $set: { isVisible: true, items: [] } });
+    expect((await get("/summary")).body.data.sections.flags.marquee).toBe(false);
   });
 });
 
@@ -127,7 +142,7 @@ describe("content-per-month", () => {
     expect(rows.every((r) => r.posts === 0 && r.videos === 0 && r.projects === 0)).toBe(true);
   });
 
-  it("groups published items by Dhaka month and ignores drafts and older months", async () => {
+  it("groups published items by the month they were added (Dhaka) and ignores drafts and older months", async () => {
     await post("a", new Date("2026-12-01T10:00:00Z"));
     await post("b", new Date("2026-12-10T10:00:00Z"));
     await post("c", new Date("2026-10-05T10:00:00Z"));
@@ -139,6 +154,15 @@ describe("content-per-month", () => {
     expect(rows["2026-12"]).toEqual({ month: "2026-12", posts: 2, videos: 0, projects: 1 });
     expect(rows["2026-11"]).toEqual({ month: "2026-11", posts: 0, videos: 1, projects: 0 });
     expect(rows["2026-10"]!.posts).toBe(1);
+  });
+
+  it("counts a back-dated post in the month it was added, not the month it claims", async () => {
+    await Post.create({
+      title: "back", slug: "back", excerpt: "e", contentHtml: "<p>x</p>", contentText: "x", status: "published",
+      publishedAt: new Date("2025-11-27T00:00:00Z"), createdAt: new Date("2026-12-14T10:00:00Z"),
+    });
+    const rows = Object.fromEntries((await contentPerMonth({ months: 6 }, NOW)).map((r) => [r.month, r]));
+    expect(rows["2026-12"]!.posts).toBe(1);
   });
 
   it("uses Dhaka time at month boundaries", async () => {

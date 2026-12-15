@@ -1,7 +1,7 @@
 import { validate } from "@/middleware/validate";
 import { getHero, updateHero } from "@/services/hero.service";
 import { ok } from "@/utils/response";
-import { heroUpdateSchema, type HeroUpdateInput } from "@rohan/shared";
+import { heroUpdateSchema, type HeroUpdateInput } from "@/shared";
 import { Router } from "express";
 
 export const heroRouter = Router();

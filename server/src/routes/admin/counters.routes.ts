@@ -5,7 +5,7 @@ import {
   counterUpdateSchema,
   idParams,
   reorderSchema,
-} from "@rohan/shared";
+} from "@/shared";
 import { Router } from "express";
 
 export const countersRouter = Router();

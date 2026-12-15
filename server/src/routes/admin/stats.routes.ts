@@ -1,4 +1,4 @@
-import { contentPerMonthQuery } from "@rohan/shared";
+import { contentPerMonthQuery } from "@/shared";
 import { Router } from "express";
 import * as controller from "@/controllers/stats.controller";
 import { validate } from "@/middleware/validate";

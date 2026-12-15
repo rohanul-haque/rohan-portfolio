@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { idParams, reorderSchema, timelineCreateSchema, timelineUpdateSchema } from "@rohan/shared";
+import { idParams, reorderSchema, timelineCreateSchema, timelineUpdateSchema } from "@/shared";
 import * as controller from "@/controllers/timeline.controller";
 import { validate } from "@/middleware/validate";
 

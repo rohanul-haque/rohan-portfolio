@@ -27,14 +27,12 @@ const siteSettingsSchema = new Schema(
     availableForWork: { type: Boolean, default: true },
     socials: {
       facebook: String,
-      instagram: String,
       linkedin: String,
       github: String,
-      youtube: String,
-      x: String,
     },
     sections: {
       hero: flag,
+      stats: flag,
       about: flag,
       skills: flag,
       journey: flag,
@@ -52,6 +50,7 @@ const siteSettingsSchema = new Schema(
       responseSla: { type: String, required: true },
       availabilityLabel: { type: String, required: true },
       bookingUrl: String,
+      mapUrl: String,
     },
   },
   { timestamps: true, minimize: false },

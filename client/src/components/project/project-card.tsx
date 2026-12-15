@@ -1,14 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import type { ProjectCard as ProjectCardData } from "@/types/api";
 
-/** Project tile: cover (or first-letter fallback), title link, summary, up to 3 tech badges and Live / GitHub buttons. */
-export function ProjectCard({ project }: { project: ProjectCardData }) {
-  const { title, slug, summary, techStack, coverImage, liveUrl, repoUrl, featured } = project;
+/** Project tile: cover (or first-letter fallback), title, summary, up to 3 tech badges and Live / GitHub buttons. */
+export function ProjectCard({ project, as: Heading = "h3", priority = false }: { project: ProjectCardData; as?: "h2" | "h3"; priority?: boolean }) {
+  const { title, summary, techStack, coverImage, liveUrl, repoUrl, featured } = project;
 
   return (
     <Card className="relative h-full justify-between gap-4 bg-background p-4 [--card-spacing:--spacing(4)]">
@@ -25,6 +24,7 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
               src={coverImage.url}
               alt={coverImage.alt || `${title} screenshot`}
               fill
+              priority={priority}
               sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw"
               className="object-cover"
             />
@@ -34,11 +34,9 @@ export function ProjectCard({ project }: { project: ProjectCardData }) {
             </span>
           )}
         </div>
-        <h3 className="truncate font-heading text-[22px]/7" title={title}>
-          <Link href={`/projects/${slug}`} className="rounded-base hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
-            {title}
-          </Link>
-        </h3>
+        <Heading className="truncate font-heading text-[22px]/7" title={title}>
+          {title}
+        </Heading>
         <p className="line-clamp-2 text-muted-foreground">{summary}</p>
         {techStack.length > 0 ? (
           <ul className="flex flex-wrap gap-2" aria-label="Tech stack">

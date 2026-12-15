@@ -82,7 +82,7 @@ export function AppSidebar() {
                       isActive={active}
                       render={<Link href={item.href} aria-current={active ? "page" : undefined} />}
                       onClick={() => setOpenMobile(false)}
-                      className="data-active:shadow-shadow"
+                      className="h-10 gap-2.5 px-3 data-active:shadow-shadow data-active:hover:bg-main data-active:hover:text-main-foreground data-active:hover:outline-border"
                     >
                       <item.icon aria-hidden="true" />
                       <span>{item.title}</span>

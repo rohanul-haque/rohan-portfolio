@@ -1,5 +1,7 @@
 "use client";
 
+import { DashboardPagination, usePageParam } from "@/components/dashboard/dashboard-pagination";
+import { DashboardEmpty, DashboardError } from "@/components/dashboard/dashboard-states";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, Eye, NotebookPen, Pencil, Pin } from "lucide-react";
 import Image from "next/image";
@@ -7,21 +9,19 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback } from "react";
 import { PostDialog } from "@/components/dashboard/blog/post-dialog";
-import { POSTS_PAGE_SIZE, POSTS_QUERY_KEY, SOURCE_LABELS, type AdminPost, type AdminPostsMeta, type AdminPostsPage } from "@/components/dashboard/blog/types";
-import { SearchInput } from "@/components/dashboard/search-input";
+import { POSTS_PAGE_SIZE, POSTS_QUERY_KEY, type AdminPost, type AdminPostsMeta, type AdminPostsPage } from "@/components/dashboard/blog/types";
+import { SearchInput } from "@/components/common/search-input";
 import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
 import { StatusTabs } from "@/components/dashboard/status-tabs";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
-import { adminApi, adminApiWithMeta, AdminApiError } from "@/lib/admin-api";
+import { adminApi, adminApiWithMeta } from "@/lib/admin-api";
 import { cn } from "@/lib/utils";
 
 const CHIP = "rounded-base border border-border px-2 py-0.5 text-xs font-bold text-main-foreground";
 const TH = "h-auto px-3 py-2.5 text-xs font-bold uppercase text-main-foreground";
-const SOURCE_COLORS = { original: "bg-accent-yellow", linkedin: "bg-main", facebook: "bg-accent-pink" } as const;
 
 const TAB_ITEMS = [
   { value: "all", label: "All" },
@@ -37,11 +37,12 @@ export function PostsTable() {
   const queryClient = useQueryClient();
   const status = searchParams.get("status") ?? "all";
   const q = searchParams.get("q") ?? "";
+  const page = usePageParam();
 
   const { data, error, isPending } = useQuery({
-    queryKey: [...POSTS_QUERY_KEY, status, q],
+    queryKey: [...POSTS_QUERY_KEY, status, q, page],
     queryFn: () => {
-      const params = new URLSearchParams({ status, limit: String(POSTS_PAGE_SIZE) });
+      const params = new URLSearchParams({ status, page: String(page), limit: String(POSTS_PAGE_SIZE) });
       if (q) params.set("q", q);
       return adminApiWithMeta<AdminPost[], AdminPostsMeta>(`/posts?${params.toString()}`).then(({ data: items, meta }): AdminPostsPage => ({ items, meta }));
     },
@@ -114,15 +115,14 @@ export function PostsTable() {
       </div>
 
       {error && !data ? (
-        <Alert variant="destructive">
-          <AlertDescription className="text-white">{error instanceof AdminApiError ? error.message : "Could not load posts."}</AlertDescription>
-        </Alert>
+        <DashboardError what="posts" error={error} />
       ) : isPending ? (
         <Skeleton className="h-72 w-full" aria-busy="true" />
       ) : items.length === 0 ? (
-        <p className="rounded-base border-2 border-dashed border-border bg-secondary-background p-10 text-center text-sm font-bold text-muted-foreground">
-          {q || status !== "all" ? "No posts match this filter." : "No posts yet. Use “Write New Post” to publish the first one."}
-        </p>
+        <DashboardEmpty
+          title={q || status !== "all" ? "No posts match this filter" : "No posts yet"}
+          description={q || status !== "all" ? "Try a different search or tab." : "Use “Write New Post” to publish the first one."}
+        />
       ) : (
         <div className="overflow-x-auto rounded-base border-2 border-border bg-secondary-background shadow-shadow">
           <Table className="min-w-190">
@@ -154,7 +154,6 @@ export function PostsTable() {
                     </TableCell>
                     <TableCell className="px-3 py-3 whitespace-nowrap">
                       <div className="flex items-center gap-1">
-                        <span className={cn(CHIP, SOURCE_COLORS[post.source])}>{SOURCE_LABELS[post.source]}</span>
                         <span className="font-mono text-xs text-muted-foreground">{post.readingTime} min read</span>
                       </div>
                     </TableCell>
@@ -204,7 +203,7 @@ export function PostsTable() {
           </Table>
         </div>
       )}
-      {data && data.meta.total > POSTS_PAGE_SIZE ? <p className="text-sm text-muted-foreground">Showing the first {POSTS_PAGE_SIZE} of {data.meta.total} posts.</p> : null}
+      <DashboardPagination meta={data?.meta} noun="posts" />
 
       <PostDialog target={dialogTarget} onClose={closeDialog} />
     </div>

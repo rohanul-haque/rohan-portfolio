@@ -1,6 +1,6 @@
 "use client";
 
-import { type SettingsFormInput } from "@rohan/shared";
+import { type SettingsFormInput } from "@/shared";
 import Image from "next/image";
 import { useFormContext, useWatch } from "react-hook-form";
 import { ImageUploader } from "@/components/dashboard/image-uploader";

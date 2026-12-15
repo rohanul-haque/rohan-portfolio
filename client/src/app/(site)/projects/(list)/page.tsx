@@ -1,4 +1,5 @@
-import { PROJECT_CATEGORIES } from "@rohan/shared";
+import { ComingSoon } from "@/components/site/section-notice";
+import { PROJECT_CATEGORIES } from "@/shared";
 import { SearchX } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -9,8 +10,8 @@ import { ListToolbar } from "@/components/site/list-toolbar";
 import { PageHeader } from "@/components/site/page-header";
 import { Button } from "@/components/ui/button";
 import { getProjects, getSettings } from "@/lib/api";
-import { firstParam, listHref, pageParam } from "@/lib/list-url";
-import { DEFAULT_OG_IMAGE, absoluteUrl } from "@/lib/seo";
+import { firstParam, pageParam } from "@/lib/list-url";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import ProjectsLoading from "./loading";
 
@@ -42,16 +43,16 @@ function readFilters(sp: Record<string, string | string[] | undefined>) {
   };
 }
 
-export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const { page } = readFilters(await searchParams);
+/** Static on purpose (see the blog list): filtered URLs are marked noindex by `proxy.ts`. */
+export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const canonical = listHref("/projects", { page }, { page: 1 });
-  return {
+  return buildPageMetadata({
+    settings,
     title: "Projects",
-    description: `${SUBTITLE} Case studies by ${settings.siteName}.`,
-    alternates: { canonical },
-    openGraph: { title: `Projects | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical), images: [DEFAULT_OG_IMAGE] },
-  };
+    description: `${SUBTITLE} Projects by ${settings.siteName}.`,
+    path: "/projects",
+    noindex: settings.sections.projects === false,
+  });
 }
 
 async function ProjectsList({ searchParams }: { searchParams: SearchParams }) {
@@ -59,12 +60,13 @@ async function ProjectsList({ searchParams }: { searchParams: SearchParams }) {
   const query = new URLSearchParams({ sort: filters.sort, page: String(filters.page), limit: String(PAGE_SIZE) });
   if (filters.q) query.set("q", filters.q);
   if (filters.category) query.set("category", filters.category);
-  const { items, meta } = await getProjects(query.toString());
+  const [{ items, meta }, settings] = await Promise.all([getProjects(query.toString()), getSettings()]);
+  if (settings.sections.projects === false) return <ComingSoon page="Projects" />;
   const filtered = Boolean(filters.q || filters.category || filters.page > 1);
 
   return (
     <>
-      <PageHeader title="Projects" subtitle={SUBTITLE} count={`${meta.total} ${meta.total === 1 ? "project" : "projects"}`} />
+      <PageHeader title="Projects" breadcrumb={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
       <section className="py-16 md:py-24">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-4 md:px-6">
           <ListToolbar
@@ -82,8 +84,8 @@ async function ProjectsList({ searchParams }: { searchParams: SearchParams }) {
           {items.length === 0 ? (
             <EmptyState
               icon={SearchX}
-              title={filtered ? "No projects match this filter" : "No projects yet"}
-              description={filtered ? "Try clearing your search or switching back to All." : "Case studies will show up here once they are published."}
+              title={filtered ? "No projects match this filter" : "No projects found"}
+              description={filtered ? "Try clearing your search or switching back to All." : "Nothing has been added here yet. Please check back soon."}
               action={
                 filtered ? (
                   <Button nativeButton={false} render={<Link href="/projects" />}>
@@ -94,9 +96,9 @@ async function ProjectsList({ searchParams }: { searchParams: SearchParams }) {
             />
           ) : (
             <ul className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {items.map((project) => (
+              {items.map((project, index) => (
                 <li key={project.slug} className="min-w-0">
-                  <ProjectCard project={project} />
+                  <ProjectCard project={project} as="h2" priority={index === 0} />
                 </li>
               ))}
             </ul>

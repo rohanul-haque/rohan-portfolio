@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardEmpty } from "@/components/dashboard/dashboard-states";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -118,7 +119,7 @@ export function TimelineListCard({ type, entries, onReorder, onEdit, onDelete }:
       </div>
 
       {entries.length === 0 ? (
-        <p className="rounded-base border-2 border-dashed border-border bg-background p-6 text-center text-sm font-bold text-muted-foreground">{copy.empty}</p>
+        <DashboardEmpty title={copy.empty} description="Use “Add” above to create the first one." />
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={entries.map((e) => e._id)} strategy={verticalListSortingStrategy}>

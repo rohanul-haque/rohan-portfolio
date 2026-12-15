@@ -1,4 +1,4 @@
-import { POST_LANGUAGES } from "@rohan/shared";
+import { POST_LANGUAGES } from "@/shared";
 
 export type PostLanguage = (typeof POST_LANGUAGES)[number];
 

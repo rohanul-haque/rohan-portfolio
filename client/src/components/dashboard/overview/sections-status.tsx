@@ -6,10 +6,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 /** Each public section → the label and the editor that controls it. */
-const SECTIONS: { key: SectionKey; label: string; href: string }[] = [
-  { key: "hero", label: "Hero", href: "/dashboard/hero-about" },
-  { key: "about", label: "About", href: "/dashboard/hero-about" },
-  { key: "skills", label: "Skills", href: "/dashboard/hero-about" },
+const SECTIONS: { key: SectionKey | "marquee"; label: string; href: string }[] = [
+  { key: "hero", label: "Hero", href: "/dashboard/hero" },
+  { key: "marquee", label: "Marquee", href: "/dashboard/marquee" },
+  { key: "stats", label: "Stats", href: "/dashboard/stats" },
+  { key: "about", label: "About", href: "/dashboard/about" },
+  { key: "skills", label: "Skills", href: "/dashboard/skills" },
   { key: "journey", label: "Experience & Education", href: "/dashboard/experience" },
   { key: "projects", label: "Projects", href: "/dashboard/projects" },
   { key: "team", label: "Core Team", href: "/dashboard/team" },

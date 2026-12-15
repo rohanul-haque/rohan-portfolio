@@ -5,7 +5,7 @@ import {
   projectCreateSchema,
   projectUpdateSchema,
   reorderSchema,
-} from "@rohan/shared";
+} from "@/shared";
 import * as controller from "@/controllers/project.controller";
 import { validate } from "@/middleware/validate";
 

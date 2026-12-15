@@ -1,4 +1,4 @@
-import { MESSAGE_BUDGETS, MESSAGE_STATUS, MESSAGE_SUBJECTS } from "@rohan/shared";
+import { MESSAGE_BUDGETS, MESSAGE_STATUS, MESSAGE_SUBJECTS } from "@/shared";
 import { model, Schema, type InferSchemaType } from "mongoose";
 
 const contactMessageSchema = new Schema(
@@ -11,7 +11,15 @@ const contactMessageSchema = new Schema(
     status: { type: String, enum: MESSAGE_STATUS, default: "unread" },
     readAt: Date,
     replies: {
-      type: [new Schema({ body: { type: String, required: true }, sentAt: { type: Date, default: Date.now } }, { _id: false })],
+      type: [
+        new Schema(
+          {
+            body: { type: String, required: true },
+            sentAt: { type: Date, default: Date.now },
+          },
+          { _id: false },
+        ),
+      ],
       default: [],
     },
     meta: {

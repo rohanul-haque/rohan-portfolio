@@ -129,7 +129,7 @@ describe("admin settings", () => {
     expect(res.status).toBe(200);
     expect(res.body.data.blog).toBe(false);
     expect(res.body.data.hero).toBe(true);
-    expect(Object.keys(res.body.data)).toHaveLength(9);
+    expect(Object.keys(res.body.data)).toHaveLength(10);
     expect(revalidate).toHaveBeenCalledWith(["settings", "home"]);
   });
 
@@ -144,6 +144,7 @@ describe("admin settings", () => {
       responseSla: "Replies within 24 hours",
       availabilityLabel: "Available",
       bookingUrl: "https://cal.com/x",
+      mapUrl: "https://www.google.com/maps/@25.738937,88.831445,85m/data=!3m1!1e3",
     });
     expect(ok.status).toBe(200);
     expect(ok.body.data.email).toBe("me@example.com");
@@ -151,6 +152,23 @@ describe("admin settings", () => {
 
     const bad = await authed("put", "/contact").send({ email: "nope", location: "", responseSla: "", availabilityLabel: "" });
     expect(bad.status).toBe(400);
+  });
+
+  it("PUT contact changes only the fields sent", async () => {
+    const before = (await authed("get", "")).body.data.contact;
+    const res = await authed("put", "/contact").send({ location: "Rangpur, Bangladesh", mapUrl: "https://www.google.com/maps/@25.7,88.8,85m" });
+    expect(res.status).toBe(200);
+    expect(res.body.data).toMatchObject({ location: "Rangpur, Bangladesh", email: before.email, responseSla: before.responseSla, availabilityLabel: before.availabilityLabel });
+    expect((await authed("put", "/contact").send({ location: "" })).status).toBe(400);
+  });
+
+  it("only Facebook, LinkedIn and GitHub are kept as social links", async () => {
+    const res = await authed("put", "").send({
+      ...validUpdate,
+      socials: { facebook: "https://facebook.com/me", linkedin: "https://linkedin.com/in/me", github: "https://github.com/me", youtube: "https://youtube.com/@me", x: "https://x.com/me" },
+    });
+    expect(res.status).toBe(200);
+    expect(Object.keys(res.body.data.socials).sort()).toEqual(["facebook", "github", "linkedin"]);
   });
 
   it("POST reset restores defaults and cleans up media", async () => {

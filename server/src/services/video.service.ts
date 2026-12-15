@@ -5,10 +5,11 @@ import {
   type VideoCreateInput,
   type VideoPublicQuery,
   type VideoUpdateInput,
-} from "@rohan/shared";
+} from "@/shared";
 import { trusted, type QueryFilter } from "mongoose";
 import { Video, type VideoDoc } from "@/models/Video";
-import { destroyMedia } from "@/services/media.service";
+import { destroyMedia, uploadRemoteImage } from "@/services/media.service";
+import { fetchVideoMeta, type VideoMeta } from "@/services/videoMeta.service";
 import { revalidate } from "@/services/revalidate.service";
 import { ApiError } from "@/utils/apiError";
 import { paginate } from "@/utils/paginate";
@@ -26,6 +27,23 @@ function derive(url: string) {
     parsed: p,
     fields: { platform: p.platform, externalId: p.externalId ?? null, embedUrl: p.embedUrl ?? null, thumbnailUrl: p.thumbnailUrl ?? null },
   };
+}
+
+/**
+ * Fills what the owner no longer types from the link itself: length, views and a picture. Non-YouTube pictures are
+ * copied into our storage (their own links expire and cannot be shown by the site). Never throws.
+ */
+async function fromLink(url: string, hasThumbnail: boolean) {
+  const meta: VideoMeta = await fetchVideoMeta(url).catch(() => ({}));
+  const out: { duration?: string; views?: number; thumbnail?: Awaited<ReturnType<typeof uploadRemoteImage>> } = {};
+  if (meta.duration) out.duration = meta.duration;
+  if (meta.views !== undefined) out.views = meta.views;
+  const parsed = parseVideoUrl(url);
+  if (!hasThumbnail && !parsed.thumbnailUrl && meta.thumbnailUrl) {
+    const copy = await uploadRemoteImage(meta.thumbnailUrl, "videos");
+    if (copy) out.thumbnail = copy;
+  }
+  return { meta, ...out };
 }
 
 async function nextFeaturedOrder() {
@@ -66,9 +84,13 @@ export async function listAdmin(query: VideoAdminQuery) {
 export async function createVideo(input: VideoCreateInput) {
   const { parsed, fields } = derive(input.url);
   const featuredOrder = input.featured && input.featuredOrder === undefined ? await nextFeaturedOrder() : input.featuredOrder;
+  const found = await fromLink(input.url, !!input.thumbnail);
   const doc = await Video.create({
     ...input,
     ...fields,
+    duration: input.duration || found.duration,
+    views: found.views ?? input.views,
+    thumbnail: input.thumbnail ?? found.thumbnail ?? null,
     isReel: input.isReel ?? parsed.isReel ?? false,
     featuredOrder,
     publishedAt: input.status === "published" ? (input.publishedAt ?? new Date()) : input.publishedAt,
@@ -86,6 +108,13 @@ export async function updateVideo(id: string, input: VideoUpdateInput) {
     const { parsed, fields } = derive(input.url);
     Object.assign(set, fields);
     if (input.isReel === undefined && parsed.isReel) set.isReel = true;
+    if (input.url !== before.url) {
+      // A different link: everything read from the old one is stale.
+      const found = await fromLink(input.url, !!input.thumbnail);
+      set.duration = input.duration || found.duration || "";
+      set.views = found.views ?? input.views ?? 0;
+      if (input.thumbnail === undefined) set.thumbnail = found.thumbnail ?? null;
+    }
   }
   if (input.featured && input.featuredOrder === undefined && before.featuredOrder == null) {
     set.featuredOrder = await nextFeaturedOrder();
@@ -101,6 +130,32 @@ export async function updateVideo(id: string, input: VideoUpdateInput) {
   }
   void revalidate(TAGS);
   return after;
+}
+
+/**
+ * Re-reads views and length from the platform for one video, or for all of them (slowly, a few at a time).
+ * Returns how many videos had their numbers refreshed.
+ */
+export async function refreshStats(id?: string): Promise<{ checked: number; updated: number }> {
+  const videos = await Video.find(id ? { _id: id } : {}).select("url views duration thumbnail platform").lean();
+  if (id && videos.length === 0) throw notFound();
+  let updated = 0;
+  const queue = [...videos];
+  const worker = async () => {
+    for (let v = queue.shift(); v; v = queue.shift()) {
+      const meta = await fetchVideoMeta(v.url);
+      const set: Record<string, unknown> = {};
+      if (meta.views !== undefined && meta.views !== v.views) set.views = meta.views;
+      if (meta.duration && meta.duration !== v.duration) set.duration = meta.duration;
+      if (Object.keys(set).length > 0) {
+        await Video.updateOne({ _id: v._id }, { $set: set });
+        updated += 1;
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  if (updated > 0) void revalidate(TAGS);
+  return { checked: videos.length, updated };
 }
 
 export async function deleteVideo(id: string) {

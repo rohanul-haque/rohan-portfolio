@@ -1,10 +1,11 @@
+import { SectionComingSoon, SectionEmpty } from "@/components/site/section-notice";
 import { TeamCard } from "@/components/sections/team-card";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import type { TeamMember } from "@/types/api";
 
-/** Core team grid (4 / 2 / 1 columns). `null` or no members renders nothing. */
+/** Core team grid (4 / 2 / 1 columns). `null` (switched off) renders nothing; no members shows "No team members found". */
 export function Team({ team }: { team: TeamMember[] | null }) {
-  if (!team || team.length === 0) return null;
+  if (!team) return <SectionComingSoon id="team" title="Core Team" />;
 
   return (
     <section id="team" aria-labelledby="team-title" className="py-16 md:py-24">
@@ -17,13 +18,17 @@ export function Team({ team }: { team: TeamMember[] | null }) {
             Core Team
           </h2>
         </div>
-        <ul className="grid grid-cols-2 items-stretch gap-4 md:gap-6 lg:grid-cols-4">
-          {team.map((member) => (
-            <li key={`${member.name}-${member.order}`} className="min-w-0">
-              <TeamCard member={member} />
-            </li>
-          ))}
-        </ul>
+        {team.length === 0 ? (
+          <SectionEmpty what="team members" />
+        ) : (
+          <ul className="grid grid-cols-2 items-stretch gap-4 md:gap-6 lg:grid-cols-4">
+            {team.map((member) => (
+              <li key={`${member.name}-${member.order}`} className="min-w-0">
+                <TeamCard member={member} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

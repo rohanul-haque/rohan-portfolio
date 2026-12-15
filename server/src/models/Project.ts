@@ -1,4 +1,4 @@
-import { PROJECT_CATEGORIES } from "@rohan/shared";
+import { PROJECT_CATEGORIES } from "@/shared";
 import { model, Schema, type InferSchemaType } from "mongoose";
 import { mediaRefSchema, seoFieldsSchema } from "@/models/_shared";
 

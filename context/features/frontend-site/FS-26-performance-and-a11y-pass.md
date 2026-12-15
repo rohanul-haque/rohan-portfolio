@@ -13,9 +13,9 @@ Hit Lighthouse targets on every public page.
 Targets (mobile): Performance ≥ 90, SEO = 100, Accessibility ≥ 95, Best Practices ≥ 95. Check: images `sizes` + Cloudinary `f_auto,q_auto`; only listed client islands are client components; fonts subset; heading order; `aria-label`s; contrast of muted text; focus visible; reduced motion; no CLS from images.
 
 ## Tasks
-- [ ] **1.** Run Lighthouse on all public routes; record scores in progress-tracker notes.
-- [ ] **2.** Fix issues found (only in public-site files).
-- [ ] **3.** Run axe DevTools on Home, Blog detail, Contact.
+- [x] **1.** Run Lighthouse on all public routes; record scores in progress-tracker notes.
+- [x] **2.** Fix issues found (only in public-site files).
+- [x] **3.** Run axe DevTools on Home, Blog detail, Contact.
 
 ## Acceptance
 - Targets met on Home, Blog list, Blog detail, Projects, Contact.

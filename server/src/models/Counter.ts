@@ -2,7 +2,7 @@ import {
   COUNTER_COLORS,
   COUNTER_SOURCES,
   COUNTER_SUFFIXES,
-} from "@rohan/shared";
+} from "@/shared";
 import { model, Schema, type InferSchemaType } from "mongoose";
 
 const counterSchema = new Schema(

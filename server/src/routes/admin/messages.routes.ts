@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { idParams, messageAdminQuery, messageReplySchema, messageStatusSchema } from "@rohan/shared";
+import { idParams, messageAdminQuery, messageReplySchema, messageStatusSchema } from "@/shared";
 import * as controller from "@/controllers/message.controller";
 import { validate } from "@/middleware/validate";
 

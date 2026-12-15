@@ -26,11 +26,8 @@ export const settingsUpdateSchema = z.object({
   availableForWork: z.boolean(),
   socials: z.object({
     facebook: urlOrEmpty,
-    instagram: urlOrEmpty,
     linkedin: urlOrEmpty,
     github: urlOrEmpty,
-    youtube: urlOrEmpty,
-    x: urlOrEmpty,
   }),
 });
 
@@ -47,9 +44,15 @@ export const contactSettingsSchema = z.object({
   responseSla: z.string().trim().min(1).max(60),
   availabilityLabel: z.string().trim().min(1).max(60),
   bookingUrl: urlOrEmpty,
+  /** A Google Maps link; the Contact section shows it as an embedded map. */
+  mapUrl: urlOrEmpty,
 });
+
+/** Any subset of the contact settings: only the fields sent are changed. */
+export const contactSettingsUpdateSchema = contactSettingsSchema.partial();
 
 export type SettingsUpdateInput = z.infer<typeof settingsUpdateSchema>;
 export type SectionVisibilityInput = z.infer<typeof sectionVisibilitySchema>;
 export type ContactSettingsInput = z.infer<typeof contactSettingsSchema>;
+export type ContactSettingsUpdateInput = z.infer<typeof contactSettingsUpdateSchema>;
 export type SettingsFormInput = z.input<typeof settingsUpdateSchema>;

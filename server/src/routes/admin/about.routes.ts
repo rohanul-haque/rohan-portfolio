@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { aboutUpdateSchema, type AboutUpdateInput } from "@rohan/shared";
+import { aboutUpdateSchema, type AboutUpdateInput } from "@/shared";
 import { validate } from "@/middleware/validate";
 import { getAbout, updateAbout } from "@/services/about.service";
 import { ok } from "@/utils/response";

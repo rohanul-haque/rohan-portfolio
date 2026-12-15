@@ -5,9 +5,12 @@ import {
   type PostCreateInput,
   type PostPublicQuery,
   type PostUpdateInput,
-} from "@rohan/shared";
+} from "@/shared";
 import { trusted, type QueryFilter } from "mongoose";
+import { createHmac } from "node:crypto";
+import { env } from "@/config/env";
 import { Post, type PostDoc } from "@/models/Post";
+import { PostView } from "@/models/PostView";
 import { destroyMedia } from "@/services/media.service";
 import { revalidate } from "@/services/revalidate.service";
 import { ApiError } from "@/utils/apiError";
@@ -15,7 +18,7 @@ import { paginate } from "@/utils/paginate";
 import { deriveExcerpt, detectLanguage, htmlToText } from "@/utils/postContent";
 import { readingTime } from "@/utils/readingTime";
 import { sanitizeRichHtml } from "@/utils/sanitizeHtml";
-import { uniqueSlug } from "@/utils/slug";
+import { numberedSlug } from "@/utils/slug";
 
 const notFound = () => new ApiError(404, "NOT_FOUND", "Post not found");
 const tagsFor = (...slugs: string[]) => [CACHE_TAGS.posts, CACHE_TAGS.home, ...new Set(slugs.map(postTag))];
@@ -79,7 +82,7 @@ export async function getAdmin(id: string) {
 }
 
 async function resolveSlug(title: string, requested: string | undefined, excludeId?: string) {
-  if (!requested) return uniqueSlug(Post, title, excludeId);
+  if (!requested) return numberedSlug(Post, title, excludeId);
   const filter: Record<string, unknown> = { slug: requested };
   if (excludeId) filter._id = trusted({ $ne: excludeId });
   if (await Post.exists(filter)) throw new ApiError(409, "CONFLICT", "That slug is already in use");
@@ -137,6 +140,7 @@ export async function deletePost(id: string) {
   const doc = await Post.findByIdAndDelete(id).lean();
   if (!doc) throw notFound();
   if (doc.coverImage?.publicId) void destroyMedia(doc.coverImage.publicId);
+  await PostView.deleteMany({ post: doc._id });
   void revalidate(tagsFor(doc.slug));
 }
 
@@ -212,6 +216,27 @@ export async function incrementViews(slug: string): Promise<boolean> {
   if (res.matchedCount === 0) return false;
   void revalidate(tagsFor(slug));
   return true;
+}
+
+/** Keyed hash of the visitor IP: lets us recognise a repeat visit without keeping the address itself. */
+function hashIp(ip: string): string {
+  return createHmac("sha256", env.JWT_SECRET).update(ip).digest("hex");
+}
+
+/**
+ * Counts the view only the first time this IP opens this post. The unique (post, ipHash) index decides, so two
+ * parallel requests from one IP still count once. Returns false when the post doesn't exist / isn't public.
+ */
+export async function registerView(slug: string, ip: string): Promise<boolean> {
+  const post = await Post.findOne({ slug, ...published() }).select("_id").lean();
+  if (!post) return false;
+  try {
+    await PostView.create({ post: post._id, ipHash: hashIp(ip) });
+  } catch (err) {
+    if ((err as { code?: number }).code === 11000) return true; // this IP has already counted
+    throw err;
+  }
+  return incrementViews(slug);
 }
 
 export function countPublished() {

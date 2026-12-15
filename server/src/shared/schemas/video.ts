@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { VIDEO_CATEGORIES, VIDEO_PLATFORMS } from "../constants";
+import { VIDEO_PLATFORMS } from "../constants";
 import { httpUrl, mediaRefSchema, pagination } from "./common";
 
 export const DURATION_REGEX = /^(\d{1,2}:)?\d{1,2}:\d{2}$/;
@@ -10,10 +10,11 @@ const videoBase = z.object({
   description: z.string().trim().max(500).optional(),
   /** Platform, embed URL, external id and thumbnail are derived from this on the server. */
   url: httpUrl,
-  /** Custom thumbnail; wins over the auto one. `null` removes it. */
+  /** Thumbnail: found from the link on save; a custom one (set through the API) wins. `null` removes it. */
   thumbnail: mediaRefSchema.nullable().optional(),
   duration: z.union([z.string().trim().regex(DURATION_REGEX, "Use mm:ss or h:mm:ss"), z.literal("")]).optional(),
-  category: z.enum(VIDEO_CATEGORIES).optional(),
+  /** Free text, typed by the owner. */
+  category: z.string().trim().max(30).optional(),
   /** Omitted → true for YouTube Shorts / Instagram reels. */
   isReel: z.boolean().optional(),
   featured: z.boolean().optional(),
@@ -21,16 +22,19 @@ const videoBase = z.object({
   featuredOrder: z.number().int().min(0).optional(),
   status: z.enum(["draft", "published"]).optional(),
   publishedAt: z.coerce.date().optional(),
-  /** Entered by hand. */
+  /** Read from the platform on save; only settable through the API. */
   views: z.number().int().min(0).optional(),
 });
+
+/** Body of `POST /admin/videos/metadata`: the link to look up. */
+export const videoMetaSchema = z.object({ url: httpUrl });
 
 export const videoCreateSchema = videoBase;
 export const videoUpdateSchema = videoBase.partial();
 
 export const videoPublicQuery = pagination.extend({
   platform: z.enum(VIDEO_PLATFORMS).optional(),
-  category: z.enum(VIDEO_CATEGORIES).optional(),
+  category: z.string().trim().max(30).optional(),
   featured: z
     .enum(["true", "false"])
     .transform((v) => v === "true")
@@ -43,6 +47,7 @@ export const videoAdminQuery = pagination.extend({
   platform: z.enum(VIDEO_PLATFORMS).optional(),
 });
 
+export type VideoMetaInput = z.infer<typeof videoMetaSchema>;
 export type VideoCreateInput = z.infer<typeof videoCreateSchema>;
 export type VideoUpdateInput = z.infer<typeof videoUpdateSchema>;
 export type VideoFormInput = z.input<typeof videoCreateSchema>;

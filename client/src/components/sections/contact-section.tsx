@@ -1,12 +1,17 @@
+import { SectionComingSoon } from "@/components/site/section-notice";
 import { ContactForm } from "@/components/contact/contact-form";
 import { ContactInfo } from "@/components/contact/contact-info";
+import { ContactMap } from "@/components/contact/contact-map";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Card } from "@/components/ui/card";
+import { mapEmbedUrl } from "@/lib/maps";
 import type { Settings } from "@/types/api";
 
-/** Home contact section: info cards on the left, form on the right. Hidden when the "contact" section is switched off. */
-export function ContactSection({ settings }: { settings: Settings }) {
-  if (!settings.sections.contact) return null;
+/** Home contact section: the form on the left, the map on the right (the info cards only appear while no map link is set). Hidden when the "contact" section is switched off. */
+export function ContactSection({ settings, always = false }: { settings: Settings; /** The dedicated /contact page shows it even when the Home section is switched off. */ always?: boolean }) {
+  if (!always && !settings.sections.contact) return <SectionComingSoon id="contact" title="Contact" />;
+  const map = <ContactMap mapUrl={settings.contact.mapUrl} location={settings.contact.location} />;
+  const hasMap = Boolean(mapEmbedUrl(settings.contact.mapUrl));
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="py-16 md:py-24">
@@ -19,13 +24,13 @@ export function ContactSection({ settings }: { settings: Settings }) {
             Let&apos;s Build Something
           </h2>
         </div>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <ContactInfo contact={settings.contact} socials={settings.socials} name={settings.siteName} />
-          </div>
+        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
           <Card className="bg-secondary-background p-6 [--card-spacing:--spacing(6)] md:p-8 lg:col-span-7">
             <ContactForm showCounter={false} />
           </Card>
+          <div className="flex flex-col lg:col-span-5">
+            {hasMap ? map : <ContactInfo contact={settings.contact} socials={settings.socials} name={settings.siteName} />}
+          </div>
         </div>
       </div>
     </section>

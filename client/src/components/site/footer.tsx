@@ -1,19 +1,10 @@
 import Link from "next/link";
 import { BrandLink } from "@/components/site/brand-link";
 import { SocialLinks } from "@/components/site/social-links";
-import { NAV_LINKS } from "@/lib/site-nav";
+import { LINK_SECTION, NAV_LINKS } from "@/lib/site-nav";
 import type { Settings } from "@/types/api";
 
-/** Which dashboard visibility switch hides a footer link. */
-const LINK_SECTION: Partial<Record<string, keyof Settings["sections"]>> = {
-  "/about": "about",
-  "/projects": "projects",
-  "/blog": "blog",
-  "/videos": "videos",
-  "/contact": "contact",
-};
-
-/** `bg-main` footer: brand + bio, quick links, social profiles + email, then copyright and back-to-top. */
+/** `bg-main` footer: brand + bio, quick links, then Connect (Facebook / LinkedIn / GitHub icons only), copyright. */
 export function Footer({ settings }: { settings: Settings }) {
   const links = NAV_LINKS.filter((l) => {
     const section = LINK_SECTION[l.href];
@@ -43,10 +34,10 @@ export function Footer({ settings }: { settings: Settings }) {
 
         <div className="flex flex-col gap-2">
           <h2 className="font-heading text-sm uppercase">Connect</h2>
-          <SocialLinks socials={settings.socials} name={settings.siteName} />
-          <a href={`mailto:${settings.contact.email}`} className="w-fit font-mono text-sm break-all hover:underline">
-            {settings.contact.email}
-          </a>
+          <SocialLinks
+            socials={{ facebook: settings.socials.facebook, linkedin: settings.socials.linkedin, github: settings.socials.github }}
+            name={settings.siteName}
+          />
         </div>
       </div>
 

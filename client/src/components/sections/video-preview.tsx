@@ -1,10 +1,14 @@
+import { SectionComingSoon, SectionEmpty } from "@/components/site/section-notice";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import { StickerBadge } from "@/components/site/sticker-badge";
+import { Button } from "@/components/ui/button";
 import { VideoCard } from "@/components/video/video-card";
 import type { VideoCard as VideoCardData } from "@/types/api";
 
-/** Latest four videos. `null` or empty renders nothing. */
+/** Latest four videos. `null` (switched off) renders nothing; empty shows "No videos found". */
 export function VideoPreview({ videos }: { videos: VideoCardData[] | null }) {
-  if (!videos || videos.length === 0) return null;
+  if (!videos) return <SectionComingSoon id="videos" title="Watch & Learn" />;
 
   return (
     <section id="videos" aria-labelledby="videos-title" className="py-16 md:py-24">
@@ -17,13 +21,25 @@ export function VideoPreview({ videos }: { videos: VideoCardData[] | null }) {
             Watch &amp; Learn
           </h2>
         </div>
-        <ul className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {videos.slice(0, 4).map((video) => (
-            <li key={video.url} className="min-w-0">
-              <VideoCard video={video} showDate={false} />
-            </li>
-          ))}
-        </ul>
+        {videos.length === 0 ? (
+          <SectionEmpty what="videos" />
+        ) : (
+          <>
+            <ul className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {videos.slice(0, 4).map((video) => (
+                <li key={video.url} className="min-w-0">
+                  <VideoCard video={video} showDate={false} />
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex justify-center">
+              <Button size="lg" variant="neutral" nativeButton={false} render={<Link href="/videos" />}>
+                See all videos
+                <ArrowRight aria-hidden="true" />
+              </Button>
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

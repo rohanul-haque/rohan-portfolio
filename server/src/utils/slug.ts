@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import { trusted } from "mongoose";
 import slugify from "slugify";
 
@@ -26,5 +26,19 @@ export async function uniqueSlug(
     if (excludeId) filter._id = trusted({ $ne: excludeId });
     if (!(await model.exists(filter))) return candidate;
     candidate = `${base}-${n}`;
+  }
+}
+
+/**
+ * Article slug: readable words plus a 10-digit number (`my-post-4829105736`). The number keeps links unique and hard to
+ * guess, and a title without Latin letters (e.g. Bangla) still gets a clean `post-…` slug.
+ */
+export async function numberedSlug(model: SlugModel, text: string, excludeId?: string): Promise<string> {
+  const words = baseSlug(text).replace(/^item-[0-9a-f]{6}$/, "post").slice(0, 78).replace(/-+$/, "");
+  for (;;) {
+    const candidate = `${words}-${randomInt(1_000_000_000, 10_000_000_000)}`;
+    const filter: Record<string, unknown> = { slug: candidate };
+    if (excludeId) filter._id = trusted({ $ne: excludeId });
+    if (!(await model.exists(filter))) return candidate;
   }
 }

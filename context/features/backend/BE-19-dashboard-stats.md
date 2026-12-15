@@ -12,7 +12,7 @@ Numbers and series for the Overview page.
 
 ## Spec
 `GET /admin/stats/summary` → `{ projects: { total, newThisMonth }, posts: { total, published, viewsThisMonth? }, videos: { total, totalViews }, team: { total, active }, messages: { unread }, timeline: { experience, education }, sections: { visible, total, flags } , recentMessages: [5] }`
-`GET /admin/stats/content-per-month?months=6` → `[{ month: "2026-07", posts, videos, projects }]` — `$group` by `$dateToString` on `publishedAt` (timezone `Asia/Dhaka`), zero-filled.
+`GET /admin/stats/content-per-month?months=6` → `[{ month: "2026-07", posts, videos, projects }]` — `$group` by `$dateToString` on `createdAt` — when it was added, so a back-dated post still shows (published items only; timezone `Asia/Dhaka`), zero-filled.
 
 ## Tasks
 - [x] **1.** Summary aggregation (parallel counts).

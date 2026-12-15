@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { idParams, postAdminQuery, postCreateSchema, postUpdateSchema } from "@rohan/shared";
+import { idParams, postAdminQuery, postCreateSchema, postUpdateSchema } from "@/shared";
 import * as controller from "@/controllers/post.controller";
 import { validate } from "@/middleware/validate";
 

@@ -1,4 +1,5 @@
-import { VIDEO_PLATFORMS } from "@rohan/shared";
+import { ComingSoon } from "@/components/site/section-notice";
+import { VIDEO_PLATFORMS } from "@/shared";
 import { VideoOff } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -9,9 +10,8 @@ import { PageHeader } from "@/components/site/page-header";
 import { VideoCard } from "@/components/video/video-card";
 import { Button } from "@/components/ui/button";
 import { getSettings, getVideos } from "@/lib/api";
-import { firstParam, listHref, pageParam } from "@/lib/list-url";
-import { sampleVideos } from "@/lib/sample-content";
-import { DEFAULT_OG_IMAGE, absoluteUrl, buildVideosGraph } from "@/lib/seo";
+import { firstParam, pageParam } from "@/lib/list-url";
+import { buildPageMetadata, buildVideosGraph } from "@/lib/seo";
 import type { Metadata } from "next";
 import VideosLoading from "./loading";
 
@@ -30,16 +30,16 @@ function readFilters(sp: Record<string, string | string[] | undefined>) {
   };
 }
 
-export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
-  const { page } = readFilters(await searchParams);
+/** Static on purpose (see the blog list): filtered URLs are marked noindex by `proxy.ts`. */
+export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
-  const canonical = listHref("/videos", { page }, DEFAULTS);
-  return {
+  return buildPageMetadata({
+    settings,
     title: "Videos",
     description: `${SUBTITLE} Videos by ${settings.siteName}.`,
-    alternates: { canonical },
-    openGraph: { title: `Videos | ${settings.siteName}`, description: SUBTITLE, url: absoluteUrl(settings, canonical), images: [DEFAULT_OG_IMAGE] },
-  };
+    path: "/videos",
+    noindex: settings.sections.videos === false,
+  });
 }
 
 async function VideosList({ searchParams }: { searchParams: SearchParams }) {
@@ -48,22 +48,20 @@ async function VideosList({ searchParams }: { searchParams: SearchParams }) {
   if (filters.platform) query.set("platform", filters.platform);
   const [result, settings] = await Promise.all([getVideos(query.toString()), getSettings()]);
   const filtered = Boolean(filters.platform || filters.page > 1);
-  // Placeholder videos until the dashboard has published some (same ones as the home page).
-  const useSamples = result.meta.total === 0 && !filtered;
-  const items = useSamples ? sampleVideos : result.items;
-  const meta = useSamples ? { ...result.meta, total: sampleVideos.length } : result.meta;
+  if (settings.sections.videos === false) return <ComingSoon page="Videos" />;
+  const { items, meta } = result;
 
   return (
     <>
       {items.length > 0 ? <JsonLd data={buildVideosGraph(settings, items)} /> : null}
-      <PageHeader title="Videos" subtitle={SUBTITLE} count={`${meta.total} ${meta.total === 1 ? "video" : "videos"}`} />
+      <PageHeader title="Videos" breadcrumb={[{ label: "Home", href: "/" }, { label: "Videos" }]} />
       <section className="py-16 md:py-24">
         <div className="mx-auto flex max-w-[1200px] flex-col gap-10 px-4 md:px-6">
           {items.length === 0 ? (
             <EmptyState
               icon={VideoOff}
-              title={filtered ? "No videos here" : "No videos yet"}
-              description={filtered ? "Try going back to the first page." : "Videos will show up here once they are published."}
+              title={filtered ? "No videos here" : "No videos found"}
+              description={filtered ? "Try going back to the first page." : "Nothing has been added here yet. Please check back soon."}
               action={
                 filtered ? (
                   <Button nativeButton={false} render={<Link href="/videos" />}>
@@ -76,7 +74,7 @@ async function VideosList({ searchParams }: { searchParams: SearchParams }) {
             <ul className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {items.map((video) => (
                 <li key={video.url} className="min-w-0">
-                  <VideoCard video={video} />
+                  <VideoCard video={video} as="h2" />
                 </li>
               ))}
             </ul>

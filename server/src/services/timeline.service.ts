@@ -1,7 +1,8 @@
-import { CACHE_TAGS, TIMELINE_TYPES, type TimelineInput } from "@rohan/shared";
+import { CACHE_TAGS, TIMELINE_TYPES, type TimelineInput } from "@/shared";
 import { Timeline } from "@/models/Timeline";
 import { revalidate } from "@/services/revalidate.service";
 import { ApiError } from "@/utils/apiError";
+import { formatPeriod } from "@/utils/period";
 
 type TimelineType = (typeof TIMELINE_TYPES)[number];
 
@@ -35,7 +36,7 @@ export async function listPublic() {
 }
 
 export async function createEntry(input: TimelineInput) {
-  const doc = await Timeline.create({ ...input, order: await nextOrder(input.type) });
+  const doc = await Timeline.create({ ...input, endDate: input.endDate ?? undefined, period: formatPeriod(input.startDate, input.endDate), order: await nextOrder(input.type) });
   void revalidate(TAGS);
   return doc.toJSON();
 }
@@ -43,7 +44,7 @@ export async function createEntry(input: TimelineInput) {
 export async function updateEntry(id: string, input: TimelineInput) {
   const current = await Timeline.findById(id).select("type").lean();
   if (!current) throw notFound();
-  const set: Record<string, unknown> = { ...input };
+  const set: Record<string, unknown> = { ...input, endDate: input.endDate ?? "", period: formatPeriod(input.startDate, input.endDate) };
   // Switching between experience and education puts the entry at the end of the new list.
   if (current.type !== input.type) set.order = await nextOrder(input.type);
   const doc = await Timeline.findByIdAndUpdate(id, { $set: set }, { new: true, runValidators: true }).select("-__v").lean();

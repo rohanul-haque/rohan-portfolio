@@ -45,14 +45,30 @@ describe("skills", () => {
   });
 
   it("create → 201, order is per category, revalidates skills + home", async () => {
-    const a = await api("post").send({ name: "React", category: "frontend", icon: "atom" });
+    const a = await api("post").send({ name: "React", category: "frontend", icon: "SiReact", color: "#61DAFB" });
     expect(a.status).toBe(201);
-    expect(a.body.data).toMatchObject({ name: "React", category: "frontend", isVisible: true, order: 0 });
+    expect(a.body.data).toMatchObject({ name: "React", category: "frontend", icon: "SiReact", color: "#61DAFB", isVisible: true, order: 0 });
     await create("Next.js", "frontend");
     const node = await api("post").send({ name: "Node.js", category: "backend" });
     expect(node.body.data.order).toBe(0); // separate counter per category
     expect((await Skill.findOne({ name: "Next.js" }).lean())!.order).toBe(1);
     expect(revalidate).toHaveBeenCalledWith(["skills", "home"]);
+  });
+
+  it("icon must be a react-icons component name and colour a #RRGGBB hex (empty is allowed)", async () => {
+    const bad = (extra: object) => api("post").send({ name: "X", category: "tools", ...extra });
+    expect((await bad({ icon: "database" })).status).toBe(400); // old lucide-style name
+    expect((await bad({ icon: "Si Express" })).status).toBe(400);
+    expect((await bad({ color: "red" })).status).toBe(400);
+    expect((await bad({ color: "#12345" })).status).toBe(400);
+    expect((await bad({ icon: "", color: "" })).status).toBe(201);
+    expect((await bad({ icon: "FaHtml5", color: "#e34f26" })).status).toBe(201);
+  });
+
+  it("public list exposes icon and colour", async () => {
+    await create("Express", "backend", { icon: "SiExpress", color: "#000000" });
+    const groups = await listPublic();
+    expect(groups[0]!.skills[0]).toMatchObject({ name: "Express", icon: "SiExpress", color: "#000000" });
   });
 
   it("create validation errors → 400 with field errors", async () => {

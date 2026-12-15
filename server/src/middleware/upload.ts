@@ -1,7 +1,7 @@
 import type { RequestHandler } from "express";
 import { fileTypeFromBuffer } from "file-type";
 import multer from "multer";
-import { UPLOAD_FOLDERS } from "@rohan/shared";
+import { UPLOAD_FOLDERS } from "@/shared";
 import { z } from "zod";
 import { ApiError } from "@/utils/apiError";
 

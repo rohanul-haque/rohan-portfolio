@@ -1,10 +1,11 @@
 import {
   CACHE_TAGS,
-  type ContactSettingsInput,
+  type ContactSettingsUpdateInput,
   type SectionVisibilityInput,
   type SettingsUpdateInput,
-} from "@rohan/shared";
+} from "@/shared";
 import { buildDefaultSettings } from "@/config/defaultSettings";
+import { trusted } from "mongoose";
 import { SiteSettings } from "@/models/SiteSettings";
 import { destroyMedia } from "@/services/media.service";
 import { revalidate } from "@/services/revalidate.service";
@@ -17,6 +18,8 @@ type MediaLike = { publicId: string } | null | undefined;
 /** Creates the singleton if missing. Called at boot, and defensively before every read. */
 export async function ensureSettings(): Promise<void> {
   await SiteSettings.updateOne(KEY, { $setOnInsert: buildDefaultSettings() }, { upsert: true });
+  // Section flags added after a database was created default to "visible" (idempotent: only fills a missing flag).
+  await SiteSettings.updateOne({ ...KEY, "sections.stats": trusted({ $exists: false }) }, { $set: { "sections.stats": true } });
 }
 
 async function loadSettings() {
@@ -70,9 +73,11 @@ export async function setSection({ key, visible }: SectionVisibilityInput) {
   return after?.sections;
 }
 
-export async function updateContact(input: ContactSettingsInput) {
+/** Changes only the contact fields that were sent; the others (and the document's other contact fields) stay as they are. */
+export async function updateContact(input: ContactSettingsUpdateInput) {
   await ensureSettings();
-  const after = await SiteSettings.findOneAndUpdate(KEY, { $set: { contact: input } }, { new: true, runValidators: true })
+  const set = Object.fromEntries(Object.entries(input).filter(([, v]) => v !== undefined).map(([k, v]) => [`contact.${k}`, v]));
+  const after = await SiteSettings.findOneAndUpdate(KEY, { $set: set }, { new: true, runValidators: true })
     .select("contact")
     .lean();
   void revalidate(SETTINGS_TAGS);

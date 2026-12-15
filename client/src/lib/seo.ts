@@ -2,7 +2,6 @@ import type {
   About,
   Hero,
   PostDetail,
-  ProjectDetail,
   Settings,
   Timeline,
   VideoCard,
@@ -15,17 +14,6 @@ export function absoluteUrl(
   path = "/",
 ): string {
   return new URL(path, settings.canonicalUrl).toString();
-}
-
-/** "https://x.com/rohan" → "@rohan" (used for the Twitter card creator). */
-function xHandle(url?: string): string | undefined {
-  if (!url) return undefined;
-  try {
-    const first = new URL(url).pathname.split("/").filter(Boolean)[0];
-    return first ? `@${first}` : undefined;
-  } catch {
-    return undefined;
-  }
 }
 
 /** "Rohanul Haque Rohan" → { firstName: "Rohanul Haque", lastName: "Rohan" }. */
@@ -44,6 +32,46 @@ export const DEFAULT_OG_IMAGE = {
   height: 630,
   alt: "Rohanul Haque Rohan — MERN Stack Developer",
 } as const;
+
+type PageMetaInput = {
+  settings: Settings;
+  /** Short page name; the root template adds "| Site name". */
+  title: string;
+  description: string;
+  /** Canonical path (with `?page=` when paged). */
+  path: string;
+  /** Share image; the generated default is used when missing. */
+  image?: { url: string; width?: number; height?: number; alt?: string } | null;
+  type?: "website" | "profile" | "article";
+  /** Filtered / searched views: crawlable links are fine, but they must not be indexed as separate pages. */
+  noindex?: boolean;
+};
+
+/**
+ * Metadata for one public page: title, description, canonical, Open Graph and Twitter card all in one place, so no
+ * page forgets a piece. Next does not inherit `openGraph` / `twitter` from the layout once a page sets its own, which
+ * is why each page spells out its title and image.
+ */
+export function buildPageMetadata({ settings, title, description, path, image, type = "website", noindex }: PageMetaInput): Metadata {
+  const img = image ? { url: image.url, width: image.width, height: image.height, alt: image.alt || title } : DEFAULT_OG_IMAGE;
+  const fullTitle = `${title} | ${settings.siteName}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+    openGraph: {
+      type,
+      siteName: settings.siteName,
+      title: fullTitle,
+      description,
+      url: absoluteUrl(settings, path),
+      locale: "en_US",
+      images: [img],
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [img.url] },
+  };
+}
 
 /** Root `generateMetadata()` — everything comes from Site Settings (seo.md §2). */
 export function buildRootMetadata(settings: Settings): Metadata {
@@ -99,7 +127,6 @@ export function buildRootMetadata(settings: Settings): Metadata {
       card: "summary_large_image",
       title: settings.siteTitle,
       description: seo.metaDescription,
-      creator: xHandle(settings.socials.x),
       ...(seo.ogImage ? { images: [seo.ogImage.url] } : {}),
     },
     robots: {
@@ -142,6 +169,8 @@ export function buildPersonGraph(
   hero: Hero | null,
   about: About | null,
   timeline: Timeline | null,
+  /** Words from the technology strip, used as `knowsAbout`. */
+  knowsAbout: string[] = [],
 ) {
   const experience = timeline?.experience ?? [];
   const current =
@@ -151,7 +180,7 @@ export function buildPersonGraph(
   const [locality, rawCountry] = settings.contact.location
     .split(",")
     .map((p) => p.replace(/\(.*?\)/g, "").trim());
-  const sameAs = Object.values(settings.socials).filter(
+  const sameAs = [settings.socials.facebook, settings.socials.linkedin, settings.socials.github].filter(
     (u): u is string => !!u,
   );
   const image =
@@ -188,7 +217,7 @@ export function buildPersonGraph(
       },
     }),
     email: `mailto:${settings.contact.email}`,
-    ...(hero?.techMarquee.length && { knowsAbout: hero.techMarquee }),
+    ...(knowsAbout.length > 0 && { knowsAbout }),
     ...(sameAs.length && { sameAs }),
   };
 
@@ -234,44 +263,6 @@ export function buildAboutGraph(settings: Settings) {
   };
 }
 
-/** `CreativeWork` + `BreadcrumbList` for a project case study; the author points at the Person node from the root layout. */
-export function buildProjectGraph(settings: Settings, project: ProjectDetail) {
-  const base = settings.canonicalUrl.replace(/\/$/, "");
-  const url = `${base}/projects/${project.slug}`;
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CreativeWork",
-        "@id": `${url}#project`,
-        url,
-        name: project.title,
-        description: project.summary,
-        image: project.coverImage?.url,
-        keywords: project.techStack.join(", "),
-        datePublished: project.publishedAt,
-        dateModified: project.updatedAt,
-        author: { "@id": `${base}/#person` },
-        isPartOf: { "@id": `${base}/#website` },
-        inLanguage: "en",
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${base}/` },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Projects",
-            item: `${base}/projects`,
-          },
-          { "@type": "ListItem", position: 3, name: project.title, item: url },
-        ],
-      },
-    ],
-  };
-}
-
 /** `BlogPosting` (+ `isBasedOn` for cross-posted articles) and `BreadcrumbList` for an article. */
 export function buildPostGraph(settings: Settings, post: PostDetail) {
   const base = settings.canonicalUrl.replace(/\/$/, "");
@@ -286,8 +277,10 @@ export function buildPostGraph(settings: Settings, post: PostDetail) {
         url,
         headline: post.title,
         description: post.excerpt,
-        image: post.coverImage?.url,
+        name: post.title,
+        image: post.coverImage ? [post.coverImage.url] : [absoluteUrl(settings, DEFAULT_OG_IMAGE.url)],
         keywords: post.tags.join(", "),
+        ...(post.tags[0] && { articleSection: post.tags[0] }),
         datePublished: post.publishedAt,
         dateModified: post.updatedAt,
         author: { "@id": `${base}/#person` },

@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { teamMemberSchema, type MediaRef, type TeamMemberFormInput, type TeamMemberInput } from "@rohan/shared";
+import { teamMemberSchema, type MediaRef, type TeamMemberFormInput, type TeamMemberInput } from "@/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Upload, Users } from "lucide-react";
 import Image from "next/image";

@@ -18,7 +18,7 @@ export function Navbar({ settings }: NavbarProps) {
           <BrandLink brandLabel={brandLabel} brandLogo={brandLogo} tone="main" />
         </div>
 
-        <NavLinks className="hidden lg:flex" />
+        <NavLinks className="hidden lg:flex" sections={settings.sections} />
 
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />

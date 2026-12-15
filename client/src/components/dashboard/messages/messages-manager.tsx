@@ -1,5 +1,7 @@
 "use client";
 
+import { DashboardPagination, usePageParam } from "@/components/dashboard/dashboard-pagination";
+import { DashboardEmpty, DashboardError } from "@/components/dashboard/dashboard-states";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCheck, MailOpen } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -16,14 +18,13 @@ import {
   type AdminMessagesMeta,
   type AdminMessagesPage,
 } from "@/components/dashboard/messages/types";
-import { SearchInput } from "@/components/dashboard/search-input";
+import { SearchInput } from "@/components/common/search-input";
 import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
 import { StatusTabs } from "@/components/dashboard/status-tabs";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/components/ui/toast";
-import { adminApi, adminApiWithMeta, AdminApiError } from "@/lib/admin-api";
+import { adminApi, adminApiWithMeta } from "@/lib/admin-api";
 import { cn } from "@/lib/utils";
 
 const TAB_ITEMS = [
@@ -40,13 +41,14 @@ export function MessagesManager() {
   const queryClient = useQueryClient();
   const status = searchParams.get("status") ?? "all";
   const q = searchParams.get("q") ?? "";
+  const page = usePageParam();
   const id = searchParams.get("id");
   const [savingContact, setSavingContact] = useState(false);
 
   const { data, error, isPending } = useQuery({
-    queryKey: [...MESSAGES_LIST_KEY, status, q],
+    queryKey: [...MESSAGES_LIST_KEY, status, q, page],
     queryFn: () => {
-      const params = new URLSearchParams({ status, limit: String(MESSAGES_PAGE_SIZE) });
+      const params = new URLSearchParams({ status, page: String(page), limit: String(MESSAGES_PAGE_SIZE) });
       if (q) params.set("q", q);
       return adminApiWithMeta<AdminMessage[], AdminMessagesMeta>(`/messages?${params.toString()}`).then(({ data: items, meta }): AdminMessagesPage => ({ items, meta }));
     },
@@ -104,9 +106,7 @@ export function MessagesManager() {
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <section aria-label="Inbox list" className={cn("flex flex-col gap-3 rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow lg:col-span-5", id && "max-lg:hidden")}>
           {error && !data ? (
-            <Alert variant="destructive">
-              <AlertDescription className="text-white">{error instanceof AdminApiError ? error.message : "Could not load messages."}</AlertDescription>
-            </Alert>
+            <DashboardError what="messages" error={error} />
           ) : isPending ? (
             <div className="flex flex-col gap-3" aria-busy="true">
               <Skeleton className="h-24 w-full" />
@@ -114,13 +114,14 @@ export function MessagesManager() {
               <Skeleton className="h-24 w-full" />
             </div>
           ) : items.length === 0 ? (
-            <p className="rounded-base border-2 border-dashed border-border bg-background p-8 text-center text-sm font-bold text-muted-foreground">
-              {q || status !== "all" ? "No messages match this filter." : "No messages yet. Inquiries from your contact form land here."}
-            </p>
+            <DashboardEmpty
+              title={q || status !== "all" ? "No messages match this filter" : "No messages yet"}
+              description={q || status !== "all" ? "Try a different search or tab." : "Inquiries from your contact form land here."}
+            />
           ) : (
             <MessageList items={items} selectedId={id} onSelect={select} />
           )}
-          {data && data.meta.total > MESSAGES_PAGE_SIZE ? <p className="text-xs text-muted-foreground">Showing the latest {MESSAGES_PAGE_SIZE} of {data.meta.total}. Use search to narrow down.</p> : null}
+          <DashboardPagination meta={data?.meta} noun="messages" />
         </section>
 
         <section aria-label="Selected message" className={cn("rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow md:p-6 lg:col-span-7", !id && "max-lg:hidden")}>

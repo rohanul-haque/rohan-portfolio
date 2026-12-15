@@ -27,9 +27,14 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: optionalInDev(z.string()),
   CLOUDINARY_API_KEY: optionalInDev(z.string()),
   CLOUDINARY_API_SECRET: optionalInDev(z.string()),
-  RESEND_API_KEY: optionalInDev(z.string()),
-  MAIL_FROM: optionalInDev(z.string()),
+  // Gmail SMTP through Nodemailer. GMAIL_APP_PASSWORD is a 16-character Google App Password, not the account password.
+  GMAIL_USER: optionalInDev(z.string().email()),
+  GMAIL_APP_PASSWORD: optionalInDev(z.string()),
+  // Display name shown to recipients; the address itself is always GMAIL_USER (Gmail rewrites any other sender).
+  MAIL_FROM_NAME: z.string().min(1).default("Rohanul Haque Rohan"),
   CONTACT_TO_EMAIL: z.string().email(),
+  // Shared secret for scheduled jobs (Vercel Cron sends it as `Authorization: Bearer <CRON_SECRET>`).
+  CRON_SECRET: z.string().min(16).optional(),
   IP_HASH_SALT: z.string().min(8),
   NEXT_REVALIDATE_URL: z.string().url(),
   REVALIDATE_SECRET: z.string().min(8),

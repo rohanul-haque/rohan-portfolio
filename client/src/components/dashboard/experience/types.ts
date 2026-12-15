@@ -1,10 +1,14 @@
-import type { TimelineFormInput } from "@rohan/shared";
+import type { TimelineFormInput } from "@/shared";
 
 export type TimelineType = "experience" | "education";
 
 /** A timeline document as returned by `GET /admin/timeline`. */
-export type AdminTimelineEntry = Omit<TimelineFormInput, "highlights" | "isVisible" | "type"> & {
+export type AdminTimelineEntry = Omit<TimelineFormInput, "highlights" | "isVisible" | "type" | "startDate"> & {
   _id: string;
+  /** Text shown on the public site, derived from the dates by the server. */
+  period: string;
+  /** Missing on entries created before dates existed. */
+  startDate?: string;
   type: TimelineType;
   highlights: string[];
   isVisible: boolean;

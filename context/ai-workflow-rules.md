@@ -24,7 +24,7 @@ These rules are for the AI agent (Claude Code in VS Code) building this project.
 
 ## 4. Verify
 - `npm run lint` and `npm run typecheck` must pass.
-- Backend features: write/extend tests named in the file; run `npm run test -w server`.
+- Backend features: write/extend tests named in the file; run `npm run test` inside `server/`.
 - Frontend features: run the page, compare with the Stitch export in light **and** dark mode at 375px, 768px and 1280px.
 - Go through the **Acceptance** list of the feature file and confirm each item.
 

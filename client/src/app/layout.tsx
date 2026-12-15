@@ -42,9 +42,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${hindSiliguri.variable} ${spaceMono.variable} h-full antialiased`}
     >
-      <body className="bg-dot-grid flex min-h-full flex-col bg-background font-sans text-foreground">
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>
           <Toaster>{children}</Toaster>
         </ThemeProvider>

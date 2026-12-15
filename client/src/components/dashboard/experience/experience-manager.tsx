@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardError } from "@/components/dashboard/dashboard-states";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, Save } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -8,12 +9,11 @@ import { TimelineDialog } from "@/components/dashboard/experience/timeline-dialo
 import { TimelineListCard } from "@/components/dashboard/experience/timeline-list-card";
 import { TIMELINE_QUERY_KEY, type AdminTimeline, type AdminTimelineEntry, type TimelineType } from "@/components/dashboard/experience/types";
 import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
-import { adminApi, AdminApiError } from "@/lib/admin-api";
+import { adminApi } from "@/lib/admin-api";
 
 const TYPES: TimelineType[] = ["experience", "education"];
 type LocalOrder = Partial<Record<TimelineType, string[]>>;
@@ -139,9 +139,7 @@ export function ExperienceManager() {
   }
   if (error || !data) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription className="text-white">{error instanceof AdminApiError ? error.message : "Could not load timeline entries."}</AlertDescription>
-      </Alert>
+      <DashboardError what="timeline entries" error={error} />
     );
   }
   return <Manager data={data} />;

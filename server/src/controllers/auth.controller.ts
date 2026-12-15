@@ -1,8 +1,8 @@
 import { env } from "@/config/env";
 import * as authService from "@/services/auth.service";
+import type { ChangePasswordInput, LoginInput } from "@/shared";
 import { ApiError } from "@/utils/apiError";
 import { noContent, ok } from "@/utils/response";
-import type { ChangePasswordInput, LoginInput } from "@rohan/shared";
 import type { CookieOptions, RequestHandler } from "express";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;

@@ -1,8 +1,6 @@
-import { HeroAboutEditor } from "@/components/dashboard/hero-about/hero-about-editor";
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Hero & About" };
-
-export default function HeroAboutPage() {
-  return <HeroAboutEditor />;
+// Old combined page: kept so bookmarks keep working.
+export default function HeroAboutRedirect(): never {
+  redirect("/dashboard/hero");
 }

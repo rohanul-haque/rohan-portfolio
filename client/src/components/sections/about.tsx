@@ -1,4 +1,4 @@
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import aboutFallback from "../../../public/about.png";
 import Link from "next/link";
@@ -66,16 +66,6 @@ export function About({ about, name, variant = "home" }: AboutProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              {about.cv?.url && (
-                <Button
-                  size="lg"
-                  nativeButton={false}
-                  render={<a href={about.cv.url} download target="_blank" rel="noopener noreferrer" />}
-                >
-                  <Download aria-hidden="true" />
-                  Download CV
-                </Button>
-              )}
               {seeWork && (
                 <Button
                   size="lg"

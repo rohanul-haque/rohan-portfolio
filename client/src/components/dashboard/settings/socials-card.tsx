@@ -1,6 +1,6 @@
 "use client";
 
-import { type SettingsFormInput } from "@rohan/shared";
+import { type SettingsFormInput } from "@/shared";
 import { useFormContext, useWatch } from "react-hook-form";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -9,11 +9,8 @@ import { Input } from "@/components/ui/input";
 
 const SOCIALS = [
   { name: "facebook", label: "Facebook URL", placeholder: "https://facebook.com/…" },
-  { name: "instagram", label: "Instagram URL", placeholder: "https://instagram.com/…" },
   { name: "linkedin", label: "LinkedIn URL", placeholder: "https://linkedin.com/in/…" },
   { name: "github", label: "GitHub URL", placeholder: "https://github.com/…" },
-  { name: "youtube", label: "YouTube Channel URL", placeholder: "https://youtube.com/@…" },
-  { name: "x", label: "X / Twitter URL", placeholder: "https://x.com/…" },
 ] as const;
 
 export function SocialsCard() {

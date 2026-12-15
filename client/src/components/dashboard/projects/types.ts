@@ -1,4 +1,4 @@
-import type { MediaRefInput, PROJECT_CATEGORIES } from "@rohan/shared";
+import type { MediaRefInput, PROJECT_CATEGORIES } from "@/shared";
 
 export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
 

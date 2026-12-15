@@ -1,4 +1,4 @@
-import { Resend } from "resend";
+import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "@/config/env";
 import { logger } from "@/config/logger";
 
@@ -10,8 +10,14 @@ export type MailInput = {
   replyTo?: string;
 };
 
-let client: Resend | null = null;
-const resend = () => (client ??= new Resend(env.RESEND_API_KEY));
+let transporter: Transporter | null = null;
+const gmail = () =>
+  (transporter ??= nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: { user: env.GMAIL_USER, pass: env.GMAIL_APP_PASSWORD },
+  }));
 
 /** Header values must stay on one line. */
 export const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
@@ -25,36 +31,27 @@ export const escapeHtml = (s: string) =>
     .replace(/'/g, "&#39;");
 
 /**
- * Sends through Resend. With no API key in development / test the mail is logged to the console instead.
- * Throws when the provider fails (or when there is no key in production) so callers can decide what to do.
+ * Sends through Gmail (Nodemailer, SMTP over SSL). Without Gmail credentials in development / test the mail is logged
+ * to the console instead. Throws when Gmail fails (or when it is not configured in production) so callers can decide.
  */
-export async function sendMail({
-  to,
-  subject,
-  html,
-  text,
-  replyTo,
-}: MailInput): Promise<void> {
-  if (!env.RESEND_API_KEY) {
-    if (env.NODE_ENV === "production")
-      throw new Error("RESEND_API_KEY is not configured");
+export async function sendMail({ to, subject, html, text, replyTo }: MailInput): Promise<void> {
+  if (!env.GMAIL_USER || !env.GMAIL_APP_PASSWORD) {
+    if (env.NODE_ENV === "production") throw new Error("GMAIL_USER / GMAIL_APP_PASSWORD are not configured");
     // eslint-disable-next-line no-console
-    console.log(
-      `\n[mail:dev] to=${to}${replyTo ? ` replyTo=${replyTo}` : ""}\nsubject: ${subject}\n${text}\n`,
-    );
+    console.log(`\n[mail:dev] to=${to}${replyTo ? ` replyTo=${replyTo}` : ""}\nsubject: ${subject}\n${text}\n`);
     return;
   }
-  if (!env.MAIL_FROM) throw new Error("MAIL_FROM is not configured");
-  const { error } = await resend().emails.send({
-    from: env.MAIL_FROM,
-    to,
-    subject: oneLine(subject),
-    html,
-    text,
-    ...(replyTo && { replyTo }),
-  });
-  if (error) {
-    logger.error({ err: error }, "Resend rejected the email");
-    throw new Error(error.message);
+  try {
+    await gmail().sendMail({
+      from: { name: oneLine(env.MAIL_FROM_NAME), address: env.GMAIL_USER },
+      to,
+      subject: oneLine(subject),
+      html,
+      text,
+      ...(replyTo && { replyTo }),
+    });
+  } catch (err) {
+    logger.error({ err }, "Gmail rejected the email");
+    throw err instanceof Error ? err : new Error("Could not send the email");
   }
 }

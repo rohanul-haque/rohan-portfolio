@@ -1,6 +1,6 @@
 "use client";
 
-import type { MediaRef, MediaRefInput } from "@rohan/shared";
+import type { MediaRef, MediaRefInput } from "@/shared";
 import { ImagePlus, Upload } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState } from "react";
@@ -18,7 +18,7 @@ type ImageUploaderProps = {
   folder: UploadFolder;
   /** e.g. "Public Hero Card" — shown after the dimensions. */
   hint?: string;
-  /** One-row layout (thumbnail, file name, size, Replace button) used by the Hero & About editor. */
+  /** One-row layout (thumbnail, file name, size, Replace button) used by the Hero and About editors. */
   compact?: boolean;
   /** Compact layout only: heading shown instead of the file name, and a preview used while no image is set. */
   title?: string;

@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { changePasswordSchema, type ChangePasswordInput } from "@rohan/shared";
+import { changePasswordSchema, type ChangePasswordInput } from "@/shared";
 import { useMutation } from "@tanstack/react-query";
 import { KeyRound } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -43,7 +43,7 @@ export function PasswordCard() {
     <Card>
       <CardHeader>
         <CardTitle>
-          <h2 className="text-xl font-heading">Account</h2>
+          <h2 className="text-xl font-heading">Change Password</h2>
         </CardTitle>
         <CardDescription>Change the password you use to sign in to this dashboard.</CardDescription>
         <CardAction>

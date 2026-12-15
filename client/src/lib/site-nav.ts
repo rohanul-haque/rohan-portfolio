@@ -15,15 +15,11 @@ export function isActiveLink(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-
-/** Mobile drawer links. `section` ties a link to a dashboard visibility switch. */
-export const MOBILE_LINKS: ReadonlyArray<{ href: string; label: string; section?: SectionKey }> = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About", section: "about" },
-  { href: "/#skills", label: "Skills", section: "skills" },
-  { href: "/#journey", label: "Journey", section: "journey" },
-  { href: "/projects", label: "Projects", section: "projects" },
-  { href: "/#team", label: "Team", section: "team" },
-  { href: "/blog", label: "Blog", section: "blog" },
-  { href: "/videos", label: "Videos", section: "videos" },
-];
+/** Which dashboard visibility switch hides a nav link. Shared by the desktop bar, the mobile menu and the footer. */
+export const LINK_SECTION: Partial<Record<string, SectionKey>> = {
+  "/about": "about",
+  "/projects": "projects",
+  "/blog": "blog",
+  "/videos": "videos",
+  "/contact": "contact",
+};

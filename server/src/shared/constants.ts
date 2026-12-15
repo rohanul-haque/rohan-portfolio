@@ -50,6 +50,7 @@ export const MESSAGE_STATUS = [
 ] as const;
 export const SECTION_KEYS = [
   "hero",
+  "stats",
   "about",
   "skills",
   "journey",
@@ -74,6 +75,7 @@ export const CACHE_TAGS = {
   settings: "settings",
   home: "home",
   hero: "hero",
+  marquee: "marquee",
   counters: "counters",
   about: "about",
   skills: "skills",
@@ -87,6 +89,7 @@ export const CACHE_TAGS = {
 export const projectTag = (slug: string): string => `project:${slug}`;
 export const postTag = (slug: string): string => `post:${slug}`;
 
+export const MARQUEE_DIRECTIONS = ["left", "right"] as const;
 export const COUNTER_SUFFIXES = ["+", "%", ""] as const;
 export const COUNTER_COLORS = ["main", "yellow", "pink", "green"] as const;
 export const MAX_COUNTERS = 6;

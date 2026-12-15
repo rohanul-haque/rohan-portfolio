@@ -1,4 +1,4 @@
-import { VIDEO_CATEGORIES, VIDEO_PLATFORMS } from "@rohan/shared";
+import { VIDEO_PLATFORMS } from "@/shared";
 import { model, Schema, type InferSchemaType } from "mongoose";
 import { mediaRefSchema } from "@/models/_shared";
 
@@ -13,7 +13,7 @@ const videoSchema = new Schema(
     thumbnail: { type: mediaRefSchema, default: null },
     thumbnailUrl: String,
     duration: String,
-    category: { type: String, enum: VIDEO_CATEGORIES },
+    category: String,
     isReel: { type: Boolean, default: false },
     featured: { type: Boolean, default: false },
     featuredOrder: Number,

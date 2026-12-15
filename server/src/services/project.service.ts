@@ -5,7 +5,7 @@ import {
   type ProjectCreateInput,
   type ProjectPublicQuery,
   type ProjectUpdateInput,
-} from "@rohan/shared";
+} from "@/shared";
 import { trusted, type QueryFilter } from "mongoose";
 import { Project, type ProjectDoc } from "@/models/Project";
 import { destroyMedia } from "@/services/media.service";
@@ -62,7 +62,21 @@ async function resolveSlug(title: string, requested: string | undefined, exclude
   return requested;
 }
 
+/** The Home page shows the featured projects, so at most this many can be featured at once. */
+export const MAX_FEATURED = 4;
+
+async function assertRoomToFeature(excludeId?: string) {
+  const filter: QueryFilter<ProjectDoc> = { featured: true };
+  if (excludeId) filter._id = trusted({ $ne: excludeId });
+  if ((await Project.countDocuments(filter)) >= MAX_FEATURED) {
+    throw new ApiError(400, "VALIDATION_ERROR", "Validation failed", {
+      fieldErrors: { featured: [`Only ${MAX_FEATURED} projects can be featured on Home. Un-feature one first.`] },
+    });
+  }
+}
+
 export async function createProject(input: ProjectCreateInput) {
+  if (input.featured) await assertRoomToFeature();
   const last = await Project.findOne().sort({ order: -1 }).select("order").lean();
   const slug = await resolveSlug(input.title, input.slug);
   const doc = await Project.create({
@@ -78,6 +92,8 @@ export async function createProject(input: ProjectCreateInput) {
 export async function updateProject(id: string, input: ProjectUpdateInput) {
   const before = await Project.findById(id).lean();
   if (!before) throw notFound();
+
+  if (input.featured && !before.featured) await assertRoomToFeature(id);
 
   const nextStatus = input.status ?? before.status;
   const nextCover = input.coverImage === undefined ? before.coverImage : input.coverImage;

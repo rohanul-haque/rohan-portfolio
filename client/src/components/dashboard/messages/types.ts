@@ -1,4 +1,4 @@
-import type { BUDGET_LABELS, MESSAGE_BUDGETS, MESSAGE_STATUS, MESSAGE_SUBJECTS } from "@rohan/shared";
+import type { BUDGET_LABELS, MESSAGE_BUDGETS, MESSAGE_STATUS, MESSAGE_SUBJECTS } from "@/shared";
 
 export type MessageStatus = (typeof MESSAGE_STATUS)[number];
 export type MessageSubject = (typeof MESSAGE_SUBJECTS)[number];
@@ -29,7 +29,7 @@ export type AdminMessagesMeta = {
 };
 export type AdminMessagesPage = { items: AdminMessage[]; meta: AdminMessagesMeta };
 
-export const MESSAGES_PAGE_SIZE = 50;
+export const MESSAGES_PAGE_SIZE = 20;
 export const MESSAGES_KEY = ["messages"] as const;
 export const MESSAGES_LIST_KEY = ["messages", "list"] as const;
 export const MESSAGES_UNREAD_KEY = ["messages", "unread-count"] as const;

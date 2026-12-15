@@ -29,8 +29,8 @@ export function ContentChart({ data }: { data: ContentMonth[] }) {
     <Card className="gap-4 bg-secondary-background p-6 [--card-spacing:--spacing(6)]">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-heading text-xl">Content Published Per Month</h2>
-          <p className="text-sm text-muted-foreground">Last {data.length} months across Blog Posts, Videos, and Projects</p>
+          <h2 className="font-heading text-xl">Content Added Per Month</h2>
+          <p className="text-sm text-muted-foreground">Last {data.length} months of published Blog Posts, Videos, and Projects</p>
         </div>
         <ul className="flex flex-wrap items-center gap-3 text-sm font-bold">
           {LEGEND.map(({ key, bg }) => (
@@ -43,7 +43,7 @@ export function ContentChart({ data }: { data: ContentMonth[] }) {
       </div>
       {empty ? (
         <p className="flex h-56 items-center justify-center rounded-base border-2 border-dashed border-border text-sm text-muted-foreground">
-          Nothing published in this period yet.
+          Nothing added in this period yet.
         </p>
       ) : (
         <ChartContainer config={CONFIG} className="h-56 w-full">

@@ -1,24 +1,43 @@
 "use client";
 
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useTransition } from "react";
+import { SelectField, type SelectOption } from "@/components/common/select-field";
 
-type SortSelectProps = { name?: string; label: string; value: string; options: { value: string; label: string }[] };
+type SortSelectProps = {
+  /** Query-string key. */
+  name?: string;
+  label: string;
+  value: string;
+  options: SelectOption[];
+  /** The value that is left out of the URL. */
+  defaultValue?: string;
+};
 
-/** Library native select that submits its parent form on change. Without JavaScript the form's search button submits it. */
-export function SortSelect({ name = "sort", label, value, options }: SortSelectProps) {
+/** Sort dropdown (library Select). Choosing an option writes `?sort=` and drops `?page`; the server renders the new order. */
+export function SortSelect({ name = "sort", label, value, options, defaultValue }: SortSelectProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [pending, startTransition] = useTransition();
+
+  const change = (next: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (!next || next === defaultValue) params.delete(name);
+    else params.set(name, next);
+    params.delete("page");
+    const qs = params.toString();
+    startTransition(() => router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false }));
+  };
+
   return (
-    <NativeSelect
-      name={name}
+    <SelectField
+      value={value}
+      onValueChange={change}
+      options={options}
+      disabled={pending}
       aria-label={label}
-      defaultValue={value}
-      onChange={(e) => e.currentTarget.form?.requestSubmit()}
-      className="w-full sm:w-auto [&_select]:h-11 [&_select]:bg-background [&_select]:font-bold"
-    >
-      {options.map((o) => (
-        <NativeSelectOption key={o.value} value={o.value}>
-          {o.label}
-        </NativeSelectOption>
-      ))}
-    </NativeSelect>
+      className="h-11 w-full bg-background px-4 font-bold text-foreground sm:w-48"
+    />
   );
 }

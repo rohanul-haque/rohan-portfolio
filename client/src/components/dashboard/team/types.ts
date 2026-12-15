@@ -1,4 +1,4 @@
-import type { MediaRefInput } from "@rohan/shared";
+import type { MediaRefInput } from "@/shared";
 
 /** A team member as returned by `GET /admin/team`. */
 export type AdminTeamMember = {

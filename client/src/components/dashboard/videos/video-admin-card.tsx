@@ -3,7 +3,7 @@
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { compactNumber, CATEGORY_LABELS, PLATFORM_COLORS, PLATFORM_LABELS, videoImage, type AdminVideo } from "@/components/dashboard/videos/types";
+import { compactNumber, PLATFORM_COLORS, PLATFORM_LABELS, videoImage, type AdminVideo } from "@/components/dashboard/videos/types";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ type Props = { video: AdminVideo; onEdit: () => void; onDelete: () => void };
 export function VideoAdminCard({ video, onEdit, onDelete }: Props) {
   const image = videoImage(video);
   const published = video.status === "published";
-  const meta = [video.category ? CATEGORY_LABELS[video.category] : null, `${compactNumber(video.views)} views`].filter(Boolean).join(" • ");
+  const meta = [video.category || null, `${compactNumber(video.views)} views`].filter(Boolean).join(" • ");
 
   return (
     <Card className="h-full justify-between gap-4 bg-secondary-background p-4 [--card-spacing:--spacing(4)]">

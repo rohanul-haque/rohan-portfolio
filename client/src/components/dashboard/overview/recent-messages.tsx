@@ -1,5 +1,5 @@
-import { SUBJECT_LABELS } from "@rohan/shared";
-import { Inbox } from "lucide-react";
+import { DashboardEmpty } from "@/components/dashboard/dashboard-states";
+import { SUBJECT_LABELS } from "@/shared";
 import Link from "next/link";
 import type { StatsSummary } from "@/components/dashboard/overview/types";
 import { Badge } from "@/components/ui/badge";
@@ -30,11 +30,7 @@ export function RecentMessages({ messages }: { messages: StatsSummary["recentMes
         </Link>
       </div>
       {messages.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 p-10 text-center text-muted-foreground">
-          <Inbox aria-hidden="true" className="size-8" />
-          <p className="font-bold text-foreground">No messages yet</p>
-          <p className="text-sm">Inquiries from the Contact page will show up here.</p>
-        </div>
+        <DashboardEmpty title="No messages yet" description="Inquiries from the Contact page will show up here." className="rounded-none border-0 bg-transparent" />
       ) : (
         <Table>
           <TableHeader>

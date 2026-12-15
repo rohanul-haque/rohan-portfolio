@@ -1,4 +1,4 @@
-import { SECTION_KEYS, TIMELINE_TYPES, type ContentPerMonthQuery } from "@rohan/shared";
+import { SECTION_KEYS, TIMELINE_TYPES, type ContentPerMonthQuery } from "@/shared";
 import { trusted, type PipelineStage } from "mongoose";
 import { ContactMessage } from "@/models/ContactMessage";
 import { Post } from "@/models/Post";
@@ -6,6 +6,7 @@ import { Project } from "@/models/Project";
 import { TeamMember } from "@/models/TeamMember";
 import { Timeline } from "@/models/Timeline";
 import { Video } from "@/models/Video";
+import { getMarquee } from "@/services/marquee.service";
 import { getAdminSettings } from "@/services/settings.service";
 
 const TZ = "Asia/Dhaka";
@@ -43,6 +44,7 @@ export async function summary(now = new Date()) {
     experience,
     education,
     settings,
+    marquee,
     recent,
   ] = await Promise.all([
     Project.countDocuments({}),
@@ -57,10 +59,15 @@ export async function summary(now = new Date()) {
     Timeline.countDocuments({ type: TIMELINE_TYPES[0] }),
     Timeline.countDocuments({ type: TIMELINE_TYPES[1] }),
     getAdminSettings(),
+    getMarquee(),
     ContactMessage.find({}).sort({ createdAt: -1, _id: -1 }).limit(5).select("name email subject status message createdAt").lean(),
   ]);
 
-  const flags = Object.fromEntries(SECTION_KEYS.map((key) => [key, settings.sections?.[key] !== false])) as Record<(typeof SECTION_KEYS)[number], boolean>;
+  // The marquee has its own on/off switch (not a section key); it counts as live when it is on and has words.
+  const flags = {
+    ...(Object.fromEntries(SECTION_KEYS.map((key) => [key, settings.sections?.[key] !== false])) as Record<(typeof SECTION_KEYS)[number], boolean>),
+    marquee: marquee.isVisible && marquee.items.length > 0,
+  };
 
   return {
     projects: { total: projectsTotal, newThisMonth: projectsNew },
@@ -69,7 +76,7 @@ export async function summary(now = new Date()) {
     team: { total: teamTotal, active: teamActive },
     messages: { unread },
     timeline: { experience, education },
-    sections: { visible: Object.values(flags).filter(Boolean).length, total: SECTION_KEYS.length, flags },
+    sections: { visible: Object.values(flags).filter(Boolean).length, total: Object.keys(flags).length, flags },
     recentMessages: recent.map((r) => ({
       _id: String(r._id),
       name: r.name,
@@ -87,11 +94,15 @@ type MonthRow = { _id: string; n: number };
 
 type Aggregate = (pipeline: PipelineStage[]) => Promise<MonthRow[]>;
 
-/** Published items per Dhaka calendar month (by `publishedAt`), keyed "YYYY-MM". */
+/**
+ * Published items per Dhaka calendar month, keyed "YYYY-MM". Counted by `createdAt` (when it was added in the
+ * dashboard), not `publishedAt`: the editor lets the owner back-date a post, and a back-dated one would otherwise
+ * fall outside the window and the chart would look like nothing was added.
+ */
 async function countByMonth(aggregate: Aggregate, since: Date): Promise<Map<string, number>> {
   const rows = await aggregate([
-    { $match: { status: "published", publishedAt: { $gte: since } } },
-    { $group: { _id: { $dateToString: { format: "%Y-%m", date: "$publishedAt", timezone: TZ } }, n: { $sum: 1 } } },
+    { $match: { status: "published", createdAt: { $gte: since } } },
+    { $group: { _id: { $dateToString: { format: "%Y-%m", date: "$createdAt", timezone: TZ } }, n: { $sum: 1 } } },
   ]);
   return new Map(rows.map((r) => [r._id, r.n]));
 }

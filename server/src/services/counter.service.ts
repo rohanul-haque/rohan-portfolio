@@ -1,4 +1,4 @@
-import { CACHE_TAGS, MAX_COUNTERS, type CounterInput } from "@rohan/shared";
+import { CACHE_TAGS, MAX_COUNTERS, type CounterInput } from "@/shared";
 import { Counter } from "@/models/Counter";
 import { revalidate } from "@/services/revalidate.service";
 import { ApiError } from "@/utils/apiError";

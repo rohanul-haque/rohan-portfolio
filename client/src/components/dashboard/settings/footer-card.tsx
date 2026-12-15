@@ -1,6 +1,6 @@
 "use client";
 
-import { type SettingsFormInput } from "@rohan/shared";
+import { type SettingsFormInput } from "@/shared";
 import { useFormContext } from "react-hook-form";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

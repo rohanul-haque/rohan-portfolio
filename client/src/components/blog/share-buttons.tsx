@@ -1,5 +1,7 @@
 "use client";
 
+import { Check, Link2 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 
@@ -38,10 +40,52 @@ async function shareOrCopy(url: string, title: string) {
   }
 }
 
-/** Facebook / LinkedIn open their share dialogs; Instagram has no web share URL so it uses the native sheet or copies the link. */
+/** Copies the article link; works on any browser (falls back to a hidden textarea where the Clipboard API is missing). */
+async function copyLink(url: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(url);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  }
+}
+
+function CopyLinkButton({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Button
+      type="button"
+      variant="neutral"
+      size="icon-lg"
+      title="Copy link"
+      aria-label={copied ? "Link copied" : "Copy link"}
+      onClick={async () => {
+        if (await copyLink(url)) {
+          setCopied(true);
+          toast.add({ type: "success", title: "Link copied", description: "The article link is on your clipboard." });
+          setTimeout(() => setCopied(false), 2000);
+        } else {
+          toast.add({ type: "error", title: "Could not copy", description: "Copy the link from the address bar instead." });
+        }
+      }}
+    >
+      {copied ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}
+    </Button>
+  );
+}
+
+/** Facebook / LinkedIn open their share dialogs; Instagram has no web share URL so it uses the native sheet or copies the link. Copy link is always there. */
 export function ShareButtons({ url, title, enabled }: ShareButtonsProps) {
   const items = NETWORKS.filter((n) => enabled[n.key]);
-  if (items.length === 0) return null;
 
   return (
     <div className="flex shrink-0 items-center gap-2">
@@ -79,6 +123,7 @@ export function ShareButtons({ url, title, enabled }: ShareButtonsProps) {
           </Button>
         );
       })}
+      <CopyLinkButton url={url} />
     </div>
   );
 }

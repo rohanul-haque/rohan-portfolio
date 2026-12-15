@@ -3,7 +3,7 @@
 import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrandAvatar } from "@/components/dashboard/brand-avatar";
+import { UserMenu } from "@/components/dashboard/user-menu";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { buttonVariants } from "@/components/ui/button";
@@ -45,10 +45,7 @@ export function Topbar() {
           <span className="sm:hidden">Live</span>
           <ExternalLink aria-hidden="true" />
         </a>
-        <div className="hidden items-center gap-2 rounded-base border-2 border-border bg-background px-2 py-1 lg:flex">
-          <BrandAvatar className="size-7 shadow-none" />
-          <span className="text-sm font-bold">{brand.label}</span>
-        </div>
+        <UserMenu />
       </div>
     </header>
   );

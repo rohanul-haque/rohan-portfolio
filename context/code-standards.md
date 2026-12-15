@@ -5,7 +5,7 @@
 - Types come from Zod: `export type ProjectInput = z.infer<typeof projectCreateSchema>`.
 - Small functions, early returns, no nested ternaries in JSX.
 - Prettier (+ `prettier-plugin-tailwindcss`) and ESLint flat config. Format on save.
-- Imports: `@/` alias in client, `@/` alias in server (`tsconfig paths` + `tsx`), `@rohan/shared` for schemas/constants.
+- Imports: `@/` alias in client, `@/` alias in server (`tsconfig paths` + `tsx`), `@/shared` for schemas/constants in both apps (each has its own copy in `src/shared`).
 
 ## Naming
 | Thing | Style | Example |
@@ -26,7 +26,7 @@
 - Reads use `.lean()` and projections; lists are paginated.
 - Never pass raw request objects to queries; `mongoose.set("sanitizeFilter", true)`.
 - Every admin write calls `revalidate([...tags])` (fire-and-forget; never fails the request).
-- External calls (Cloudinary, Resend) live behind small service functions so tests can mock them.
+- External calls (Cloudinary, Gmail mail) live behind small service functions so tests can mock them.
 - pino logger; redact `cookie`, `authorization`, `password`, tokens.
 
 ## Frontend (`client/`)
@@ -41,12 +41,13 @@
 - Blog bodies are Tiptap HTML, **sanitised on the server** before saving and rendered inside `.prose-brutal` with `dangerouslySetInnerHTML` (the only allowed use). Never render unsanitised HTML.
 - Accessibility: `aria-label` on icon-only buttons, one `<h1>` per page, logical heading order, visible focus.
 
-## Shared (`shared/`)
-- `shared/src/schemas/<resource>.ts` exports create/update/query schemas and inferred types.
-- `shared/src/constants.ts` exports every enum (statuses, platforms, categories, section keys). Never redefine an enum inside client or server.
+## Shared code (`server/src/shared/` + `client/src/shared/`)
+- Two copies of the same files so client and server deploy independently. Change a schema or constant in **both** copies in the same commit. The client copy leaves out server-only files (e.g. `schemas/stats.ts`).
+- `src/shared/schemas/<resource>.ts` exports create/update/query schemas and inferred types.
+- `src/shared/constants.ts` exports every enum (statuses, platforms, categories, section keys). Never redefine an enum inside client or server.
 
 ## Testing
-- Server: Vitest + Supertest + mongodb-memory-server. Minimum per route group: happy path, validation error, auth required (admin), not found. Mock Cloudinary and Resend.
+- Server: Vitest + Supertest + mongodb-memory-server. Minimum per route group: happy path, validation error, auth required (admin), not found. Mock Cloudinary and the mail service.
 - Importers: anonymised fixtures in `server/src/tests/__fixtures__/`.
 - Client: lint + typecheck; Playwright smoke tests later (OPS).
 

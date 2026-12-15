@@ -12,7 +12,13 @@ export const cvSchema = z.object({
 export const aboutUpdateSchema = z.object({
   heading: z.string().trim().min(1).max(60),
   paragraphs: z
-    .array(z.string().trim().min(10, "Each paragraph needs at least 10 characters").max(600))
+    .array(
+      z
+        .string()
+        .trim()
+        .min(10, "Each paragraph needs at least 10 characters")
+        .max(600),
+    )
     .min(1, "Add at least one paragraph")
     .max(4),
   image: mediaRefSchema.nullable().optional(),

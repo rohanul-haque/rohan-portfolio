@@ -87,7 +87,7 @@ describe("POST /public/contact", () => {
   });
 
   it("a failing notification does not fail the request", async () => {
-    sendMail.mockRejectedValue(new Error("resend down"));
+    sendMail.mockRejectedValue(new Error("gmail down"));
     const res = await send(valid());
     expect(res.status).toBe(201);
     await flush();
@@ -174,7 +174,7 @@ describe("admin messages", () => {
   });
 
   it("reply failure → 502 UPSTREAM_ERROR and the message is left unchanged", async () => {
-    sendMail.mockRejectedValue(new Error("resend down"));
+    sendMail.mockRejectedValue(new Error("gmail down"));
     const m = await seed();
     const res = await admin("post", `/${m._id}/reply`).send({ body: "Hello there" });
     expect(res.status).toBe(502);

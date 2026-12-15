@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { CounterInput } from "@rohan/shared";
+import type { CounterInput } from "@/shared";
 import * as counters from "@/services/counter.service";
 import { created, noContent, ok } from "@/utils/response";
 

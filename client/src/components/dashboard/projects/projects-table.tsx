@@ -1,5 +1,7 @@
 "use client";
 
+import { DashboardPagination, usePageParam } from "@/components/dashboard/dashboard-pagination";
+import { DashboardEmpty, DashboardError } from "@/components/dashboard/dashboard-states";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
@@ -10,18 +12,17 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { ProjectDialog } from "@/components/dashboard/projects/project-dialog";
-import { SearchInput } from "@/components/dashboard/search-input";
+import { SearchInput } from "@/components/common/search-input";
 import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
 import { StatusTabs } from "@/components/dashboard/status-tabs";
 import { CATEGORY_LABELS, PROJECTS_PAGE_SIZE, PROJECTS_QUERY_KEY, type AdminProject, type AdminProjectsMeta, type AdminProjectsPage } from "@/components/dashboard/projects/types";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "@/components/ui/toast";
-import { adminApi, adminApiWithMeta, AdminApiError } from "@/lib/admin-api";
+import { adminApi, adminApiWithMeta } from "@/lib/admin-api";
 import { cn } from "@/lib/utils";
 
 const CHIP = "rounded-base border border-border px-2 py-0.5 text-xs font-bold";
@@ -62,7 +63,7 @@ function ProjectRow({ project, sortable, onToggleFeatured, onEdit }: RowProps) {
           </div>
           <div className="min-w-0">
             <div className="font-heading text-base font-bold">{project.title}</div>
-            <div className="font-mono text-xs text-muted-foreground">/projects/{project.slug}</div>
+            <div className="font-mono text-xs text-muted-foreground">{project.slug}</div>
           </div>
         </div>
       </TableCell>
@@ -90,7 +91,7 @@ function ProjectRow({ project, sortable, onToggleFeatured, onEdit }: RowProps) {
             Edit
           </Button>
           {published ? (
-            <Button variant="neutral" size="icon-lg" className="bg-background" aria-label={`Open ${project.title} on the site`} render={<Link href={`/projects/${project.slug}`} target="_blank" />}>
+            <Button variant="neutral" size="icon-lg" className="bg-background" aria-label="Open the Projects page on the site" render={<Link href="/projects" target="_blank" />}>
               <ExternalLink aria-hidden="true" />
             </Button>
           ) : (
@@ -111,14 +112,15 @@ export function ProjectsTable() {
   const queryClient = useQueryClient();
   const status = searchParams.get("status") ?? "all";
   const q = searchParams.get("q") ?? "";
+  const page = usePageParam();
   const [localIds, setLocalIds] = useState<string[] | null>(null);
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
 
-  const queryKey = [...PROJECTS_QUERY_KEY, status, q] as const;
+  const queryKey = [...PROJECTS_QUERY_KEY, status, q, page] as const;
   const { data, error, isPending } = useQuery({
     queryKey,
     queryFn: () => {
-      const params = new URLSearchParams({ status, limit: String(PROJECTS_PAGE_SIZE) });
+      const params = new URLSearchParams({ status, page: String(page), limit: String(PROJECTS_PAGE_SIZE) });
       if (q) params.set("q", q);
       return adminApiWithMeta<AdminProject[], AdminProjectsMeta>(`/projects?${params.toString()}`).then(({ data: items, meta }): AdminProjectsPage => ({ items, meta }));
     },
@@ -216,15 +218,14 @@ export function ProjectsTable() {
       </div>
 
       {error && !data ? (
-        <Alert variant="destructive">
-          <AlertDescription className="text-white">{error instanceof AdminApiError ? error.message : "Could not load projects."}</AlertDescription>
-        </Alert>
+        <DashboardError what="projects" error={error} />
       ) : isPending ? (
         <Skeleton className="h-72 w-full" aria-busy="true" />
       ) : ordered.length === 0 ? (
-        <p className="rounded-base border-2 border-dashed border-border bg-secondary-background p-10 text-center text-sm font-bold text-muted-foreground">
-          {q || status !== "all" ? "No projects match this filter." : "No projects yet. Use “Add Project” to create the first one."}
-        </p>
+        <DashboardEmpty
+          title={q || status !== "all" ? "No projects match this filter" : "No projects yet"}
+          description={q || status !== "all" ? "Try a different search or tab." : "Use “Add Project” to create the first one."}
+        />
       ) : (
         <div className="overflow-x-auto rounded-base border-2 border-border bg-secondary-background shadow-shadow">
           <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
@@ -251,7 +252,7 @@ export function ProjectsTable() {
         </div>
       )}
       <ProjectDialog target={dialogTarget} onClose={closeDialog} />
-      {data && data.meta.total > PROJECTS_PAGE_SIZE ? <p className="text-sm text-muted-foreground">Showing the first {PROJECTS_PAGE_SIZE} of {data.meta.total} projects.</p> : null}
+      <DashboardPagination meta={data?.meta} noun="projects" />
     </div>
   );
 }

@@ -1,7 +1,8 @@
-import { SECTION_KEYS, SKILL_CATEGORIES } from "@rohan/shared";
+import { SECTION_KEYS, SKILL_CATEGORIES } from "@/shared";
 import * as aboutService from "@/services/about.service";
 import * as counterService from "@/services/counter.service";
 import * as heroService from "@/services/hero.service";
+import * as marqueeService from "@/services/marquee.service";
 import * as postService from "@/services/post.service";
 import * as projectService from "@/services/project.service";
 import * as settingsService from "@/services/settings.service";
@@ -13,7 +14,7 @@ import * as videoService from "@/services/video.service";
 type SectionKey = (typeof SECTION_KEYS)[number];
 type Settings = Awaited<ReturnType<typeof settingsService.getPublicSettings>>;
 
-const HOME_PROJECTS = 8;
+const HOME_PROJECTS = 4;
 const HOME_POSTS = 4;
 const HOME_VIDEOS = 4;
 
@@ -50,20 +51,23 @@ async function resolveCounters() {
 
 export async function getHome() {
   const settings = await settingsService.getPublicSettings();
-  const [hero, counters, about, skills, timeline, projects, team, posts, videos] = await Promise.all([
+  const [hero, marquee, counters, about, skills, timeline, projects, team, posts, videos] = await Promise.all([
     section(settings, "hero", heroService.getPublicHero),
-    resolveCounters(),
+    marqueeService.getPublicMarquee(),
+    section(settings, "stats", resolveCounters),
     section(settings, "about", aboutService.getPublicAbout),
     section(settings, "skills", skillsByCategory),
     section(settings, "journey", timelineService.listPublic),
-    section(settings, "projects", async () =>
-      (await projectService.listPublic({ page: 1, limit: HOME_PROJECTS, sort: "featured" })).items,
-    ),
+    section(settings, "projects", async () => {
+      // The projects marked "Featured on Home" (at most four). Until any are chosen, the newest ones fill in.
+      const featured = (await projectService.listPublic({ page: 1, limit: HOME_PROJECTS, sort: "featured", featured: true })).items;
+      return featured.length > 0 ? featured : (await projectService.listPublic({ page: 1, limit: HOME_PROJECTS, sort: "newest" })).items;
+    }),
     section(settings, "team", teamService.listPublic),
     section(settings, "blog", () => postService.listLatest(HOME_POSTS)),
     section(settings, "videos", () => videoService.listHome(HOME_VIDEOS)),
   ]);
-  return { settings, hero, counters, about, skills, timeline, projects, team, posts, videos };
+  return { settings, hero, marquee, counters, about, skills, timeline, projects, team, posts, videos };
 }
 
 export async function getAboutPage() {

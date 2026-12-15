@@ -1,7 +1,6 @@
 import { Eye } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { SourceBadge } from "@/components/blog/source-badge";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Card } from "@/components/ui/card";
 import { isBangla, tileColor } from "@/lib/text";
@@ -10,7 +9,7 @@ import type { PostCard as PostCardData } from "@/types/api";
 
 /** Wide featured post: cover left, text right, with reading time. */
 export function FeaturedPostCard({ post }: { post: PostCardData }) {
-  const { title, slug, excerpt, coverImage, source, views, publishedAt, readingTime, language } = post;
+  const { title, slug, excerpt, coverImage, views, publishedAt, readingTime, language } = post;
   const bangla = language === "bn" || isBangla(title);
   const href = `/blog/${slug}`;
 
@@ -21,7 +20,7 @@ export function FeaturedPostCard({ post }: { post: PostCardData }) {
       </StickerBadge>
       <div className={cn("relative aspect-video overflow-hidden rounded-base border-2 border-border lg:col-span-5", !coverImage && tileColor(title))}>
         {coverImage ? (
-          <Image src={coverImage.url} alt={coverImage.alt || title} fill sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
+          <Image src={coverImage.url} alt={coverImage.alt || title} fill priority sizes="(min-width: 1024px) 480px, 100vw" className="object-cover" />
         ) : (
           <span aria-hidden="true" className={cn("absolute inset-0 flex items-center justify-center text-8xl font-bold text-main-foreground", bangla ? "font-bangla" : "font-heading")}>
             {Array.from(title)[0]?.toUpperCase()}
@@ -30,7 +29,6 @@ export function FeaturedPostCard({ post }: { post: PostCardData }) {
       </div>
       <div className="flex min-w-0 flex-col gap-3 lg:col-span-7">
         <div className="flex flex-wrap items-center gap-3 font-mono text-sm text-muted-foreground">
-          <SourceBadge source={source} />
           <span className="inline-flex items-center gap-1">
             <Eye aria-hidden="true" className="size-4" />
             <span className="sr-only">Views:</span>

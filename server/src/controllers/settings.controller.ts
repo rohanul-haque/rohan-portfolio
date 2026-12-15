@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { ContactSettingsInput, SectionVisibilityInput, SettingsUpdateInput } from "@rohan/shared";
+import type { ContactSettingsUpdateInput, SectionVisibilityInput, SettingsUpdateInput } from "@/shared";
 import * as settingsService from "@/services/settings.service";
 import { ok } from "@/utils/response";
 
@@ -20,7 +20,7 @@ export const setSection: RequestHandler = async (_req, res) => {
 };
 
 export const updateContact: RequestHandler = async (_req, res) => {
-  ok(res, await settingsService.updateContact(res.locals.body as ContactSettingsInput));
+  ok(res, await settingsService.updateContact(res.locals.body as ContactSettingsUpdateInput));
 };
 
 export const reset: RequestHandler = async (_req, res) => {

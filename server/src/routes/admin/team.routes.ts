@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { idParams, reorderSchema, teamCreateSchema, teamUpdateSchema } from "@rohan/shared";
+import { idParams, reorderSchema, teamCreateSchema, teamUpdateSchema } from "@/shared";
 import * as controller from "@/controllers/team.controller";
 import { validate } from "@/middleware/validate";
 

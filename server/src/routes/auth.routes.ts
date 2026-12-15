@@ -2,7 +2,7 @@ import * as controller from "@/controllers/auth.controller";
 import { requireAuth } from "@/middleware/auth";
 import { loginLimiter } from "@/middleware/rateLimit";
 import { validate } from "@/middleware/validate";
-import { changePasswordSchema, loginSchema } from "@rohan/shared";
+import { changePasswordSchema, loginSchema } from "@/shared";
 import { Router } from "express";
 
 export const authRouter = Router();

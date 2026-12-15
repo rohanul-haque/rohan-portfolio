@@ -23,7 +23,10 @@ function youtube(u: URL): ParsedVideoUrl | null {
   else if (h === "youtube.com" || h === "youtube-nocookie.com") {
     const [, first, second] = u.pathname.split("/");
     if (first === "watch") id = u.searchParams.get("v") ?? undefined;
-    else if (first === "shorts") (id = second), (isReel = true);
+    else if (first === "shorts") {
+      id = second;
+      isReel = true;
+    }
     else if (first === "embed" || first === "live" || first === "v") id = second;
   } else return null;
   if (!id || !YT_ID.test(id)) return null;

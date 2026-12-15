@@ -8,7 +8,6 @@ import type {
   PostDetail,
   PostsPage,
   ProjectCard,
-  ProjectDetail,
   Settings,
   SlugEntry,
   VideoCard,
@@ -68,13 +67,6 @@ export const getAbout = () =>
 
 export const getProjects = (qs = "") =>
   apiPage<ProjectCard>(withQuery("/projects", qs), ["projects"]);
-export const getProject = (slug: string) =>
-  api<ProjectDetail>(`/projects/${encodeURIComponent(slug)}`, [
-    "projects",
-    `project:${slug}`,
-  ]);
-export const getProjectSlugs = () =>
-  api<SlugEntry[]>("/projects/slugs", ["projects"]);
 
 export async function getPosts(qs = ""): Promise<PostsPage> {
   const { data, meta } = await request<{

@@ -30,3 +30,10 @@ context/
 Read AGENT.md. Implement context/features/backend/BE-01-monorepo-and-server-bootstrap.md exactly.
 ```
 Then go down the build order in `context/features/README.md`. After each feature: test, commit, confirm the tracker was updated.
+
+## Run locally
+`client/` and `server/` are two separate apps (no root `package.json`). Each app has its own copy of the shared Zod schemas and constants in `src/shared`, so client and server can be deployed separately. Change both copies together.
+```bash
+cd server && npm install && npm run dev   # API on PORT from server/.env
+cd client && npm install && npm run dev   # http://localhost:3000 (NEXT_PUBLIC_API_URL must use the same port)
+```

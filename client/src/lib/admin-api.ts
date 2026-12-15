@@ -1,4 +1,4 @@
-import type { ChangePasswordInput, LoginInput } from "@rohan/shared";
+import type { ChangePasswordInput, LoginInput } from "@/shared";
 import { publicEnv } from "@/lib/env";
 
 const API = publicEnv.NEXT_PUBLIC_API_URL;

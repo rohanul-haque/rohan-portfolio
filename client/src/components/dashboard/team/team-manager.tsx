@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardEmpty, DashboardError } from "@/components/dashboard/dashboard-states";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,12 +11,11 @@ import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibili
 import { TeamDialog } from "@/components/dashboard/team/team-dialog";
 import { TeamMemberCard } from "@/components/dashboard/team/team-member-card";
 import { TEAM_QUERY_KEY, type AdminTeamMember } from "@/components/dashboard/team/types";
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
-import { adminApi, AdminApiError } from "@/lib/admin-api";
+import { adminApi } from "@/lib/admin-api";
 
 function Manager({ members }: { members: AdminTeamMember[] }) {
   const queryClient = useQueryClient();
@@ -83,9 +83,7 @@ function Manager({ members }: { members: AdminTeamMember[] }) {
       </div>
 
       {ordered.length === 0 ? (
-        <p className="rounded-base border-2 border-dashed border-border bg-secondary-background p-10 text-center text-sm font-bold text-muted-foreground">
-          No team members yet. Use “Add Team Member” to create the first one.
-        </p>
+        <DashboardEmpty title="No team members yet" description="Use “Add Team Member” to create the first one." />
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
           <SortableContext items={ordered.map((m) => m._id)} strategy={rectSortingStrategy}>
@@ -127,9 +125,7 @@ export function TeamManager() {
   }
   if (error || !data) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription className="text-white">{error instanceof AdminApiError ? error.message : "Could not load the team."}</AlertDescription>
-      </Alert>
+      <DashboardError what="the team" error={error} />
     );
   }
   return <Manager members={data} />;

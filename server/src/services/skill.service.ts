@@ -1,4 +1,4 @@
-import { CACHE_TAGS, SKILL_CATEGORIES, type SkillInput } from "@rohan/shared";
+import { CACHE_TAGS, SKILL_CATEGORIES, type SkillInput } from "@/shared";
 import { Skill } from "@/models/Skill";
 import { revalidate } from "@/services/revalidate.service";
 import { ApiError } from "@/utils/apiError";
@@ -22,7 +22,7 @@ export async function listAdmin() {
 
 /** Visible skills grouped in category order (empty categories omitted). */
 export async function listPublic() {
-  const skills = await Skill.find({ isVisible: true }).sort({ order: 1, _id: 1 }).select("name category icon order -_id").lean();
+  const skills = await Skill.find({ isVisible: true }).sort({ order: 1, _id: 1 }).select("name category icon color order -_id").lean();
   return SKILL_CATEGORIES.map((category) => ({
     category,
     skills: skills.filter((s) => s.category === category),

@@ -1,7 +1,8 @@
 "use client";
 
+import { SelectField } from "@/components/common/select-field";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BUDGET_LABELS, MESSAGE_BUDGETS, MESSAGE_SUBJECTS, contactSchema, type ContactFormInput, type ContactInput } from "@rohan/shared";
+import { BUDGET_LABELS, MESSAGE_BUDGETS, MESSAGE_SUBJECTS, contactSchema, type ContactFormInput, type ContactInput } from "@/shared";
 import { CircleAlert, Send } from "lucide-react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
@@ -9,7 +10,6 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
@@ -120,13 +120,14 @@ export function ContactForm({ showBudget = false, showCounter = true }: { showBu
               <FormItem className="gap-1">
                 <FormLabel className="text-sm leading-5">Subject</FormLabel>
                 <FormControl>
-                  <NativeSelect className="w-full [&_select]:h-11 [&_select]:bg-background [&_select]:px-4 [&_select]:text-base" {...field}>
-                    {MESSAGE_SUBJECTS.map((s) => (
-                      <NativeSelectOption key={s} value={s}>
-                        {SUBJECT_OPTIONS[s]}
-                      </NativeSelectOption>
-                    ))}
-                  </NativeSelect>
+                  <SelectField
+                    name={field.name}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    options={MESSAGE_SUBJECTS.map((s) => ({ value: s, label: SUBJECT_OPTIONS[s] }))}
+                    aria-label="Subject"
+                    className="h-11 bg-background px-4 text-base text-foreground"
+                  />
                 </FormControl>
                 <FormMessage className={ERROR_CHIP} />
               </FormItem>
@@ -140,14 +141,14 @@ export function ContactForm({ showBudget = false, showCounter = true }: { showBu
                 <FormItem className="gap-1">
                   <FormLabel className="text-sm leading-5">Budget (Optional)</FormLabel>
                   <FormControl>
-                    <NativeSelect className="w-full [&_select]:h-11 [&_select]:bg-background [&_select]:px-4 [&_select]:text-base" {...field} value={field.value ?? ""} onChange={(e) => field.onChange(e.target.value || undefined)}>
-                      <NativeSelectOption value="">Not sure yet</NativeSelectOption>
-                      {MESSAGE_BUDGETS.map((b) => (
-                        <NativeSelectOption key={b} value={b}>
-                          {BUDGET_LABELS[b]}
-                        </NativeSelectOption>
-                      ))}
-                    </NativeSelect>
+                    <SelectField
+                      name={field.name}
+                      value={field.value ?? ""}
+                      onValueChange={(v) => field.onChange(v || undefined)}
+                      options={[{ value: "", label: "Not sure yet" }, ...MESSAGE_BUDGETS.map((b) => ({ value: b, label: BUDGET_LABELS[b] }))]}
+                      aria-label="Budget"
+                      className="h-11 bg-background px-4 text-base text-foreground"
+                    />
                   </FormControl>
                   <FormMessage className={ERROR_CHIP} />
                 </FormItem>

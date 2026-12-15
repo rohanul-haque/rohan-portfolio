@@ -1,3 +1,4 @@
+import { SectionComingSoon, SectionEmpty } from "@/components/site/section-notice";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import type { Counter } from "@/types/api";
@@ -16,9 +17,18 @@ function columns(count: number) {
   return "grid-cols-2 lg:grid-cols-4";
 }
 
-/** Row of big-number counter cards (`null`/empty renders nothing). Values are already resolved by the API (auto-sourced ones included). */
+/** Row of big-number counter cards (`null` = switched off, renders nothing; empty shows "No stats found"). Values are already resolved by the API (auto-sourced ones included). */
 export function Stats({ counters }: { counters: Counter[] | null }) {
-  if (!counters || counters.length === 0) return null;
+  if (!counters) return <SectionComingSoon id="stats" title="Stats" />;
+  if (counters.length === 0) {
+    return (
+      <section id="stats" aria-label="Stats" className="py-8">
+        <div className="mx-auto max-w-[1200px] px-4 md:px-6">
+          <SectionEmpty what="stats" />
+        </div>
+      </section>
+    );
+  }
   return (
     <section id="stats" aria-label="Stats" className="py-8">
       <div className="mx-auto max-w-[1200px] px-4 md:px-6">

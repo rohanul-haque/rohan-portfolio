@@ -1,13 +1,17 @@
 import {
+  BarChart3,
   Folder,
   GraduationCap,
   LayoutDashboard,
   Mail,
+  MoveHorizontal,
   PlayCircle,
   Settings,
+  Sparkles,
   Newspaper,
   User,
   Users,
+  Wrench,
   type LucideIcon,
 } from "lucide-react";
 
@@ -22,7 +26,11 @@ export type DashboardNavItem = {
 // Order matches the Stitch sidebar exactly.
 export const DASHBOARD_NAV: DashboardNavItem[] = [
   { title: "Overview", href: "/dashboard", icon: LayoutDashboard },
-  { title: "Hero & About", href: "/dashboard/hero-about", icon: User },
+  { title: "Hero", href: "/dashboard/hero", icon: Sparkles },
+  { title: "Marquee", href: "/dashboard/marquee", icon: MoveHorizontal },
+  { title: "Stats", href: "/dashboard/stats", icon: BarChart3 },
+  { title: "About", href: "/dashboard/about", icon: User },
+  { title: "Skills", href: "/dashboard/skills", icon: Wrench },
   { title: "Experience & Education", href: "/dashboard/experience", icon: GraduationCap },
   { title: "Projects", href: "/dashboard/projects", icon: Folder },
   { title: "Core Team", href: "/dashboard/team", icon: Users },
@@ -37,5 +45,6 @@ export function isNavActive(pathname: string, href: string): boolean {
 }
 
 export function getPageTitle(pathname: string): string {
+  if (pathname === "/dashboard/profile") return "Profile";
   return DASHBOARD_NAV.find((item) => isNavActive(pathname, item.href))?.title ?? "Dashboard";
 }

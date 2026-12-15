@@ -220,4 +220,24 @@ describe("public projects", () => {
   it("unknown slug → 404", async () => {
     expect((await pub("/nope")).status).toBe(404);
   });
+
+  describe("featured limit", () => {
+    it("at most four projects can be featured at once (create and update)", async () => {
+      for (let i = 1; i <= 4; i++) expect((await admin("post").send(body(`Featured ${i}`, { featured: true }))).status).toBe(201);
+      const fifth = await admin("post").send(body("Featured 5", { featured: true }));
+      expect(fifth.status).toBe(400);
+      expect(fifth.body.error.details.fieldErrors.featured[0]).toMatch(/4 projects/);
+
+      const plain = await create("Not featured");
+      expect((await admin("put", `/${plain._id}`).send({ featured: true })).status).toBe(400);
+    });
+
+    it("un-featuring frees a slot, and re-saving an already featured project is allowed", async () => {
+      const ids: string[] = [];
+      for (let i = 1; i <= 4; i++) ids.push((await admin("post").send(body(`Feat ${i}`, { featured: true }))).body.data._id);
+      expect((await admin("put", `/${ids[0]}`).send({ featured: true, summary: "Edited summary that is long enough here." })).status).toBe(200);
+      expect((await admin("put", `/${ids[0]}`).send({ featured: false })).status).toBe(200);
+      expect((await admin("post").send(body("Takes the slot", { featured: true }))).status).toBe(201);
+    });
+  });
 });

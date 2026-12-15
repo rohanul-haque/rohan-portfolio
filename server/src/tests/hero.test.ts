@@ -25,7 +25,6 @@ const valid = {
   intro: "I build fast, scalable full-stack web applications from Dhaka.",
   primaryCta: { label: "Download CV", href: "#about" },
   secondaryCta: { label: "Contact Me", href: "https://example.com/contact" },
-  techMarquee: ["React", "Node.js"],
 };
 const img = (id: string) => ({ url: `https://res.cloudinary.com/demo/image/upload/${id}.png`, publicId: id, alt: "" });
 const hero = (method: "get" | "put", body?: unknown) => {
@@ -83,11 +82,9 @@ describe("admin hero", () => {
     expect(revalidate).not.toHaveBeenCalled();
   });
 
-  it("PUT rejects >5 roles, >20 marquee items, long marquee items and bad hrefs", async () => {
+  it("PUT rejects >5 roles and bad hrefs", async () => {
     const six = ["a", "b", "c", "d", "e", "f"];
     expect((await hero("put", { ...valid, roles: six })).status).toBe(400);
-    expect((await hero("put", { ...valid, techMarquee: Array.from({ length: 21 }, (_, i) => `t${i}`) })).status).toBe(400);
-    expect((await hero("put", { ...valid, techMarquee: ["x".repeat(25)] })).status).toBe(400);
     expect((await hero("put", { ...valid, primaryCta: { label: "Go", href: "javascript:alert(1)" } })).status).toBe(400);
     expect((await hero("put", { ...valid, primaryCta: { label: "Go", href: "//evil.example" } })).status).toBe(400);
     expect((await hero("put", { ...valid, primaryCta: { label: "Go", href: "/about" } })).status).toBe(200);
@@ -106,5 +103,24 @@ describe("admin hero", () => {
     await hero("put", { ...valid, image: null });
     expect(destroyMedia).toHaveBeenCalledWith("two");
     expect((await hero("get")).body.data.image).toBeNull();
+  });
+
+  it("the three image cards default to 3, can be edited, and must stay 3 with text", async () => {
+    const defaults = (await hero("get")).body.data.floatCards as Array<{ icon: string; text: string; visible: boolean }>;
+    expect(defaults).toHaveLength(3);
+    const cards = [
+      { icon: "🚀", text: "Open to work", visible: true },
+      { icon: "", text: "5 years of experience", visible: false },
+      { icon: "⚡", text: "Fast replies", visible: true },
+    ];
+    const saved = await hero("put", { ...valid, floatCards: cards });
+    expect(saved.status).toBe(200);
+    expect(saved.body.data.floatCards).toEqual(cards);
+    // omitted = keep
+    await hero("put", valid);
+    expect((await hero("get")).body.data.floatCards).toEqual(cards);
+    // wrong count / empty text → 400
+    expect((await hero("put", { ...valid, floatCards: cards.slice(0, 2) })).status).toBe(400);
+    expect((await hero("put", { ...valid, floatCards: [cards[0], { ...cards[1], text: " " }, cards[2]] })).status).toBe(400);
   });
 });

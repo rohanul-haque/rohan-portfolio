@@ -1,15 +1,15 @@
-import { Search } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { SearchInput } from "@/components/common/search-input";
 import { SortSelect } from "@/components/site/sort-select";
 import { buttonVariants } from "@/components/ui/button";
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group";
 import { listHref, type ListParams } from "@/lib/list-url";
 import { cn } from "@/lib/utils";
 
 type Option = { value: string; label: string };
 
 type ListToolbarProps = {
-  /** Page path, e.g. `/projects`. The form submits back to it with GET, so everything works without JavaScript. */
+  /** Page path, e.g. `/projects`; category links point here. */
   basePath: string;
   searchLabel: string;
   searchPlaceholder: string;
@@ -25,25 +25,18 @@ type ListToolbarProps = {
   defaults?: ListParams;
 };
 
-/** Search + category tabs + sort for the public list pages (Projects now; Blog and Videos reuse it). Server-rendered; state lives in the URL. */
+/**
+ * Search + category tabs + sort for the public list pages. Nothing is filtered in the browser: the search box (debounced,
+ * no button), the tabs and the sort all change the URL, and the server renders the matching page of results.
+ */
 export function ListToolbar({ basePath, searchLabel, searchPlaceholder, q, categories, category = "", categoryParam = "category", sortOptions, sort, defaults = {} }: ListToolbarProps) {
   const hrefFor = (value: string) => listHref(basePath, { q, [categoryParam]: value, sort }, defaults);
 
   return (
-    <form method="get" action={basePath} role="search" aria-label={searchLabel} className="flex flex-wrap items-center justify-between gap-4 rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow">
-      {category ? <input type="hidden" name={categoryParam} value={category} /> : null}
-
-      <InputGroup className="h-11 min-w-55 flex-1 bg-background">
-        <InputGroupAddon>
-          <Search aria-hidden="true" />
-        </InputGroupAddon>
-        <InputGroupInput type="search" name="q" defaultValue={q} placeholder={searchPlaceholder} aria-label={searchLabel} maxLength={100} />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton type="submit" variant="default" size="sm">
-            Search
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
+    <div role="search" aria-label={searchLabel} className="flex flex-wrap items-center justify-between gap-4 rounded-base border-2 border-border bg-secondary-background p-4 shadow-shadow">
+      <Suspense fallback={<div className="h-11 min-w-55 flex-1 rounded-base border-2 border-border bg-background" />}>
+        <SearchInput placeholder={searchPlaceholder} label={searchLabel} className="h-11 min-w-55 flex-1 bg-background" />
+      </Suspense>
 
       {categories && categories.length > 0 ? (
         <nav aria-label="Filter by category" className="flex flex-wrap gap-2">
@@ -63,7 +56,11 @@ export function ListToolbar({ basePath, searchLabel, searchPlaceholder, q, categ
         </nav>
       ) : null}
 
-      {sortOptions && sortOptions.length > 0 && sort ? <SortSelect label={`Sort ${searchLabel.toLowerCase()}`} value={sort} options={sortOptions} /> : null}
-    </form>
+      {sortOptions && sortOptions.length > 0 && sort ? (
+        <Suspense fallback={null}>
+          <SortSelect label={`Sort ${searchLabel.toLowerCase()}`} value={sort} options={sortOptions} defaultValue={defaults.sort === undefined ? undefined : String(defaults.sort)} />
+        </Suspense>
+      ) : null}
+    </div>
   );
 }

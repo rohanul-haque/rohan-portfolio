@@ -1,4 +1,4 @@
-import type { SECTION_KEYS } from "@rohan/shared";
+import type { SECTION_KEYS } from "@/shared";
 import type { MessageStatus, MessageSubject } from "@/components/dashboard/messages/types";
 
 export type SectionKey = (typeof SECTION_KEYS)[number];
@@ -11,7 +11,7 @@ export type StatsSummary = {
   team: { total: number; active: number };
   messages: { unread: number };
   timeline: { experience: number; education: number };
-  sections: { visible: number; total: number; flags: Record<SectionKey, boolean> };
+  sections: { visible: number; total: number; flags: Record<SectionKey | "marquee", boolean> };
   recentMessages: {
     _id: string;
     name: string;

@@ -1,7 +1,6 @@
-import type { MediaRefInput, VIDEO_CATEGORIES, VIDEO_PLATFORMS } from "@rohan/shared";
+import type { MediaRefInput, VIDEO_PLATFORMS } from "@/shared";
 
 export type VideoPlatform = (typeof VIDEO_PLATFORMS)[number];
-export type VideoCategory = (typeof VIDEO_CATEGORIES)[number];
 
 export const PLATFORM_LABELS: Record<VideoPlatform, string> = { youtube: "YouTube", facebook: "Facebook", linkedin: "LinkedIn", instagram: "Instagram", vimeo: "Vimeo", other: "Link" };
 export const PLATFORM_COLORS: Record<VideoPlatform, string> = {
@@ -11,12 +10,6 @@ export const PLATFORM_COLORS: Record<VideoPlatform, string> = {
   instagram: "bg-accent-yellow",
   vimeo: "bg-accent-green",
   other: "bg-background",
-};
-export const CATEGORY_LABELS: Record<VideoCategory, string> = {
-  "nextjs-react": "Next.js & React",
-  "mongodb-backend": "MongoDB & Backend",
-  "nodejs-systems": "Node.js Systems",
-  "ui-tailwind": "UI & Tailwind",
 };
 
 /** A video as returned by `GET /admin/videos`. */
@@ -30,7 +23,7 @@ export type AdminVideo = {
   thumbnail?: (MediaRefInput & { publicId: string }) | null;
   thumbnailUrl?: string;
   duration?: string;
-  category?: VideoCategory;
+  category?: string;
   isReel: boolean;
   featured: boolean;
   featuredOrder?: number;
@@ -50,7 +43,10 @@ export type AdminVideosMeta = {
 export type AdminVideosPage = { items: AdminVideo[]; meta: AdminVideosMeta };
 
 export const VIDEOS_QUERY_KEY = ["admin", "videos"] as const;
-export const VIDEOS_PAGE_SIZE = 50;
+export const VIDEOS_PAGE_SIZE = 12;
+
+/** What `POST /admin/videos/metadata` finds out from a link. */
+export type VideoLookup = { platform: VideoPlatform; isReel: boolean; title?: string; description?: string; thumbnailUrl?: string; duration?: string; views?: number };
 
 export const videoImage = (v: AdminVideo): string | null => v.thumbnail?.url ?? v.thumbnailUrl ?? null;
 

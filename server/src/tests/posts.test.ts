@@ -9,6 +9,7 @@ vi.mock("@/services/revalidate.service", () => ({ revalidate }));
 vi.mock("@/services/media.service", () => ({ destroyMedia, uploadMedia: vi.fn() }));
 
 import { app } from "@/app";
+import { PostView } from "@/models/PostView";
 import { Post } from "@/models/Post";
 import { seedAdmin } from "@/scripts/seed";
 
@@ -24,7 +25,9 @@ const body = (title: string, extra: object = {}) => ({ title, contentHtml: "<p>S
 const create = async (title: string, extra: object = {}) =>
   (await admin("post").send(body(title, extra))).body.data as { _id: string; slug: string };
 const publish = (title: string, extra: object = {}) => create(title, { status: "published", ...extra });
-const slugsOf = (res: request.Response) => (res.body.data.items as Array<{ slug: string }>).map((p) => p.slug);
+// Auto slugs end in a 10-digit number; the specs compare the readable part only.
+const plain = (slug: string) => slug.replace(/-\d{10}$/, "");
+const slugsOf = (res: request.Response) => (res.body.data.items as Array<{ slug: string }>).map((p) => plain(p.slug));
 
 beforeAll(async () => {
   mongod = await MongoMemoryServer.create();
@@ -42,6 +45,7 @@ afterAll(async () => {
 
 beforeEach(async () => {
   await Post.deleteMany({});
+  await PostView.deleteMany({});
   revalidate.mockClear();
   destroyMedia.mockClear();
 });
@@ -55,26 +59,30 @@ describe("admin posts", () => {
     const res = await admin("post").send(body("Hello World Post", { contentHtml: `<p>Hi there</p><script>alert(1)</script>` }));
     expect(res.status).toBe(201);
     expect(res.body.data.contentHtml).toBe("<p>Hi there</p>");
-    expect(res.body.data).toMatchObject({ slug: "hello-world-post", excerpt: "Hi there", readingTime: 1, language: "en", status: "draft", views: 0, source: "original" });
+    expect(res.body.data).toMatchObject({ excerpt: "Hi there", readingTime: 1, language: "en", status: "draft", views: 0, source: "original" });
+    expect(res.body.data.slug).toMatch(/^hello-world-post-\d{10}$/);
     expect(res.body.data).not.toHaveProperty("contentText");
     expect(res.body.data.publishedAt).toBeUndefined();
-    expect(revalidate).toHaveBeenCalledWith(["posts", "home", "post:hello-world-post"]);
-    const stored = await Post.findOne({ slug: "hello-world-post" }).select("+contentText").lean();
+    expect(revalidate).toHaveBeenCalledWith(["posts", "home", `post:${res.body.data.slug}`]);
+    const stored = await Post.findOne({ slug: res.body.data.slug }).select("+contentText").lean();
     expect(stored?.contentText).toBe("Hi there");
   });
 
   it("a Bangla post gets language bn and a fallback slug that is editable", async () => {
     const res = await admin("post").send(body("আমার প্রথম ব্লগ পোস্ট", { contentHtml: "<p>আমি বাংলায় লিখছি এবং এটি পুরো বাংলা লেখা</p>" }));
     expect(res.body.data.language).toBe("bn");
-    expect(res.body.data.slug).toMatch(/^item-[0-9a-f]{6}$/);
+    expect(res.body.data.slug).toMatch(/^post-\d{10}$/);
     const upd = await admin("put", `/${res.body.data._id}`).send({ slug: "my-first-post" });
     expect(upd.body.data.slug).toBe("my-first-post");
   });
 
-  it("duplicate title → -2; taken explicit slug → 409", async () => {
-    await create("Same Title Here");
-    expect((await create("Same Title Here")).slug).toBe("same-title-here-2");
-    expect((await admin("post").send(body("Another Title", { slug: "same-title-here" }))).status).toBe(409);
+  it("same title twice → two different numbered slugs; taken explicit slug → 409", async () => {
+    const a = await create("Same Title Here");
+    const b = await create("Same Title Here");
+    expect(a.slug).toMatch(/^same-title-here-\d{10}$/);
+    expect(b.slug).toMatch(/^same-title-here-\d{10}$/);
+    expect(b.slug).not.toBe(a.slug);
+    expect((await admin("post").send(body("Another Title", { slug: a.slug }))).status).toBe(409);
   });
 
   it("publishing sets publishedAt once; explicit publishedAt is respected", async () => {
@@ -134,7 +142,7 @@ describe("public posts", () => {
     expect(slugsOf(list)).toEqual(["visible-post"]);
     expect((await pub(`/${draft.slug}`)).status).toBe(404);
     expect((await pub(`/${future.slug}`)).status).toBe(404);
-    expect((await pub("/slugs")).body.data.map((s: { slug: string }) => s.slug)).toEqual(["visible-post"]);
+    expect((await pub("/slugs")).body.data.map((s: { slug: string }) => plain(s.slug))).toEqual(["visible-post"]);
     expect((await request(app).post(`/api/v1/public/posts/${future.slug}/view`)).status).toBe(404);
   });
 
@@ -153,7 +161,7 @@ describe("public posts", () => {
     await publish("New Featured", { featured: true, publishedAt: "2024-06-01T00:00:00.000Z" });
     await publish("Plain Post One", { publishedAt: "2024-03-01T00:00:00.000Z" });
     const page1 = await pub();
-    expect(page1.body.data.featured.slug).toBe("new-featured");
+    expect(plain(page1.body.data.featured.slug)).toBe("new-featured");
     expect(slugsOf(page1)).toEqual(["plain-post-one", "old-featured"]);
     expect(page1.body.meta.total).toBe(2);
 
@@ -185,30 +193,34 @@ describe("public posts", () => {
     await publish("Orig Two", { publishedAt: "2024-03-01T00:00:00.000Z" });
     await publish("Orig Three", { publishedAt: "2024-02-01T00:00:00.000Z" });
     const related = (await pub(`/${main.slug}`)).body.data.related as Array<{ slug: string }>;
-    expect(related.map((r) => r.slug)).toEqual(["other-linked", "orig-one", "orig-two"]);
+    expect(related.map((r) => plain(r.slug))).toEqual(["other-linked", "orig-one", "orig-two"]);
   });
 });
 
 describe("view counter", () => {
-  const view = (slug: string, jar = "") =>
-    request(app).post(`/api/v1/public/posts/${slug}/view`).set("Cookie", jar);
+  const view = (slug: string, ip = "10.9.0.1") =>
+    request(app).post(`/api/v1/public/posts/${slug}/view`).set("X-Forwarded-For", ip);
 
-  it("increments once per visitor (cookie), 204, revalidates list/home/article tags", async () => {
+  it("counts once per IP, ever; another IP counts again; 204; revalidates only when it counted", async () => {
     const p = await publish("Count Me In");
     revalidate.mockClear();
-    const first = await view(p.slug);
+    const first = await view(p.slug, "10.9.0.1");
+    expect(first.status).toBe(204);
     expect(revalidate).toHaveBeenCalledTimes(1);
     expect(revalidate).toHaveBeenCalledWith(["posts", "home", `post:${p.slug}`]);
-    expect(first.status).toBe(204);
-    const jar = (first.headers["set-cookie"] as unknown as string[])[0]!.split(";")[0]!;
-    expect(jar).toBe(`rv_${p.slug}=1`);
-    expect((await view(p.slug, jar)).status).toBe(204);
+    // same IP again, even without any cookie: not counted
+    expect((await view(p.slug, "10.9.0.1")).status).toBe(204);
     expect((await Post.findOne({ slug: p.slug }).lean())?.views).toBe(1);
-    // a visitor without the cookie counts again
-    await view(p.slug);
+    // a different IP counts
+    await view(p.slug, "10.9.0.2");
     expect((await Post.findOne({ slug: p.slug }).lean())?.views).toBe(2);
-    // the cookie-deduped repeat did not revalidate again; the cookie-less visit did
     expect(revalidate).toHaveBeenCalledTimes(2);
+  });
+
+  it("parallel requests from one IP count once", async () => {
+    const p = await publish("Parallel Visitors Post");
+    await Promise.all([view(p.slug, "10.9.1.1"), view(p.slug, "10.9.1.1"), view(p.slug, "10.9.1.1")]);
+    expect((await Post.findOne({ slug: p.slug }).lean())?.views).toBe(1);
   });
 
   it("unknown slug → 404", async () => {

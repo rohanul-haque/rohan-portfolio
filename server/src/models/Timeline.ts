@@ -1,10 +1,14 @@
 import { model, Schema, type InferSchemaType } from "mongoose";
-import { TIMELINE_TYPES } from "@rohan/shared";
+import { TIMELINE_TYPES } from "@/shared";
 
 const timelineSchema = new Schema(
   {
     type: { type: String, enum: TIMELINE_TYPES, required: true },
+    /** Display text derived from the two dates ("Jan 2023 — Present"); older entries only have this. */
     period: { type: String, required: true, trim: true },
+    startDate: String,
+    /** Empty = ongoing. */
+    endDate: String,
     locationLabel: String,
     title: { type: String, required: true, trim: true },
     organization: { type: String, required: true, trim: true },

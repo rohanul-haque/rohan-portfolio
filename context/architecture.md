@@ -16,7 +16,7 @@
                     │  /api/v1/public/*  /api/v1/auth/*  /api/v1/admin/*      │
                     │  services · validation · uploads (Cloudinary) · email   │
                     └──────┬─────────────────┬───────────────┬────────────────┘
-                     MongoDB Atlas       Cloudinary        Resend
+                     MongoDB Atlas       Cloudinary        Gmail SMTP
 ```
 
 ## 2. Rendering & caching
@@ -28,17 +28,15 @@
 | Dashboard             | Client Components, TanStack Query, `credentials: "include"`                                                                                                                                                                 |
 | Revalidation          | After every admin write the server calls `POST {NEXT_REVALIDATE_URL}` with `x-revalidate-secret` and `{ tags }`. Route calls `revalidateTag(tag, "max")` (Next 16 needs the profile arg — verify against installed version) |
 
-Cache tags: `settings`, `home`, `hero`, `counters`, `about`, `skills`, `timeline`, `team`, `projects`, `project:<slug>`, `posts`, `post:<slug>`, `videos` (constants in `shared` — BE-03).
+Cache tags: `settings`, `home`, `hero`, `marquee`, `counters`, `about`, `skills`, `timeline`, `team`, `projects`, `project:<slug>`, `posts`, `post:<slug>`, `videos` (constants in `src/shared` of each app — BE-03).
 
 ## 3. Repository layout
 
 ```
 rohan-portfolio/
 ├─ AGENT.md  CLAUDE.md  context/
-├─ package.json                 # npm workspaces: client, server, shared; concurrently dev script
-├─ shared/                      # @rohan/shared
-│  └─ src/ constants.ts  schemas/<resource>.ts  utils/videoUrl.ts  index.ts
-├─ client/                      # Next.js 16
+├─ README.md  BUILD_COMMANDS.md   # no root package.json: client/ and server/ are installed, run and deployed separately
+├─ client/                      # Next.js 16 — own copy of the shared code in src/shared
 │  ├─ components.json           # shadcn config (neobrutalism registry)
 │  ├─ scripts/add-neo-components.sh
 │  └─ src/
@@ -60,6 +58,7 @@ rohan-portfolio/
 │     └─ proxy.ts
 └─ server/
    └─ src/
+      ├─ shared/      constants.ts  schemas/<resource>.ts  utils/videoUrl.ts  index.ts   (a copy also lives in client/src/shared)
       ├─ server.ts  app.ts
       ├─ config/ env.ts db.ts cloudinary.ts logger.ts
       ├─ middleware/ auth.ts validate.ts rateLimit.ts upload.ts error.ts
@@ -83,11 +82,11 @@ rohan-portfolio/
 
 **Public**: `GET /public/settings` [BE-07] · `POST /public/analytics/pageview` [BE-21, phase 2] · `GET /public/home` [BE-18] · `GET /public/about` [BE-18] · `GET /public/projects` `/public/projects/:slug` `/public/projects/slugs` [BE-14] · `GET /public/posts` `/public/posts/:slug` `/public/posts/slugs` · `POST /public/posts/:slug/view` [BE-15] · `GET /public/videos` [BE-16] · `POST /public/contact` [BE-17]
 **Auth** [BE-05]: `POST /auth/login` · `POST /auth/logout` · `GET /auth/me` · `PATCH /auth/password`
-**Admin**: media [BE-06] · settings [BE-07] · hero [BE-08] · counters [BE-09] · about [BE-10] · skills [BE-11] · timeline [BE-12] · team [BE-13] · projects [BE-14] · posts [BE-15] · videos [BE-16] · messages [BE-17] · stats [BE-19, BE-21]
+**Admin**: media [BE-06] · settings [BE-07] · hero [BE-08] · marquee · counters [BE-09] · about [BE-10] · skills [BE-11] · timeline [BE-12] · team [BE-13] · projects [BE-14] · posts [BE-15] · videos [BE-16] · messages [BE-17] · stats [BE-19, BE-21]
 
 ## 6. Data models (owner feature)
 
-`Admin` [BE-04] · `Media` [BE-06] · `SiteSettings` singleton [BE-07] · `Hero` singleton [BE-08] · `Counter` [BE-09] · `About` singleton [BE-10] · `Skill` [BE-11] · `Timeline` [BE-12] · `TeamMember` [BE-13] · `Project` [BE-14] · `Post` [BE-15] · `Video` [BE-16] · `ContactMessage` [BE-17] · `PageViewDaily` [BE-21, phase 2].
+`Admin` [BE-04] · `Media` [BE-06] · `SiteSettings` singleton [BE-07] · `Hero` singleton [BE-08] · `Marquee` singleton · `Counter` [BE-09] · `About` singleton [BE-10] · `Skill` [BE-11] · `Timeline` [BE-12] · `TeamMember` [BE-13] · `Project` [BE-14] · `Post` [BE-15] · `Video` [BE-16] · `ContactMessage` [BE-17] · `PageViewDaily` [BE-21, phase 2].
 Embedded: `MediaRef { url, publicId, width, height, format, alt }`, `SeoFields { title?, description?, ogImage?: MediaRef, noindex? }`.
 All models `timestamps: true`; list models have `order` and `isVisible`.
 
@@ -98,4 +97,4 @@ Login → bcrypt compare → JWT (`sub`, 7d) in cookie `token` (`httpOnly; Secur
 ## 8. Environment variables
 
 `client/.env.local`: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_API_URL`, `REVALIDATE_SECRET`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`.
-`server/.env`: `NODE_ENV`, `PORT`, `CLIENT_URL`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `COOKIE_DOMAIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, `CONTACT_TO_EMAIL`, `IP_HASH_SALT`, `NEXT_REVALIDATE_URL`, `REVALIDATE_SECRET`. Server validates them with Zod at boot (BE-01).
+`server/.env`: `NODE_ENV`, `PORT`, `CLIENT_URL`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `COOKIE_DOMAIN`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `MAIL_FROM_NAME`, `CONTACT_TO_EMAIL`, `IP_HASH_SALT`, `NEXT_REVALIDATE_URL`, `REVALIDATE_SECRET`. Server validates them with Zod at boot (BE-01).

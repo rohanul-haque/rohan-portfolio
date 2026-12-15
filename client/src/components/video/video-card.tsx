@@ -1,14 +1,15 @@
+import { Eye } from "lucide-react";
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { PlatformBadge } from "@/components/video/platform-badge";
 import { VideoPlayerDialog } from "@/components/video/video-player-dialog";
 import { isBangla, tileColor } from "@/lib/text";
-import { cn, formatDate } from "@/lib/utils";
+import { cn, formatCompact, formatDate } from "@/lib/utils";
 import type { VideoCard as VideoCardData } from "@/types/api";
 
 /** Video tile: thumbnail with platform + duration badges and a play button that opens the player dialog. */
-export function VideoCard({ video, showDate = true }: { video: VideoCardData; showDate?: boolean }) {
-  const { title, publishedAt, duration, platform } = video;
+export function VideoCard({ video, showDate = true, as: Heading = "h3" }: { video: VideoCardData; showDate?: boolean; as?: "h2" | "h3" }) {
+  const { title, publishedAt, duration, platform, views } = video;
   const thumb = video.thumbnail?.url ?? video.thumbnailUrl;
 
   return (
@@ -34,13 +35,20 @@ export function VideoCard({ video, showDate = true }: { video: VideoCardData; sh
         <VideoPlayerDialog title={title} description={video.description} url={video.url} embedUrl={video.embedUrl} platform={platform} isReel={video.isReel} />
       </div>
       <div className="min-w-0">
-        <h3 className={cn("truncate font-bold", isBangla(title) ? "font-bangla" : "font-heading")} title={title}>
+        <Heading className={cn("truncate font-bold", isBangla(title) ? "font-bangla" : "font-heading")} title={title}>
           {title}
-        </h3>
-        {showDate ? (
-          <time dateTime={publishedAt} className="font-mono text-xs text-muted-foreground">
-            {formatDate(publishedAt)}
-          </time>
+        </Heading>
+        {showDate || views > 0 ? (
+          <div className="flex flex-wrap items-center gap-x-3 font-mono text-xs text-muted-foreground">
+            {views > 0 ? (
+              <span className="inline-flex items-center gap-1">
+                <Eye aria-hidden="true" className="size-4" />
+                <span className="sr-only">Views:</span>
+                {formatCompact(views)}
+              </span>
+            ) : null}
+            {showDate ? <time dateTime={publishedAt}>{formatDate(publishedAt)}</time> : null}
+          </div>
         ) : null}
       </div>
     </Card>

@@ -1,4 +1,4 @@
-import { parseVideoUrl } from "@rohan/shared";
+import { parseVideoUrl } from "@/shared";
 import { describe, expect, it } from "vitest";
 
 describe("parseVideoUrl", () => {

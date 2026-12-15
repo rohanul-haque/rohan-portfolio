@@ -1,4 +1,4 @@
-import { SUBJECT_LABELS } from "@rohan/shared";
+import { SUBJECT_LABELS } from "@/shared";
 import type { AdminMessage } from "@/components/dashboard/messages/types";
 import { relativeTime } from "@/lib/relative-time";
 import { cn } from "@/lib/utils";

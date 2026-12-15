@@ -30,6 +30,7 @@ export function buildDefaultSettings() {
     socials: {},
     sections: {
       hero: true,
+      stats: true,
       about: true,
       skills: true,
       journey: true,

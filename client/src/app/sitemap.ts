@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getPostSlugs, getProjectSlugs, getSettings } from "@/lib/api";
+import { getPostSlugs, getSettings } from "@/lib/api";
+import { LINK_SECTION } from "@/lib/site-nav";
 import type { SlugEntry } from "@/types/api";
 
 const STATIC_ROUTES = ["/about", "/projects", "/blog", "/videos", "/contact"] as const;
@@ -13,15 +14,16 @@ async function slugsOrEmpty(load: () => Promise<SlugEntry[]>): Promise<SlugEntry
   }
 }
 
-/** /sitemap.xml — the static pages plus every published project and post, built from live data. */
+/** /sitemap.xml — the static pages plus every published post, built from live data. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [settings, projects, posts] = await Promise.all([getSettings(), slugsOrEmpty(getProjectSlugs), slugsOrEmpty(getPostSlugs)]);
+  const [settings, posts] = await Promise.all([getSettings(), slugsOrEmpty(getPostSlugs)]);
+  // A page switched off in the dashboard shows "Coming soon" and is noindex, so it stays out of the sitemap.
+  const on = (route: string) => settings.sections[LINK_SECTION[route] ?? "hero"] !== false;
   const base = settings.canonicalUrl.replace(/\/$/, "");
 
   return [
     { url: `${base}/`, priority: 1 },
-    ...STATIC_ROUTES.map((route) => ({ url: `${base}${route}`, priority: 0.8 })),
-    ...projects.map(({ slug, updatedAt }) => ({ url: `${base}/projects/${slug}`, lastModified: updatedAt, priority: 0.8 })),
-    ...posts.map(({ slug, updatedAt }) => ({ url: `${base}/blog/${slug}`, lastModified: updatedAt, priority: 0.8 })),
+    ...STATIC_ROUTES.filter(on).map((route) => ({ url: `${base}${route}`, priority: 0.8 })),
+    ...(on("/blog") ? posts : []).map(({ slug, updatedAt }) => ({ url: `${base}/blog/${slug}`, lastModified: updatedAt, priority: 0.8 })),
   ];
 }

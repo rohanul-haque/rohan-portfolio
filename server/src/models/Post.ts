@@ -1,4 +1,4 @@
-import { POST_LANGUAGES, POST_SOURCES } from "@rohan/shared";
+import { POST_LANGUAGES, POST_SOURCES } from "@/shared";
 import { model, Schema, type InferSchemaType } from "mongoose";
 import { mediaRefSchema, seoFieldsSchema } from "@/models/_shared";
 

@@ -3,7 +3,7 @@ import type {
   ProjectCreateInput,
   ProjectPublicQuery,
   ProjectUpdateInput,
-} from "@rohan/shared";
+} from "@/shared";
 import type { RequestHandler } from "express";
 import * as projects from "@/services/project.service";
 import { created, noContent, ok } from "@/utils/response";

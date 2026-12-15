@@ -1,38 +1,24 @@
-import { ArrowUpRight, Eye } from "lucide-react";
+import { ComingSoon } from "@/components/site/section-notice";
+import { Eye } from "lucide-react";
 import type { Metadata } from "next";
 import { PostCard } from "@/components/blog/post-card";
 import { RichContent } from "@/components/blog/rich-content";
 import { ShareButtons } from "@/components/blog/share-buttons";
-import { SourceBadge } from "@/components/blog/source-badge";
 import { ViewTracker } from "@/components/blog/view-tracker";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHeader } from "@/components/site/page-header";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { getPost, getPostSlugs, getSettings } from "@/lib/api";
-import { samplePostDetail, samplePosts } from "@/lib/sample-content";
-import { DEFAULT_OG_IMAGE, absoluteUrl, buildPostGraph } from "@/lib/seo";
-import { isBangla, shortUrl } from "@/lib/text";
+import { getHome, getPost, getPostSlugs, getSettings } from "@/lib/api";
+import { optimizedImage } from "@/lib/cloudinary";
+import { absoluteUrl, buildPageMetadata, buildPostGraph } from "@/lib/seo";
+import { isBangla } from "@/lib/text";
 import { cn, formatCompact, formatDate } from "@/lib/utils";
 import Image from "next/image";
 
 type Params = Promise<{ slug: string }>;
-
-/** The real post from the API; while the dashboard has no such post, a placeholder article with the same slug. */
-async function loadPost(slug: string) {
-  const sample = samplePostDetail(slug);
-  try {
-    return await getPost(slug);
-  } catch (error) {
-    if (sample) return sample;
-    throw error;
-  }
-}
-
-const SOURCE_NAMES = { linkedin: "LinkedIn", facebook: "Facebook", original: "this site" } as const;
 
 export async function generateStaticParams() {
   try {
@@ -41,45 +27,51 @@ export async function generateStaticParams() {
   } catch {
     // API unreachable at build time: pages render on demand instead.
   }
-  if (samplePosts.length > 0) return samplePosts.map(({ slug }) => ({ slug }));
   // Cache Components needs at least one param to validate the route; this one simply 404s.
   return [{ slug: "_" }];
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const [post, settings] = await Promise.all([loadPost(slug), getSettings()]);
+  const [post, settings] = await Promise.all([getPost(slug), getSettings()]);
   const title = post.seo?.title || post.title;
-  const description = post.seo?.description || post.excerpt;
-  const canonical = `/blog/${post.slug}`;
-  const image = post.seo?.ogImage ?? post.coverImage;
+  const description = post.seo?.description || post.excerpt || settings.seo.metaDescription;
+  // The cover uploaded with the post is what a shared link previews; a custom SEO image is the fallback.
+  const image = post.coverImage ?? post.seo?.ogImage;
+  const base = buildPageMetadata({ settings, title, description, path: `/blog/${post.slug}`, image, type: "article", noindex: settings.sections.blog === false });
   return {
-    title,
-    description,
+    ...base,
     keywords: post.tags,
-    authors: [{ name: settings.siteName }],
-    alternates: { canonical },
-    twitter: { card: "summary_large_image", title, description, images: [image?.url ?? DEFAULT_OG_IMAGE.url] },
-    robots: post.seo?.noindex ? { index: false, follow: false } : undefined,
+    authors: [{ name: settings.siteName, url: settings.canonicalUrl }],
+    robots: post.seo?.noindex || settings.sections.blog === false ? { index: false, follow: false } : base.robots,
     openGraph: {
+      ...base.openGraph,
       type: "article",
-      title: `${title} | ${settings.siteName}`,
-      description,
-      url: absoluteUrl(settings, canonical),
+      locale: post.language === "bn" ? "bn_BD" : "en_US",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       authors: [settings.siteName],
+      section: "Blog",
       tags: post.tags,
-      images: image ? [{ url: image.url, width: image.width, height: image.height, alt: image.alt || post.title }] : [DEFAULT_OG_IMAGE],
     },
   };
+}
+
+/** The Hero section portrait, used as the author avatar; null when the Hero is off or has no image. */
+async function loadAuthorImage() {
+  try {
+    return (await getHome()).hero?.image?.url ?? null;
+  } catch {
+    return null;
+  }
 }
 
 /** /blog/[slug] — back banner, title + author row, share, cover, sanitised body, original-post card, tags, related posts. */
 export default async function BlogArticlePage({ params }: { params: Params }) {
   const { slug } = await params;
-  const [post, settings] = await Promise.all([loadPost(slug), getSettings()]);
-  const { title, coverImage, contentHtml, originalUrl, source, tags, share, related, language, readingTime, publishedAt, views } = post;
+  const [post, settings, authorImage] = await Promise.all([getPost(slug), getSettings(), loadAuthorImage()]);
+  if (settings.sections.blog === false) return <ComingSoon page="Blog" />;
+  const { title, coverImage, contentHtml, tags, share, related, language, readingTime, publishedAt, views } = post;
   const bangla = language === "bn" || isBangla(title);
   const url = absoluteUrl(settings, `/blog/${post.slug}`);
 
@@ -89,9 +81,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
       <ViewTracker slug={post.slug} />
 
       <PageHeader
-        title="Blog Article"
+        title="Blog Article Details"
         titleAs="p"
-        subtitle="Deep dives on MERN architecture, database performance, and production patterns."
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: title }]}
         backHref="/blog"
         backLabel="Back to Blog"
       />
@@ -100,9 +92,6 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         <div className="mx-auto flex max-w-[1200px] flex-col gap-12 px-4 md:px-6">
           <article className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-              <StickerBadge color="yellow" rotate={-1} className="w-fit">
-                Blog Article Details
-              </StickerBadge>
               <h1
                 lang={bangla ? "bn" : undefined}
                 className={cn("text-[28px]/9 font-extrabold tracking-[-0.5px] md:text-[44px]/[52px] md:tracking-[-1px]", bangla ? "font-bangla" : "font-heading")}
@@ -112,9 +101,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground">
                   <div className="flex items-center gap-2 text-foreground">
-                    <Avatar className="size-8 overflow-hidden rounded-base! border-2 border-border">
-                      <AvatarImage src={settings.brandLogo?.url ?? "/logo.jpg"} alt="" className="rounded-base! object-cover object-top" />
-                      <AvatarFallback className="rounded-base! bg-main font-heading text-main-foreground">{Array.from(settings.siteName)[0]}</AvatarFallback>
+                    <Avatar className="size-8 overflow-hidden rounded-md! border-2 border-border">
+                      <AvatarImage src={authorImage ? optimizedImage(authorImage, 96) : "/hero.png"} alt="" className="rounded-md! object-cover object-top" />
+                      <AvatarFallback className="rounded-md! bg-main font-heading text-main-foreground">{Array.from(settings.siteName)[0]}</AvatarFallback>
                     </Avatar>
                     <span className="font-bold">{settings.siteName}</span>
                   </div>
@@ -149,27 +138,6 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
             ) : null}
 
             <RichContent html={contentHtml} language={language} className="pt-2" />
-
-            {originalUrl ? (
-              <Card className="max-w-[720px] flex-row flex-wrap items-center justify-between gap-4 bg-secondary-background p-5">
-                <div className="flex min-w-0 flex-col gap-1">
-                  <span className="flex items-center gap-2 text-sm font-bold">
-                    Originally posted on {SOURCE_NAMES[source]}
-                    <SourceBadge source={source} />
-                  </span>
-                  <span className="truncate font-mono text-sm text-muted-foreground">{shortUrl(originalUrl)}</span>
-                </div>
-                <a
-                  href={originalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(buttonVariants({ variant: "neutral" }))}
-                >
-                  View original
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </Card>
-            ) : null}
 
             {tags.length > 0 ? (
               <ul aria-label="Tags" className="flex max-w-[720px] flex-wrap gap-2">

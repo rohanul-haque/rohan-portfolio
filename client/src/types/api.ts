@@ -9,9 +9,8 @@ import type {
   SECTION_KEYS,
   SKILL_CATEGORIES,
   TIMELINE_TYPES,
-  VIDEO_CATEGORIES,
   VIDEO_PLATFORMS,
-} from "@rohan/shared";
+} from "@/shared";
 
 export type { MediaRef };
 type Member<T extends readonly string[]> = T[number];
@@ -43,7 +42,7 @@ export type Settings = {
   };
   footer: { bio: string; copyright: string };
   availableForWork: boolean;
-  socials: Partial<Record<"facebook" | "instagram" | "linkedin" | "github" | "youtube" | "x", string>>;
+  socials: Partial<Record<"facebook" | "linkedin" | "github", string>>;
   sections: Record<SectionKey, boolean>;
   contact: {
     email: string;
@@ -53,6 +52,8 @@ export type Settings = {
     responseSla: string;
     availabilityLabel: string;
     bookingUrl?: string;
+    /** Google Maps link shown as a map in the Contact section. */
+    mapUrl?: string;
   };
 };
 
@@ -67,8 +68,11 @@ export type Hero = {
   primaryCta: Cta;
   secondaryCta: Cta;
   image: MediaRef | null;
-  techMarquee: string[];
+  /** Cards over the portrait, in slot order; absent on heroes saved before the cards became editable. */
+  floatCards?: { icon: string; text: string; visible: boolean }[];
 };
+/** The scrolling technology strip under the hero. `null` in HomeData = switched off or empty. */
+export type MarqueeData = { items: string[]; speed: number; direction: "left" | "right"; pauseOnHover: boolean; separator: string };
 export type About = {
   heading: string;
   paragraphs: string[];
@@ -86,7 +90,7 @@ export type Counter = {
   color: Member<typeof COUNTER_COLORS>;
   order: number;
 };
-export type Skill = { name: string; category: Member<typeof SKILL_CATEGORIES>; icon?: string; order: number };
+export type Skill = { name: string; category: Member<typeof SKILL_CATEGORIES>; /** react-icons component name, e.g. "SiExpress". */ icon?: string; /** #RRGGBB */ color?: string; order: number };
 export type SkillsByCategory = Record<Member<typeof SKILL_CATEGORIES>, Skill[]>;
 export type TimelineEntry = {
   type: Member<typeof TIMELINE_TYPES>;
@@ -125,18 +129,6 @@ export type ProjectCard = {
   featured: boolean;
   publishedAt: IsoDate;
   order: number;
-};
-export type ProjectDetail = ProjectCard & {
-  role?: string;
-  duration?: string;
-  gallery: MediaRef[];
-  problem?: string;
-  solution?: string;
-  features: string[];
-  seo?: SeoFields;
-  createdAt: IsoDate;
-  updatedAt: IsoDate;
-  related: ProjectCard[];
 };
 
 // ---------- posts ----------
@@ -177,7 +169,7 @@ export type VideoCard = {
   /** Auto thumbnail (YouTube). The uploaded `thumbnail` wins when both exist. */
   thumbnailUrl?: string;
   duration?: string;
-  category?: Member<typeof VIDEO_CATEGORIES>;
+  category?: string;
   isReel: boolean;
   featured: boolean;
   featuredOrder?: number;
@@ -190,7 +182,9 @@ export type HomeData = {
   settings: Settings;
   /** `null` = the section is hidden in the dashboard. */
   hero: Hero | null;
-  counters: Counter[];
+  marquee: MarqueeData | null;
+  /** `null` = the Stats section is hidden in the dashboard. */
+  counters: Counter[] | null;
   about: About | null;
   skills: SkillsByCategory | null;
   timeline: Timeline | null;

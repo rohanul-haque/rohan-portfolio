@@ -4,7 +4,7 @@ import request from "supertest";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import {
   contactSchema, counterSchema, projectCreateSchema, skillSchema, teamMemberSchema, timelineSchema, videoCreateSchema,
-} from "@rohan/shared";
+} from "@/shared";
 
 vi.mock("@/services/revalidate.service", () => ({ revalidate: vi.fn() }));
 
@@ -96,7 +96,7 @@ describe("seedContent", () => {
     expect(home.counters.map((c: { label: string }) => c.label)).toEqual(["Years Experience", "Projects Shipped", "Happy Clients", "Blog Posts"]);
     expect(home.skills.frontend.map((s: { name: string }) => s.name)).toEqual(["React.js", "Next.js 15", "TypeScript", "Tailwind CSS"]);
     expect(home.timeline.experience).toHaveLength(2);
-    expect(home.projects).toHaveLength(8);
+    expect(home.projects).toHaveLength(2);
     expect(home.projects[0].title).toBe("DhakaMart E-Commerce");
     expect(home.posts).toHaveLength(4);
     expect(home.videos).toHaveLength(4);

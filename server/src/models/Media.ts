@@ -1,5 +1,5 @@
 import { model, Schema, type InferSchemaType } from "mongoose";
-import { UPLOAD_FOLDERS } from "@rohan/shared";
+import { UPLOAD_FOLDERS } from "@/shared";
 
 const mediaSchema = new Schema(
   {

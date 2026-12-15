@@ -1,7 +1,7 @@
 import { env } from "@/config/env";
 import { Admin } from "@/models/Admin";
 import { ApiError } from "@/utils/apiError";
-import type { ChangePasswordInput, LoginInput } from "@rohan/shared";
+import type { ChangePasswordInput, LoginInput } from "@/shared";
 import bcrypt from "bcrypt";
 import jwt, { type SignOptions } from "jsonwebtoken";
 

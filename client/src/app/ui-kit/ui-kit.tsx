@@ -5,7 +5,7 @@ import { EditorDialog } from "@/components/dashboard/editor-dialog";
 import { FileUploader } from "@/components/dashboard/file-uploader";
 import { ImageUploader } from "@/components/dashboard/image-uploader";
 import { LinesTextarea } from "@/components/dashboard/lines-textarea";
-import { SearchInput } from "@/components/dashboard/search-input";
+import { SearchInput } from "@/components/common/search-input";
 import { SectionVisibilitySwitch } from "@/components/dashboard/section-visibility-switch";
 import { StatusTabs } from "@/components/dashboard/status-tabs";
 import { TagInput } from "@/components/dashboard/tag-input";
@@ -168,7 +168,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { formatDate } from "@/lib/utils";
-import type { MediaRef } from "@rohan/shared";
+import type { MediaRef } from "@/shared";
 import { Search } from "lucide-react";
 import { useTheme } from "next-themes";
 import * as React from "react";

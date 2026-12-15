@@ -3,8 +3,6 @@ export const SETTINGS_EXTRAS = {
   socials: {
     github: "https://github.com/example",
     linkedin: "https://www.linkedin.com/in/example",
-    youtube: "https://www.youtube.com/@example",
-    x: "https://x.com/example",
   },
   contact: {
     email: "rohan@rohanulhaque.dev",
@@ -28,39 +26,39 @@ export const COUNTERS = [
 ];
 
 export const SKILLS = [
-  { name: "React.js", category: "frontend", icon: "code", order: 0 },
-  { name: "Next.js 15", category: "frontend", icon: "zap", order: 1 },
-  { name: "TypeScript", category: "frontend", icon: "braces", order: 2 },
-  { name: "Tailwind CSS", category: "frontend", icon: "palette", order: 3 },
-  { name: "Node.js", category: "backend", icon: "server", order: 0 },
-  { name: "Express.js", category: "backend", icon: "webhook", order: 1 },
-  { name: "MongoDB", category: "database", icon: "database", order: 0 },
-  { name: "Redux Toolkit", category: "tools", icon: "layers", order: 0 },
+  { name: "React.js", category: "frontend", icon: "SiReact", color: "#61DAFB", order: 0 },
+  { name: "Next.js 15", category: "frontend", icon: "SiNextdotjs", order: 1 },
+  { name: "TypeScript", category: "frontend", icon: "SiTypescript", color: "#3178C6", order: 2 },
+  { name: "Tailwind CSS", category: "frontend", icon: "SiTailwindcss", color: "#06B6D4", order: 3 },
+  { name: "Node.js", category: "backend", icon: "SiNodedotjs", color: "#5FA04E", order: 0 },
+  { name: "Express.js", category: "backend", icon: "SiExpress", order: 1 },
+  { name: "MongoDB", category: "database", icon: "SiMongodb", color: "#47A248", order: 0 },
+  { name: "Redux Toolkit", category: "tools", icon: "SiRedux", color: "#764ABC", order: 0 },
 ].map((s) => ({ isVisible: true, ...s }));
 
 export const TIMELINE = [
   {
-    type: "experience", period: "2023 — Present", locationLabel: "Dhaka • Full-Time",
+    type: "experience", period: "Jan 2023 — Present", startDate: "2023-01-01", locationLabel: "Dhaka • Full-Time",
     title: "Senior MERN Stack Developer", organization: "TechCraft BD",
     summary: "Leading full-stack architecture for multi-tenant SaaS products using Next.js App Router, Node.js, and MongoDB.",
     highlights: ["Cut API p95 latency by 42% via MongoDB compound indexes and Redis caching.", "Mentored 4 junior developers on TypeScript and automated testing."],
     order: 0,
   },
   {
-    type: "experience", period: "2021 — 2023", locationLabel: "Remote • Contract",
+    type: "experience", period: "Jan 2021 — Dec 2023", startDate: "2021-01-01", endDate: "2023-12-31", locationLabel: "Remote • Contract",
     title: "Full Stack Developer", organization: "Freelance & Agency",
     summary: "Delivered 25+ production web apps, booking engines, and custom e-commerce storefronts for international clients.",
     highlights: [], order: 1,
   },
   {
-    type: "education", period: "2019 — 2023", locationLabel: "Dhaka • B.Sc.",
+    type: "education", period: "Jan 2019 — Dec 2023", startDate: "2019-01-01", endDate: "2023-12-31", locationLabel: "Dhaka • B.Sc.",
     title: "B.Sc. in Computer Science & Engineering", organization: "Dhaka International University",
     summary: "Software Systems track focused on data structures, database internals, and full-stack web engineering.",
     highlights: ["Built a real-time MERN inventory and analytics platform as the final-year capstone.", "Led peer study groups and campus workshops on React and Node.js."],
     order: 0,
   },
   {
-    type: "education", period: "2022", locationLabel: "Online • Certification",
+    type: "education", period: "Jun 2022 — Jun 2022", startDate: "2022-06-01", endDate: "2022-06-30", locationLabel: "Online • Certification",
     title: "MongoDB Data Modeling & Aggregation", organization: "MongoDB University",
     summary: "Certified in schema design patterns, compound indexing strategies, and high-throughput aggregation pipelines.",
     highlights: [], order: 1,

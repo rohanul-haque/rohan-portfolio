@@ -17,6 +17,7 @@ import { Timeline } from "@/models/Timeline";
 import { Video } from "@/models/Video";
 import { ensureAbout } from "@/services/about.service";
 import { ensureHero } from "@/services/hero.service";
+import { ensureMarquee } from "@/services/marquee.service";
 import { ensureSettings } from "@/services/settings.service";
 
 let mongod: MongoMemoryServer;
@@ -51,7 +52,7 @@ beforeEach(async () => {
     Counter.deleteMany({}), Post.deleteMany({}), Project.deleteMany({}), Skill.deleteMany({}),
     TeamMember.deleteMany({}), Timeline.deleteMany({}), Video.deleteMany({}), SiteSettings.deleteMany({}),
   ]);
-  await Promise.all([ensureSettings(), ensureHero(), ensureAbout()]);
+  await Promise.all([ensureSettings(), ensureHero(), ensureMarquee(), ensureAbout()]);
 });
 
 describe("GET /public/home", () => {
@@ -72,7 +73,7 @@ describe("GET /public/home", () => {
     const res = await home();
     expect(res.status).toBe(200);
     const d = res.body.data;
-    expect(Object.keys(d).sort()).toEqual(["about", "counters", "hero", "posts", "projects", "settings", "skills", "team", "timeline", "videos"]);
+    expect(Object.keys(d).sort()).toEqual(["about", "counters", "hero", "marquee", "posts", "projects", "settings", "skills", "team", "timeline", "videos"]);
     expect(Object.keys(d.skills).sort()).toEqual(["backend", "database", "frontend", "tools"]);
     expect(d.skills.frontend[0].name).toBe("React");
     expect(d.skills.database).toEqual([]);
@@ -117,13 +118,29 @@ describe("GET /public/home", () => {
     expect(counters.map((c) => [c.label, c.value])).toEqual([["Projects", 2], ["Posts", 1], ["Videos", 1], ["Years", 4]]);
   });
 
-  it("projects: featured first, max 8, published only", async () => {
-    for (let n = 1; n <= 10; n++) await project(n, { featured: n === 9 });
-    await project(11, { status: "draft", featured: true });
-    const projects = (await home()).body.data.projects as Array<{ slug: string }>;
-    expect(projects).toHaveLength(8);
-    expect(projects[0]!.slug).toBe("project-9");
-    expect(projects.map((p) => p.slug)).not.toContain("project-11");
+  it("hiding the stats section makes counters null; showing it again brings them back", async () => {
+    await Counter.create({ label: "Years", value: 4, order: 0 });
+    await hide("stats");
+    expect((await home()).body.data.counters).toBeNull();
+    await SiteSettings.updateOne({ key: "global" }, { $set: { "sections.stats": true } });
+    expect(((await home()).body.data.counters as unknown[]).length).toBe(1);
+  });
+
+  it("a database created before the stats flag existed gets it filled in as visible", async () => {
+    await SiteSettings.updateOne({ key: "global" }, { $unset: { "sections.stats": "" } });
+    await ensureSettings();
+    expect((await SiteSettings.findOne({ key: "global" }).lean())?.sections?.stats).toBe(true);
+  });
+
+  it("projects: only the featured ones (max 4), published only; the newest fill in while none is featured", async () => {
+    for (let n = 1; n <= 6; n++) await project(n, { featured: n === 9 });
+    expect(((await home()).body.data.projects as unknown[]).length).toBe(4); // none featured → the newest four
+    await project(7, { featured: true });
+    await project(8, { featured: true });
+    await project(9, { status: "draft", featured: true });
+    const projects = (await home()).body.data.projects as Array<{ slug: string; featured: boolean }>;
+    expect(projects.map((p) => p.slug).sort()).toEqual(["project-7", "project-8"]);
+    expect(projects.every((p) => p.featured)).toBe(true);
   });
 
   it("posts: latest 4 published, cards only (no body / contentText)", async () => {

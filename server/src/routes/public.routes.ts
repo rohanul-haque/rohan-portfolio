@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { contactSchema, postPublicQuery, postSlugParams, projectPublicQuery, projectSlugParams, videoPublicQuery } from "@rohan/shared";
+import { contactSchema, postPublicQuery, postSlugParams, projectPublicQuery, projectSlugParams, videoPublicQuery } from "@/shared";
 import * as postController from "@/controllers/post.controller";
 import * as homeController from "@/controllers/home.controller";
 import * as messageController from "@/controllers/message.controller";

@@ -1,7 +1,8 @@
 "use client";
 
+import { DashboardError } from "@/components/dashboard/dashboard-states";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { settingsUpdateSchema, type SettingsFormInput, type SettingsUpdateInput } from "@rohan/shared";
+import { settingsUpdateSchema, type SettingsFormInput, type SettingsUpdateInput } from "@/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { RotateCcw, Save } from "lucide-react";
 import { useState } from "react";
@@ -28,7 +29,7 @@ import { Form } from "@/components/ui/form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
-import { adminApi, AdminApiError } from "@/lib/admin-api";
+import { adminApi } from "@/lib/admin-api";
 import { applyServerErrors } from "@/lib/form-errors";
 
 type MediaValue = SettingsFormInput["brandLogo"];
@@ -51,7 +52,7 @@ export type AdminSettings = {
   };
   footer: { bio?: string; copyright?: string };
   availableForWork: boolean;
-  socials?: Partial<Record<"facebook" | "instagram" | "linkedin" | "github" | "youtube" | "x", string>>;
+  socials?: Partial<Record<"facebook" | "linkedin" | "github", string>>;
 };
 
 const FORM_ID = "site-settings-form";
@@ -76,11 +77,8 @@ function toFormValues(s: AdminSettings): SettingsFormInput {
     availableForWork: s.availableForWork,
     socials: {
       facebook: s.socials?.facebook ?? "",
-      instagram: s.socials?.instagram ?? "",
       linkedin: s.socials?.linkedin ?? "",
       github: s.socials?.github ?? "",
-      youtube: s.socials?.youtube ?? "",
-      x: s.socials?.x ?? "",
     },
   };
 }
@@ -126,7 +124,7 @@ function SettingsEditor({ settings }: { settings: AdminSettings }) {
     <Form {...form}>
       <DashboardPageHeader
         title="Site Settings & Footer"
-        description="Configure global site metadata, Open Graph preview, social links, availability badge, and footer content."
+        description="Configure global site metadata, Open Graph preview, social links (Facebook, LinkedIn, GitHub), availability badge, and footer text."
         badge={{ label: "Live Config", color: "yellow" }}
         actions={
           <>
@@ -196,11 +194,7 @@ export function SettingsForm() {
   }
   if (error || !data) {
     return (
-      <Alert variant="destructive">
-        <AlertDescription className="text-white">
-          {error instanceof AdminApiError ? error.message : "Could not load settings."}
-        </AlertDescription>
-      </Alert>
+      <DashboardError what="settings" error={error} />
     );
   }
   return <SettingsEditor settings={data} />;

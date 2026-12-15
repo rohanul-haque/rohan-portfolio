@@ -1,8 +1,9 @@
 import { TechMarquee } from "@/components/sections/tech-marquee";
+import { HeroCards } from "@/components/sections/hero-cards";
 import { StickerBadge } from "@/components/site/sticker-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import type { About, Cta, Hero as HeroData } from "@/types/api";
+import type { About, Cta, Hero as HeroData, MarqueeData, Settings, Timeline } from "@/types/api";
 import { Download, Mail } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,17 +11,22 @@ import heroFallback from "../../../public/hero.png";
 
 type HeroProps = {
   hero: HeroData;
+  settings: Settings;
+  /** Source of the "Experience" card. */
+  timeline: Timeline | null;
   cv: About["cv"];
+  /** Technology strip shown under the hero content. */
+  marquee: MarqueeData | null;
 };
 
-/** "Download CV" points at the uploaded CV when the link is empty or `#cv`; without a file the button is dropped. */
+/** "Download CV" opens the uploaded CV (in the browser's viewer, in a new tab) when the link is empty or `#cv`; without a file the button is dropped. */
 function resolveCta(
   cta: Cta,
   cv: About["cv"],
-): { href: string; download?: boolean } | null {
+): { href: string } | null {
   const href = cta.href.trim();
   if (href === "" || href === "#cv")
-    return cv?.url ? { href: cv.url, download: true } : null;
+    return cv?.url ? { href: cv.url } : null;
   return { href };
 }
 
@@ -45,7 +51,6 @@ function CtaButton({
         external ? (
           <a
             href={target.href}
-            {...(target.download ? { download: "" } : {})}
             target="_blank"
             rel="noopener noreferrer"
           />
@@ -61,7 +66,7 @@ function CtaButton({
 }
 
 /** Home hero: greeting sticker, name, intro, CTAs and a tilted portrait card; the tech marquee runs underneath. */
-export function Hero({ hero, cv }: HeroProps) {
+export function Hero({ hero, settings, timeline, cv, marquee }: HeroProps) {
   const alt = `Portrait of ${hero.name}`;
   return (
     <section id="home" aria-labelledby="hero-title" className="py-16 md:py-24">
@@ -73,7 +78,7 @@ export function Hero({ hero, cv }: HeroProps) {
               color="yellow"
               className="gap-2 px-4 py-2 shadow-[2px_2px_0_0_var(--border)] [&>svg]:size-4!"
             >
-              <span aria-hidden="true" className="text-base leading-none text-transparent [text-shadow:0_0_0_var(--foreground)]">👋</span>
+              <span aria-hidden="true" className="hero-wave text-base leading-none text-transparent [text-shadow:0_0_0_var(--main-foreground)]">👋</span>
               {hero.greeting}
             </StickerBadge>
 
@@ -96,7 +101,7 @@ export function Hero({ hero, cv }: HeroProps) {
 
           {/* Portrait first on mobile, right-hand column from lg. */}
           <div className="order-first flex justify-center lg:order-last lg:col-span-5 lg:justify-end">
-            <div className="w-full max-w-[380px]">
+            <div className="relative w-full max-w-[380px]">
               <Card className="rotate-2 gap-0 bg-secondary-background p-2 shadow-[6px_6px_0_0_var(--border)] [--card-spacing:--spacing(2)]">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-base border-2 border-border bg-main">
                   <Image
@@ -109,12 +114,13 @@ export function Hero({ hero, cv }: HeroProps) {
                   />
                 </div>
               </Card>
+              <HeroCards settings={settings} timeline={timeline} cards={hero.floatCards} />
             </div>
           </div>
         </div>
       </div>
 
-      <TechMarquee items={hero.techMarquee} />
+      <TechMarquee marquee={marquee} className="mt-8" />
     </section>
   );
 }

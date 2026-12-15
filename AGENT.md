@@ -14,13 +14,13 @@ Main business goal: searching **"Rohanul Haque Rohan"** (and Bangla / spelling v
 |---|---|
 | Frontend (`client/`) | Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, **neobrutalism.dev** components (shadcn registry) — default components only |
 | Backend (`server/`) | Node.js 20+, Express 5, TypeScript, MongoDB + Mongoose |
-| Shared (`shared/`) | Zod schemas + constants used by both apps |
+| Shared code (`server/src/shared/` and `client/src/shared/`) | Zod schemas + constants, kept as two copies so each app builds and deploys on its own; both import `@/shared`. **When a schema or constant changes, change both copies.** |
 | Validation | Zod |
 | Auth | bcrypt (cost 12) + JWT in httpOnly cookie `token` |
 | Media | Cloudinary |
 | Rich text | Tiptap (dashboard editor) → HTML sanitised on the server |
-| Email | Resend |
-| Monorepo | npm workspaces: `client`, `server`, `shared` |
+| Email | Nodemailer + Gmail SMTP |
+| Layout | Two independent apps, `client/` and `server/`, each with its own `package.json`, lockfile and `node_modules` (no workspaces, no root `package.json`) |
 
 ## 3. Read order
 1. `AGENT.md` (this file)
@@ -57,19 +57,24 @@ Main business goal: searching **"Rohanul Haque Rohan"** (and Bangla / spelling v
 
 ## 6. Commands
 ```bash
-npm install                      # root, installs all workspaces
-npm run dev                      # server :5000 + client :3000
-npm run lint | npm run typecheck
-npm run test -w server
-npm run seed -w server           # first admin + default content
+# install once per app
+cd server && npm install
+cd client && npm install
+# run (two terminals)
+cd server && npm run dev         # API on PORT from server/.env
+cd client && npm run dev         # site + dashboard on :3000
+# checks
+cd server && npm run typecheck && npm run test
+cd client && npm run typecheck && npm run lint
+cd server && npm run seed        # first admin + default content
 # add a UI component (inside client/)
 npx shadcn@latest add https://neobrutalism.dev/r/<component>.json
 ```
-URLs: site http://localhost:3000 · dashboard http://localhost:3000/dashboard/login · API http://localhost:5000/api/v1
+URLs: site http://localhost:3000 · dashboard http://localhost:3000/dashboard/login · API http://localhost:<PORT>/api/v1 (`PORT` in `server/.env`; `NEXT_PUBLIC_API_URL` in `client/.env.local` must use the same port)
 
 ## 7. Definition of done (every feature)
 - All tasks in the feature file ticked `[x]`.
-- `npm run lint` and `npm run typecheck` pass; backend tests pass.
+- `typecheck` passes in `server/` and `client/`, `lint` passes in `client/`, server tests pass.
 - Acceptance list in the feature file verified.
 - Frontend: checked in light + dark at 360/768/1280 px.
 - `context/progress-tracker.md` updated (status, date, note).

@@ -1,6 +1,6 @@
 import * as team from "@/services/team.service";
 import { created, noContent, ok } from "@/utils/response";
-import type { TeamMemberInput } from "@rohan/shared";
+import type { TeamMemberInput } from "@/shared";
 import type { RequestHandler } from "express";
 
 const idOf = (res: Parameters<RequestHandler>[1]) =>

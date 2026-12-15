@@ -11,6 +11,7 @@ import { Counter } from "@/models/Counter";
 import { Hero } from "@/models/Hero";
 import { Post } from "@/models/Post";
 import { Project } from "@/models/Project";
+import { Marquee } from "@/models/Marquee";
 import { Skill } from "@/models/Skill";
 import { SiteSettings } from "@/models/SiteSettings";
 import { TeamMember } from "@/models/TeamMember";
@@ -18,10 +19,11 @@ import { Timeline } from "@/models/Timeline";
 import { Video } from "@/models/Video";
 import { ensureAbout } from "@/services/about.service";
 import { ensureHero } from "@/services/hero.service";
+import { ensureMarquee } from "@/services/marquee.service";
 import { processContent } from "@/services/post.service";
 import { ensureSettings } from "@/services/settings.service";
 import { baseSlug } from "@/utils/slug";
-import { parseVideoUrl } from "@rohan/shared";
+import { parseVideoUrl } from "@/shared";
 import { MESSAGES } from "@/scripts/seed-data/messages";
 import { POSTS } from "@/scripts/seed-data/posts";
 import { PROJECTS } from "@/scripts/seed-data/projects";
@@ -64,7 +66,7 @@ type Seedable = {
 
 /** Every content collection. Admin is deliberately not in this list. */
 const CONTENT_MODELS: Array<{ deleteMany(filter: Record<string, unknown>): PromiseLike<unknown> }> = [
-  SiteSettings, Hero, About, Counter, Skill, Timeline, Project, TeamMember, Post, Video, ContactMessage,
+  SiteSettings, Hero, Marquee, About, Counter, Skill, Timeline, Project, TeamMember, Post, Video, ContactMessage,
 ];
 
 /** Inserts `doc` only when nothing matches `filter`, so re-running never duplicates or overwrites dashboard edits. */
@@ -98,7 +100,7 @@ export async function seedContent({ reset = false }: { reset?: boolean } = {}): 
   if (reset) await Promise.all(CONTENT_MODELS.map((m) => m.deleteMany({})));
 
   // Singletons: create the defaults (they already match the Stitch copy), then fill the blanks.
-  await Promise.all([ensureSettings(), ensureHero(), ensureAbout()]);
+  await Promise.all([ensureSettings(), ensureHero(), ensureMarquee(), ensureAbout()]);
   for (const [group, values] of Object.entries(SETTINGS_EXTRAS)) await fillSettings(group, values);
 
   const added: SeedContentResult = {};

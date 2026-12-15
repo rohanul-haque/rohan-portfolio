@@ -24,7 +24,7 @@ import { ME_QUERY_KEY } from "@/hooks/use-me";
 import { AdminApiError, authApi } from "@/lib/admin-api";
 import { applyServerErrors } from "@/lib/form-errors";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { loginSchema, type LoginInput } from "@rohan/shared";
+import { loginSchema, type LoginInput } from "@/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { CircleAlert, Eye, EyeOff } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";

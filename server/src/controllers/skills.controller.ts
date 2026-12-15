@@ -1,6 +1,6 @@
 import * as skills from "@/services/skill.service";
 import { created, noContent, ok } from "@/utils/response";
-import type { SkillInput } from "@rohan/shared";
+import type { SkillInput } from "@/shared";
 import type { RequestHandler } from "express";
 
 const idOf = (res: Parameters<RequestHandler>[1]) =>

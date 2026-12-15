@@ -1,5 +1,6 @@
+import { track } from "@/utils/background";
 import type { UploadApiResponse } from "cloudinary";
-import type { MediaRef, UPLOAD_FOLDERS } from "@rohan/shared";
+import type { MediaRef, UPLOAD_FOLDERS } from "@/shared";
 import { cloudinary, isCloudinaryConfigured } from "@/config/cloudinary";
 import { logger } from "@/config/logger";
 import type { CheckedUpload } from "@/middleware/upload";
@@ -70,8 +71,38 @@ export async function uploadMedia(
   };
 }
 
+/**
+ * Best-effort: copies an image that lives elsewhere (a video's preview picture) into our own storage, because
+ * those links expire or block hot-linking. Returns `null` when storage is not configured or the copy fails.
+ */
+export async function uploadRemoteImage(url: string, folder: Folder, alt = ""): Promise<MediaRef | null> {
+  if (!isCloudinaryConfigured) return null;
+  try {
+    const result = await cloudinary.uploader.upload(url, { folder: `portfolio/${folder}`, resource_type: "image" });
+    await Media.create({
+      url: result.secure_url,
+      publicId: result.public_id,
+      width: result.width,
+      height: result.height,
+      format: result.format,
+      bytes: result.bytes,
+      folder,
+      originalName: "video-thumbnail",
+      alt,
+    });
+    return { url: result.secure_url, publicId: result.public_id, width: result.width, height: result.height, format: result.format, alt };
+  } catch (err) {
+    logger.warn({ message: err instanceof Error ? err.message : String(err) }, "uploadRemoteImage failed");
+    return null;
+  }
+}
+
 /** Best-effort: removes the file from Cloudinary and the DB. Never throws; callers use `void destroyMedia(id)`. */
-export async function destroyMedia(publicId: string): Promise<boolean> {
+export function destroyMedia(publicId: string): Promise<boolean> {
+  return track(removeMedia(publicId));
+}
+
+async function removeMedia(publicId: string): Promise<boolean> {
   try {
     const doc = await Media.findOne({ publicId }).select("folder");
     const resourceType = doc?.folder === "cv" ? "raw" : "image";

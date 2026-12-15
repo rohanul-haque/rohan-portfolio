@@ -1,4 +1,4 @@
-import type { MediaRefInput, POST_SOURCES } from "@rohan/shared";
+import type { MediaRefInput, POST_SOURCES } from "@/shared";
 
 export type PostSource = (typeof POST_SOURCES)[number];
 
@@ -35,4 +35,4 @@ export type AdminPostsMeta = {
 export type AdminPostsPage = { items: AdminPost[]; meta: AdminPostsMeta };
 
 export const POSTS_QUERY_KEY = ["admin", "posts"] as const;
-export const POSTS_PAGE_SIZE = 50;
+export const POSTS_PAGE_SIZE = 10;

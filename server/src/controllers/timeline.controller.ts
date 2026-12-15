@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import type { TimelineInput } from "@rohan/shared";
+import type { TimelineInput } from "@/shared";
 import * as timeline from "@/services/timeline.service";
 import { created, noContent, ok } from "@/utils/response";
 

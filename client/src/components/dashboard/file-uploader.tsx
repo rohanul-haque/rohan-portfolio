@@ -1,7 +1,7 @@
 "use client";
 
-import type { MediaRef } from "@rohan/shared";
-import { FileUp } from "lucide-react";
+import type { MediaRef } from "@/shared";
+import { FileUp, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ type FileUploaderProps = {
   className?: string;
 };
 
-/** PDF upload (e.g. CV) or paste-a-URL. Emits the file URL. */
+/** PDF upload (e.g. a resume) or paste-a-URL. Emits the file URL and shows the PDF below as a preview. */
 export function FileUploader({ value, onChange, onUpload, folder = "cv", placeholder = "https://… or upload a PDF", className }: FileUploaderProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [progress, setProgress] = useState<number | null>(null);
@@ -74,9 +74,23 @@ export function FileUploader({ value, onChange, onUpload, folder = "cv", placeho
       </div>
       {uploading ? <Progress value={progress} aria-label="Upload progress" /> : null}
       {value && !uploading ? (
-        <a href={value} target="_blank" rel="noopener noreferrer" className="text-sm underline underline-offset-4">
-          View current file
-        </a>
+        <div className="flex flex-col gap-2">
+          {/^https?:\/\//i.test(value) ? (
+            <iframe
+              title="PDF preview"
+              src={`${value}#toolbar=0&navpanes=0&view=FitH`}
+              loading="lazy"
+              className="h-[480px] w-full rounded-base border-2 border-border bg-background"
+            />
+          ) : (
+            <p className="rounded-base border-2 border-dashed border-border bg-background p-4 text-sm text-muted-foreground">Enter a full link starting with https:// to see the preview.</p>
+          )}
+          <p className="text-xs text-muted-foreground">If the preview stays blank, that site does not allow embedding; the Download button on your site still works.</p>
+          <Button type="button" variant="neutral" size="sm" className="w-fit" onClick={() => onChange("")}>
+            <Trash2 aria-hidden="true" />
+            Remove file
+          </Button>
+        </div>
       ) : null}
       {error ? (
         <Alert variant="destructive">

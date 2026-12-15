@@ -1,5 +1,5 @@
 import { toPublicDoc } from "@/utils/publicDoc";
-import { CACHE_TAGS, type AboutUpdateInput } from "@rohan/shared";
+import { CACHE_TAGS, type AboutUpdateInput } from "@/shared";
 import { About } from "@/models/About";
 import { destroyMedia } from "@/services/media.service";
 import { revalidate } from "@/services/revalidate.service";
