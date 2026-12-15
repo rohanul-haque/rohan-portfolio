@@ -11,19 +11,39 @@ if (!api) {
 }
 
 const url = `${api.replace(/\/$/, "")}/public/settings`;
-try {
-  const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  console.log(`✓ API reachable (${url})`);
-} catch (error) {
-  console.error(`
-✖ The API is not reachable at ${url}
-  (${error instanceof Error ? error.message : String(error)})
+const ATTEMPTS = 4;
+// A sleeping free-tier host (e.g. Render) needs up to about a minute to wake on the first request, so wait and retry.
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+let failure = "";
+for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(90_000) });
+    if (res.ok) {
+      console.log(`✓ API reachable (${url})`);
+      process.exit(0);
+    }
+    failure = `HTTP ${res.status}`;
+    if (res.status === 404) break; // wrong path: waiting will not help
+  } catch (error) {
+    failure = error instanceof Error ? error.message : String(error);
+  }
+  if (attempt < ATTEMPTS) {
+    console.log(`… API not ready (${failure}); retrying (${attempt}/${ATTEMPTS - 1})`);
+    await sleep(10_000);
+  }
+}
+
+const hint404 = failure === "HTTP 404"
+  ? `\n  The server answered but has no such path. NEXT_PUBLIC_API_URL must end with /api/v1\n  (e.g. https://your-backend.example.com/api/v1), with no trailing slash.\n`
+  : "";
+console.error(`
+✖ The API is not reachable at ${url}
+  (${failure})
+${hint404}
   \`next build\` prerenders the public pages with data from the API, so the API must be running and
   NEXT_PUBLIC_API_URL must point to it while building:
     - locally: start it first  (cd server && npm run dev), then build again
     - on a host: deploy the server first, then set NEXT_PUBLIC_API_URL to its public URL and redeploy the client
 `);
-  process.exit(1);
-}
+process.exit(1);

@@ -1,6 +1,6 @@
 import type { MediaRef, UPLOAD_FOLDERS } from "@/shared";
 import { AdminApiError } from "@/lib/admin-api";
-import { publicEnv } from "@/lib/env";
+import { browserApiUrl } from "@/lib/api-base";
 
 export type UploadFolder = (typeof UPLOAD_FOLDERS)[number];
 
@@ -32,7 +32,7 @@ export function uploadMedia(
     if (opts.alt) form.append("alt", opts.alt);
 
     const xhr = new XMLHttpRequest();
-    xhr.open("POST", `${publicEnv.NEXT_PUBLIC_API_URL}/admin/media?folder=${encodeURIComponent(folder)}`);
+    xhr.open("POST", `${browserApiUrl()}/admin/media?folder=${encodeURIComponent(folder)}`);
     xhr.withCredentials = true;
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) opts.onProgress?.(Math.round((e.loaded / e.total) * 100));

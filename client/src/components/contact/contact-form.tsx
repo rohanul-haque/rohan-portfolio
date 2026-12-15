@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
-import { publicEnv } from "@/lib/env";
+import { browserApiUrl } from "@/lib/api-base";
 import { cn } from "@/lib/utils";
 
 const MESSAGE_MAX = 1000;
@@ -33,7 +33,7 @@ type SubmitResult = { ok: true } | { ok: false; rateLimited: boolean; message: s
 
 async function sendMessage(values: ContactInput): Promise<SubmitResult> {
   try {
-    const res = await fetch(`${publicEnv.NEXT_PUBLIC_API_URL}/public/contact`, {
+    const res = await fetch(`${browserApiUrl()}/public/contact`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(values),

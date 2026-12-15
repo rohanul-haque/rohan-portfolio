@@ -15,7 +15,7 @@ import { pinoHttp } from "pino-http";
 
 export const app = express();
 
-app.set("trust proxy", 1);
+app.set("trust proxy", env.TRUST_PROXY_HOPS);
 
 app.use(helmet());
 app.use(cors({ origin: env.CLIENT_URL, credentials: true }));

@@ -34,6 +34,9 @@ const envSchema = z.object({
   MAIL_FROM_NAME: z.string().min(1).default("Rohanul Haque Rohan"),
   CONTACT_TO_EMAIL: z.string().email(),
   // Shared secret for scheduled jobs (Vercel Cron sends it as `Authorization: Bearer <CRON_SECRET>`).
+  // How many reverse proxies sit in front of the API (Render's load balancer = 1). Behind the client's /api/v1
+  // rewrite on Vercel there are 2 (Vercel, then Render), so the visitor's real IP is read one hop further out.
+  TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
   CRON_SECRET: z.string().min(16).optional(),
   IP_HASH_SALT: z.string().min(8),
   NEXT_REVALIDATE_URL: z.string().url(),

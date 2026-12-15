@@ -1,7 +1,7 @@
 import type { ChangePasswordInput, LoginInput } from "@/shared";
-import { publicEnv } from "@/lib/env";
+import { browserApiUrl } from "@/lib/api-base";
 
-const API = publicEnv.NEXT_PUBLIC_API_URL;
+const API = browserApiUrl();
 
 export type AdminUser = {
   _id: string;

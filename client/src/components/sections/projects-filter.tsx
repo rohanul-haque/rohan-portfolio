@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/project/project-card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { publicEnv } from "@/lib/env";
+import { browserApiUrl } from "@/lib/api-base";
 import type { ApiEnvelope, ProjectCard as ProjectCardData } from "@/types/api";
 
 export type FilterOption = { value: string; label: string };
@@ -34,7 +34,7 @@ export function ProjectsFilter({ options, initial, limit }: { options: FilterOpt
     const controller = new AbortController();
     setStatus("loading");
     const qs = new URLSearchParams({ category: active, sort: "featured", limit: String(limit) });
-    fetch(`${publicEnv.NEXT_PUBLIC_API_URL}/public/projects?${qs}`, { signal: controller.signal })
+    fetch(`${browserApiUrl()}/public/projects?${qs}`, { signal: controller.signal })
       .then((res) => (res.ok ? (res.json() as Promise<ApiEnvelope<ProjectCardData[]>>) : Promise.reject(new Error(String(res.status)))))
       .then(({ data }) => {
         cache.current.set(active, data);
