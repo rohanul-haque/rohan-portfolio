@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Login — Rohanul Haque Rohan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'main': '#88AAEE',
+        'main-foreground': '#000000',
+        'border': '#000000',
+        'shadow': '#000000',
+        'accent-yellow': '#FFDC58',
+        'on-accent-yellow': '#000000',
+        'accent-pink': '#FF6B6B',
+        'on-accent-pink': '#000000',
+        'accent-green': '#A3E636',
+        'on-accent-green': '#000000',
+        'error': '#FF6B6B',
+        'on-error': '#000000',
+        'success': '#A3E636',
+        'on-success': '#000000',
+        'warning': '#FFDC58',
+        'on-warning': '#000000',
+        'light-background': '#DFE5F2',
+        'light-on-background': '#000000',
+        'light-secondary-background': '#FFFFFF',
+        'light-on-secondary-background': '#000000',
+        'light-foreground': '#000000',
+        'light-muted': '#4A505E',
+        'dark-background': '#272933',
+        'dark-on-background': '#E6E6E6',
+        'dark-secondary-background': '#212121',
+        'dark-on-secondary-background': '#E6E6E6',
+        'dark-foreground': '#E6E6E6',
+        'dark-muted': '#A1A7B5',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '3px',
+        'DEFAULT': '5px',
+        'md': '5px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-mobile': '64px',
+        'section-desktop': '96px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'bangla': ['"Hind Siliguri"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['72px', { lineHeight: '76px', letterSpacing: '-2px', fontWeight: '900' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '900' }],
+        'display-md': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-md-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '800' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'bangla-lg': ['24px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'bangla-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'press': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .brutal-shadow { box-shadow: 4px 4px 0 0 #000000; }
+    .brutal-shadow-sm { box-shadow: 2px 2px 0 0 #000000; }
+    .bg-dot-grid { background-image: radial-gradient(rgba(0, 0, 0, 0.14) 1.25px, transparent 1.25px); background-size: 24px 24px; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-background text-light-foreground font-body bg-dot-grid antialiased flex flex-col items-center justify-center p-gutter-lg gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="w-full max-w-md bg-light-secondary-background border-2 border-border rounded brutal-shadow p-gutter-xl flex flex-col gap-gutter-lg">
+    <div class="flex flex-col items-center gap-gutter-sm text-center">
+      <span class="inline-flex items-center justify-center w-12 h-12 bg-main text-main-foreground border-2 border-border rounded brutal-shadow-sm font-headline font-black text-headline-sm">RHR</span>
+      <h1 class="font-headline text-headline-md">Dashboard Login</h1>
+      <p class="font-body text-body-md text-light-muted">Sign in to manage portfolio content and inbox.</p>
+    </div>
+
+    <div role="alert" class="p-gutter-sm bg-accent-pink text-on-accent-pink border-2 border-border rounded font-label text-label-sm flex items-center gap-gutter-xs">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+      <span>Invalid email or password</span>
+    </div>
+
+    <form class="flex flex-col gap-gutter-md">
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-lg">Email</span>
+        <input type="email" value="rohan@rohanulhaque.dev" class="min-h-[44px] px-gutter-md bg-light-background border-2 border-border rounded font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-lg">Password</span>
+        <div class="relative flex items-center">
+          <input type="password" value="••••••••••••" class="w-full min-h-[44px] pl-gutter-md pr-12 bg-light-background border-2 border-border rounded font-body text-body-md">
+          <button type="button" aria-label="Show password" class="absolute right-2 w-9 h-9 inline-flex items-center justify-center rounded hover:bg-light-secondary-background">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+      </label>
+      <button type="submit" class="w-full min-h-[44px] bg-main text-main-foreground border-2 border-border rounded brutal-shadow font-label text-label-lg">Login</button>
+    </form>
+  </div>
+  <p class="font-label text-label-sm text-light-muted">Private area — Rohanul Haque Rohan</p>
+
+
+</body></html>

@@ -1,0 +1,286 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-space-grotesk), sans-serif;
+  --font-bangla: var(--font-hind-siliguri), sans-serif;
+  --font-mono: var(--font-space-mono), monospace;
+  --color-main: var(--main);
+  --color-secondary-background: var(--secondary-background);
+  --color-main-foreground: var(--main-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-pink: var(--accent-pink);
+  --color-accent-green: var(--accent-green);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --spacing-boxShadowX: var(--box-shadow-x);
+  --spacing-boxShadowY: var(--box-shadow-y);
+  --spacing-reverseBoxShadowX: calc(var(--box-shadow-x) * -1);
+  --spacing-reverseBoxShadowY: calc(var(--box-shadow-y) * -1);
+  --radius-base: 5px;
+  --font-weight-base: 500;
+  --font-weight-heading: 800;
+  --shadow-shadow: var(--shadow);
+  --animate-marquee: marquee 5s linear infinite;
+  --animate-marquee2: marquee2 5s linear infinite;
+  --color-chart-active-dot: var(--chart-active-dot);
+  --shadow: var(--shadow);
+  @keyframes marquee {
+  0% {
+    transform: translateX(0%);
+    }
+  100% {
+    transform: translateX(-100%);
+    }
+  }
+  @keyframes marquee2 {
+  0% {
+    transform: translateX(100%);
+    }
+  100% {
+    transform: translateX(0%);
+    }
+  }
+}
+
+:root {
+  --background: #DFE5F2;
+  --secondary-background: #FFFFFF;
+  --foreground: #000000;
+  --main: #88AAEE;
+  --main-foreground: #000000;
+  --border: #000000;
+  --ring: #000000;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+  /* extra design tokens (not in the library palette) */
+  --muted-foreground: #4A505E;
+  --accent-yellow: #FFDC58;
+  --accent-pink: #FF6B6B;
+  --accent-green: #A3E636;
+  --chart-1: #88AAEE;
+  --chart-2: #FF6B6B;
+  --chart-3: #FFDC58;
+  --chart-4: #A3E636;
+  --chart-5: #7A83FF;
+  --chart-active-dot: #000000;
+}
+
+.dark {
+  --background: #272933;
+  --secondary-background: #212121;
+  --foreground: #E6E6E6;
+  --main: #88AAEE;
+  --main-foreground: #000000;
+  --border: #000000;
+  --ring: #FFFFFF;
+  --muted-foreground: #A1A7B5;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    font-weight: var(--font-weight-base);
+    color: var(--foreground);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-heading);
+  }
+}
+  body, .scrollbar {
+    --sb-track-color: #ffffff;
+    --sb-thumb-color: #000000;
+}
+  .scrollbar::-webkit-scrollbar {
+    width: 16px;
+}
+  .scrollbar::-webkit-scrollbar-track {
+    background: var(--sb-track-color);
+}
+  .scrollbar::-webkit-scrollbar-thumb {
+    background: var(--sb-thumb-color);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .scrollbar {
+    scrollbar-color: var(--sb-thumb-color) var(--sb-track-color);
+  }
+}
+
+/* ---- Global utilities (DS-02) ---- */
+
+/* Mobile: 3px hard shadow / press offset */
+@media (max-width: 767px) {
+  :root {
+    --box-shadow-x: 3px;
+    --box-shadow-y: 3px;
+  }
+}
+
+/* Reduced motion: no marquee, no press transforms, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  [class*="hover:translate"]:hover {
+    translate: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---- Rich text (Tiptap HTML) ----
+ * Tiptap's own default look (as in its documentation examples), used by the dashboard editor and the public
+ * article alike so what you write is what readers see. Colours follow the theme tokens. */
+
+.prose-brutal {
+  line-height: 1.6;
+}
+.prose-brutal > * + * {
+  margin-top: 0.75em;
+}
+.prose-brutal h1,
+.prose-brutal h2,
+.prose-brutal h3,
+.prose-brutal h4 {
+  line-height: 1.1;
+  font-weight: 700;
+}
+.prose-brutal h2 {
+  font-size: 1.5em;
+  margin-top: 1.25em;
+}
+.prose-brutal h3 {
+  font-size: 1.17em;
+  margin-top: 1.1em;
+}
+.prose-brutal p {
+  font-size: 1rem;
+}
+.prose-brutal ul,
+.prose-brutal ol {
+  padding: 0 1rem;
+  margin-left: 0.5rem;
+}
+.prose-brutal ul {
+  list-style-type: disc;
+}
+.prose-brutal ol {
+  list-style-type: decimal;
+}
+.prose-brutal li > p {
+  margin: 0;
+}
+.prose-brutal code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.3em;
+  background-color: color-mix(in srgb, var(--foreground) 10%, transparent);
+  border-radius: 0.25em;
+}
+.prose-brutal pre {
+  background: #0d0d0d;
+  color: #fff;
+  font-family: var(--font-mono);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+.prose-brutal pre code {
+  color: inherit;
+  padding: 0;
+  background: none;
+  font-size: 0.8rem;
+}
+.prose-brutal blockquote {
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+}
+.prose-brutal a {
+  text-decoration: underline;
+  cursor: pointer;
+}
+.prose-brutal img {
+  max-width: 100%;
+  height: auto;
+}
+.prose-brutal hr {
+  border: none;
+  border-top: 2px solid color-mix(in srgb, var(--foreground) 20%, transparent);
+  margin: 2rem 0;
+}
+
+/* In-page links (Contact Me, See Work…) glide to their section and stop below the sticky navbar. */
+html {
+  scroll-behavior: smooth;
+}
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Home sections alternate between the light page colour and white, with a line between them, so each one reads as its own band. */
+#main > section[id]:nth-of-type(odd) {
+  background-color: var(--background);
+}
+#main > section[id]:nth-of-type(even) {
+  background-color: var(--secondary-background);
+}
+#main > section[id] + section[id] {
+  border-top: 2px solid var(--border);
+}
+
+/* Hero floating cards: already in place on load (no entrance, nothing jumps on reload), they only drift up and down. */
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--float-rot));
+  }
+  50% {
+    transform: translateY(-8px) rotate(calc(var(--float-rot) * -0.5));
+  }
+}
+.hero-float {
+  transform: rotate(var(--float-rot));
+  animation: float-drift var(--float-dur) ease-in-out var(--float-delay) infinite;
+}
+
+/* Hero greeting sticker: the card stays still (tilted left); only the hand waves. */
+@keyframes hand-wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  10%,
+  30% {
+    transform: rotate(16deg);
+  }
+  20%,
+  40% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+.hero-wave {
+  display: inline-block;
+  transform-origin: 70% 75%;
+  animation: hand-wave 2.8s ease-in-out 0.8s infinite;
+}
